@@ -1,7 +1,7 @@
 # AIPI — Site copy (single source)
 
-> **Status: DRAFT v1, 26 November 2026. Not approved.** Gloria Sutton (PI) must approve this text before the site is shared beyond her.
-> This file is the single source for versions A, B and C. Change the text here; the three versions are then updated to match.
+> **Status: DRAFT v2, 26 November 2026. Not approved.** Gloria Sutton (PI) must approve this text before the site is shared beyond her.
+> v2 aligns the text with the DH2027 short paper (Conti and Sutton, "The AI Provenance Index: Art-Historical Provenance, Attribution and Citation for AI Training Datasets"). Facts added in v2 come only from that paper. Version A is now the only version and is the home page.
 > Notes for editors are in blockquotes like this one and are **not** published. Everything else is site text.
 > Anchors (section IDs) are shown as `{#id}`.
 
@@ -11,9 +11,9 @@
 
 - **Page title:** AI Provenance Index — Defining Provenance Frameworks for AI Training Data
 - **Short title (tabs, nav):** AI Provenance Index
-- **Description (search, link previews):** A humanities-led research initiative at Northeastern University that treats AI training datasets as cultural and scholarly objects.
+- **Description (search, link previews):** A humanities-led research initiative at Northeastern University that adapts art-historical provenance, attribution and citation to AI training datasets.
 - **URL:** https://aiprovenanceindex.github.io/
-- **Navigation labels:** Problem · Approach · Goals · What we are building · Team · Talks & events · Cite
+- **Navigation labels:** Problem · Approach · Goals · Building · Status · Team · Talks & events · Cite · References
 
 ---
 
@@ -25,54 +25,67 @@ Eyebrow: A research initiative at Northeastern University
 
 ## Defining Provenance Frameworks for AI Training Data
 
-The AI Provenance Index (AIPI) is a humanities-led research initiative that treats AI training datasets as cultural and scholarly objects: objects that call for provenance, citation and interpretation.
+The AI Provenance Index (AIPI) is a humanities-led research initiative that adapts the art-historical practices of provenance, attribution and citation to AI training datasets. It treats each dataset as a cultural object with a history of transformations, changing versions and gaps.
 
 ---
 
 ## 2. The problem {#problem}
 
-AI systems are trained on very large collections of data. Where these datasets come from is often unclear.
+AI image systems are trained on photographs, artworks and museum records whose histories are hard to trace.
 
-Datasets also change over time. They fragment into versions and subsets, and parts of them disappear. Museum collections, archives and other cultural materials are absorbed into AI systems without consistent attribution.
+Images are scraped, filtered and recombined, detached from the people and institutions that made and keep them. Dataset names persist while their contents change. A citation of "ImageNet" rarely says which version was used.
 
 There is no shared standard for documenting how a dataset is assembled, transformed, versioned and reused.
 
-AIPI focuses on images and visual culture: art, art history, museum collections and image archives.
+AIPI focuses on images and visual culture: art, art history, museum collections and image archives. It concerns the inputs of generative image systems, not their outputs, and attributes individual images only where evidence allows.
 
 ### Two examples
 
-**LAION-5B.** A large dataset of images paired with text, built from Common Crawl, a public archive of web pages, and filtered with CLIP, a model that matches images to text. LAION withdrew it on 19 December 2023. Re-LAION-5B followed on 30 August 2024.
+**LAION-5B.** 5.85 billion image–text pairs extracted from Common Crawl, a public archive of web pages, and kept when their CLIP similarity passed a threshold (Schuhmann et al. 2022). CLIP is a model that matches images to text. The dataset distributes links and alt text, not images, so what each link returns can change or vanish. LAION withdrew it on 19 December 2023, after a Stanford Internet Observatory report (Thiel 2023), and released Re-LAION-5B on 30 August 2024 with 2,236 links removed. LAION estimates that about 1,228 of them were already dead (LAION e.V. 2024).
 
-**ImageNet.** About half (49.7%) of the image URLs in ImageNet are no longer available (Lakic et al. 2023).
+**ImageNet.** About half (49.7%) of the image links in ImageNet are no longer available (Lakic et al. 2023). Its creators flagged 1,593 of its 2,832 person categories as potentially offensive and proposed removing them, under the same name (Yang et al. 2020).
 
 ### Figures
 
-> Every version shows these two figures, each in its own visual language, using only these labels and the facts above.
-
 **Fig. 1 — LAION-5B, from source to reissue.**
-Labels: Common Crawl · CLIP filtering · LAION-5B · Withdrawn, 19 Dec 2023 · Re-LAION-5B, 30 Aug 2024
+Labels: Common Crawl · CLIP filtering · LAION-5B · 5.85 billion pairs · Withdrawn · 19 Dec 2023 · Re-LAION-5B · 30 Aug 2024
 
-**Fig. 2 — ImageNet image URLs.**
+**Fig. 2 — ImageNet image links.**
 Labels: No longer available, 49.7% · Still available, 50.3%
 Source line: Lakic et al. 2023
 
-> Pull quote, set large in every version:
+> Pull quote, set large, with the line below it:
 
 **An expired link is a finding.**
+
+Undocumented is not the same as absent.
 
 ---
 
 ## 3. Approach {#approach}
 
-AIPI proposes a kind of public catalogue raisonné for AI training datasets.
+AIPI asks what a catalogue raisonné entry would look like for a training dataset, and calls it a dataset dossier.
 
-In art history, a catalogue raisonné records every known work by an artist, together with the history of each one.
+A catalogue raisonné entry gives an object a stable number, lists its owners, sales and literature, and states plainly when its whereabouts are unknown.
 
-AIPI adapts three art-historical methods to datasets: provenance research, archival description and museum cataloguing. It treats datasets as scholarly objects that evolve over time.
+Unlike a datasheet, written by a dataset's creators at release, a dossier is compiled by independent researchers over the dataset's life. It records the dataset as a sequence of states: sources, processes, releases, withdrawals and derived subsets.
 
-AIPI builds on the technical and policy work of initiatives such as Data Provenance for AI (MIT) and moves it toward a humanities framework. Other points of reference are the Getty Provenance Index, Linked Art, and Datasheets for Datasets (Gebru et al.).
+Each relationship in a dossier carries an evidence status, assigned only from cited primary sources such as dataset papers, release notes, audits and court filings.
+
+### Evidence status
+
+- Documented — with a cited source
+- Inferred — from other evidence
+- Contested — for example in litigation
+- Not yet documented — a gap, recorded as a finding
+
+Caption: Draft visual vocabulary, being tested.
+
+AIPI builds on the Getty Provenance Index, Linked Art, the TEI header, Datasheets for Datasets, Artsheets and the MIT Data Provenance Initiative. None yet combines change over time, graded evidence and art-historical context for image datasets.
 
 **AIPI is not an archive.** It does not collect, host or preserve data. It is a reference system for documenting datasets and citing them.
+
+> "AIPI is not an archive" comes from the Information+ proposal, not from the DH2027 paper. Keep only if Gloria confirms.
 
 ---
 
@@ -81,7 +94,7 @@ AIPI builds on the technical and policy work of initiatives such as Data Provena
 1. Define the problem of AI training data for the humanities.
 2. Establish standards for dataset provenance, citation and documentation.
 3. Reframe how museums and cultural institutions understand AI and their collections.
-4. Promote more diverse and accountable training data ecosystems.
+4. Promote more diverse and accountable training data ecosystems, attentive to historically underrepresented materials and communities.
 
 ---
 
@@ -89,13 +102,13 @@ AIPI builds on the technical and policy work of initiatives such as Data Provena
 
 Intro: AIPI is being built in three layers. None of them is finished.
 
-1. **Public-facing website** — Status: *In development*
-   Framing the problem.
+1. **Public-facing website** — Status: *Planned, spring 2027*
+   Framing the problem. This page is its first, placeholder form.
 
 2. **The AI Provenance Index Reader** — Status: *Proposed*
    An anthology and publication environment for writing on AI data provenance: commissioned essays, existing scholarship, interviews and case studies.
 
-3. **Dataset dossiers** — Status: *In development*
+3. **Dataset dossiers** — Status: *Being tested*
    Prototype entries that document, for a single dataset:
    - where it originates;
    - what it incorporates;
@@ -104,11 +117,31 @@ Intro: AIPI is being built in three layers. None of them is finished.
    - how it circulates;
    - what legal, ethical or institutional issues it raises.
 
-> Status labels to confirm with Gloria. The proposal PDF lists "Dossier: draft fields" as *being tested* (→ In development) and the website as *planned* (here: In development, because this site is its first form).
+> Statuses now follow the paper (Table 2): website = Planned, spring 2027; dossier fields = Being tested. The Reader is not in the paper: "Proposed" is kept from the original brief.
 
 ---
 
-## 6. Team {#team}
+## 6. Where the research stands {#status}
+
+Intro: Status of the work as of November 2026, from established to planned.
+
+| Status | Item |
+|---|---|
+| Established | Annotated bibliography, maintained and updated |
+| Established | Phase 1 study of how image datasets change, fragment and disappear (Creative Catalyst seed grant) |
+| Established | Research framework and collaborative work plan |
+| Being tested | Draft dossier fields |
+| Being tested | Visual vocabulary for evidence status |
+| Being tested | LAION-5B genealogy drafted from primary sources; further cases under team review |
+| Working hypothesis | A dataset is cited by its release and its dossier, not by its name alone |
+| Working hypothesis | Gaps and discontinuities are findings to record, not errors to fix |
+| Planned | Working LAION-5B dossier (2027) |
+| Planned | Museum test against the Re-LAION-5B research release |
+| Planned | Public prototype website and Study Day, Mills College Art Museum (spring 2027) |
+
+---
+
+## 7. Team {#team}
 
 | Name | Role | Position |
 |---|---|---|
@@ -121,11 +154,13 @@ Intro: AIPI is being built in three layers. None of them is finished.
 | Albert-László Barabási | Collaborator | BarabásiLab, Network Science Institute |
 | Jacopo Mattia Conti | Lead Information Architect & Web Developer | — |
 
-Student research assistants: joining Spring 2027.
+All at Northeastern University. Student research assistants: joining Spring 2027.
+
+> The paper lists Jacopo Mattia Conti as "Lead information architect" (no "& Web Developer"). The brief's form is kept: confirm.
 
 ---
 
-## 7. Talks & events {#events}
+## 8. Talks & events {#events}
 
 | When | What | Where |
 |---|---|---|
@@ -133,9 +168,11 @@ Student research assistants: joining Spring 2027.
 | Spring 2027 | Study Day | Mills College Art Museum, Oakland |
 | 2027 | Conference presentations | Forthcoming |
 
+> The DH2027 short paper is a submission, not an accepted paper: do not list it until it is accepted.
+
 ---
 
-## 8. How to cite this project {#cite}
+## 9. How to cite this project {#cite}
 
 Intro: To cite this website, please use:
 
@@ -145,13 +182,31 @@ Sutton, Gloria, et al. *AI Provenance Index*. Northeastern University, 2026, aip
 
 Note under the citation: Replace the access date with the date you consulted the site.
 
-> MLA 9 drops "https://" from URLs and abbreviates months longer than four letters (e.g. "Accessed 26 Nov. 2026."). Version C fills in the reader's own access date with JavaScript; without JavaScript it shows the placeholder.
+---
+
+## 10. References {#references}
+
+Intro: Works cited on this page.
+
+- Gebru, Timnit, et al. "Datasheets for Datasets." *Communications of the ACM*, vol. 64, no. 12, 2021, pp. 86–92, https://doi.org/10.1145/3458723.
+- Getty Research Institute. "Getty Provenance Index." J. Paul Getty Trust, www.getty.edu/research-conservation/tools-databases/provenance/. Accessed 25 Nov. 2026.
+- LAION e.V. "Releasing Re-LAION 5B: Transparent Iteration on LAION-5B with Additional Safety Fixes." LAION, 30 Aug. 2024, laion.ai/blog/relaion-5b/.
+- Lakic, Viktor, et al. "Link-Rot in Web-Sourced Multimedia Datasets." *MultiMedia Modeling: MMM 2023*, Springer, 2023, pp. 476–88, https://doi.org/10.1007/978-3-031-27077-2_37.
+- Linked Art. *Linked Art*. Version 1.0, 19 Feb. 2025, linked.art/.
+- Longpre, Shayne, et al. "A Large-Scale Audit of Dataset Licensing and Attribution in AI." *Nature Machine Intelligence*, vol. 6, no. 8, 2024, pp. 975–87, https://doi.org/10.1038/s42256-024-00878-8.
+- Schuhmann, Christoph, et al. "LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models." *Advances in Neural Information Processing Systems*, vol. 35, Datasets and Benchmarks Track, 2022, pp. 25278–94.
+- Srinivasan, Ramya, et al. "Artsheets for Art Datasets." *Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks*, vol. 1, 2021.
+- TEI Consortium, editors. *TEI P5: Guidelines for Electronic Text Encoding and Interchange*. Text Encoding Initiative Consortium, https://doi.org/10.5281/zenodo.3413524. Accessed 25 Nov. 2026.
+- Thiel, David. *Identifying and Eliminating CSAM in Generative ML Training Data and Models*. Stanford Internet Observatory, 2023, https://doi.org/10.25740/kh752sm9123.
+- Yang, Kaiyu, et al. "Towards Fairer Datasets: Filtering and Balancing the Distribution of the People Subtree in the ImageNet Hierarchy." *Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency*, ACM, 2020, pp. 547–58, https://doi.org/10.1145/3351095.3375709.
+
+> Entries copied from the paper's Works Cited. Only works mentioned on this page are listed.
 
 ---
 
-## 9. Footer {#footer}
+## 11. Footer {#footer}
 
-A humanities-led research initiative funded by a CAMD Creative Catalyst grant, Northeastern University. Developed by the CAMD Center for the Arts in collaboration with BarabásiLab (Network Science Institute).
+A humanities-led research initiative at Northeastern University, partially funded through a College of Arts, Media and Design (CAMD) Creative Catalyst Grant. Developed by the CAMD Center for the Arts in collaboration with BarabásiLab (Network Science Institute).
 
 Contact: [Project email to come]
 
@@ -163,69 +218,29 @@ Last updated: 26 November 2026
 
 ## Interface strings
 
-> Short functional labels, the same in every version.
+> Short functional labels.
 
 - Skip to content
 - Copy citation / Copied / Citation copied to clipboard.
 - Back to top
 - Column heads — Team: Name · Role · Position. Talks & events: When · What · Where.
 - Status prefix: Status:
-- Contents (table of contents)
-- Previous · Next (between sections)
-- Link to this section / Link copied (section permalinks)
 
 ---
 
-## Version C only — evidence layer
+## Changes in v2 (from the DH2027 short paper)
 
-> Version C ("Evidence status") marks every passage of the text above with one of five states. The labels below are new text: an editorial layer for Gloria to approve. The site text itself is unchanged.
+> Not published. For Gloria's review.
 
-**Key heading:** Evidence key
-
-**Key intro:** Every passage on this page carries one of five marks.
-
-- **Documented** — stated with a date, a name or a source.
-- **In development** — work under way.
-- **Proposed** — planned or forthcoming; not yet done.
-- **Absent** — what is missing or no longer there.
-- **Framing** — AIPI's own description and argument.
-
-**Tally line:** This page: [n] documented · [n] in development · [n] proposed · [n] absent · [n] framing.
-
-**Filter (JavaScript only):** Show: All · Documented · In development · Proposed · Absent · Framing
-
-**Reader's visit (JavaScript only):** the access date in the citation is filled in with the reader's own date and its mark changes from *Absent* to *Documented — Your visit*.
-
-**Assignment of marks**
-
-| Passage | Mark | Detail shown |
-|---|---|---|
-| Header sentence | Framing | |
-| Problem ¶1, ¶2, ¶4 | Framing | |
-| Problem ¶3 (no shared standard) | Absent | A shared standard |
-| LAION-5B | Documented | |
-| ImageNet | Documented | Lakic et al. 2023 |
-| "An expired link is a finding." | Framing | |
-| Approach ¶1 (catalogue raisonné) | Proposed | |
-| Approach ¶2–¶4 | Framing | |
-| "AIPI is not an archive." | Absent | No data held |
-| Goals 1–4 | Proposed | |
-| Building intro (three layers) | Framing | |
-| Website / Dossiers | In development | |
-| Reader | Proposed | |
-| Team members | Documented | |
-| Student research assistants | Proposed | Spring 2027 |
-| Fall 2026 event | Documented | |
-| Spring 2027 event, 2027 conferences | Proposed | |
-| Citation intro | Framing | |
-| Citation | Proposed | (to become Documented after approval) |
-| Access date | Absent → Documented with JS | Your visit |
-| Footer statement, Last updated | Documented | |
-| Contact | Absent | |
-
-Fig. 1 in version C marks LAION-5B itself as *Absent* after its withdrawal; the other four nodes are *Documented*.
-
----
+1. **Header sentence** now uses the paper's wording (provenance, attribution and citation; datasets as cultural objects with transformations, versions and gaps).
+2. **Problem:** added the paper's points on name persistence and versions (ImageNet, Yang et al.) and on scope (inputs, not outputs).
+3. **LAION-5B:** added size, CLIP threshold, links not images, the Stanford Internet Observatory report and the 2,236 / 1,228 links (Schuhmann et al.; Thiel; LAION e.V.).
+4. **Approach:** rewritten around the dataset dossier and the four evidence statuses; precedents now as in the paper's Table 1 (adds TEI header and Artsheets; "MIT Data Provenance Initiative").
+5. **Goal 4:** extended with the paper's wording on underrepresented materials and communities.
+6. **Statuses** now use the paper's vocabulary; new section "Where the research stands" reproduces Table 2.
+7. **Footer:** "partially funded through a ... Creative Catalyst Grant", as in the paper.
+8. **References:** new section with the full entries, including Lakic et al. 2023.
+9. **Removed:** versions B and C and the chooser page; their text layer for C is no longer in this file (see git history).
 
 ## Open TODOs and points for approval
 
@@ -233,13 +248,11 @@ Fig. 1 in version C marks LAION-5B itself as *Absent* after its withdrawal; the 
 
 1. **Contact email** — no project address yet.
 2. **Citation** — author order and form (MLA 9 proposal above).
-3. **Status labels** in "What we are building" — confirm In development / Proposed for each layer.
-4. **Lakic et al. 2023** — the full reference is not in the proposal PDF. Only the short form is used.
-5. **Glosses added for non-specialist readers** (please check): "Common Crawl, a public archive of web pages"; "CLIP, a model that matches images to text"; the one-sentence definition of a catalogue raisonné.
-6. **Differences from the proposal PDF** (not used here; confirm which is correct):
-   - Sylke René Meyer — PDF: "Professor of Creative Practice Research, Theatre and Art + Design".
-   - Jennifer Gradecki — PDF: "Interactive Media and Game Design".
-   - Jacopo Mattia Conti — PDF: "Lead Information Architect" (no "& Web Developer").
-   - Funding — PDF: "partially funded through a CAMD Creative Catalyst grant".
-7. **Last updated** — set to the date of each publish.
-8. **noindex** — remove only after approval.
+3. **Reader status** — "Proposed" is not in the paper's vocabulary; confirm.
+4. **Conti's role** — paper: "Lead information architect"; site: "Lead Information Architect & Web Developer".
+5. **"AIPI is not an archive"** — from the proposal, not the paper; confirm.
+6. **Subtitle** — "Defining Provenance Frameworks for AI Training Data" (brief) vs the paper's title "Art-Historical Provenance, Attribution and Citation for AI Training Datasets".
+7. **Glosses** for non-specialist readers: "Common Crawl, a public archive of web pages"; "CLIP is a model that matches images to text".
+8. **Positions** of team members are from the brief; the paper gives roles only. Sylke René Meyer's full title in the proposal PDF adds "Theatre and Art + Design".
+9. **Last updated** — set to the date of each publish.
+10. **noindex** — remove only after approval.
