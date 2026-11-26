@@ -1,0 +1,20 @@
+# Materiali di riferimento e di controllo: NON pubblicare
+reference/
+screenshots/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Strumenti di sviluppo locali (Playwright, Python, Node)
+node_modules/
+package.json
+package-lock.json
+playwright-report/
+test-results/
+.venv/
+venv/
+__pycache__/
+*.pyc
+tools/
+.claude/
