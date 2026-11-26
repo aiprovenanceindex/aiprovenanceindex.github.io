@@ -1,6 +1,6 @@
 # AIPI — Site copy (single source)
 
-> **Status: DRAFT v2, 26 November 2026. Not approved.** Gloria Sutton (PI) must approve this text before the site is shared beyond her.
+> **Status: DRAFT v3, 26 November 2026. Not approved.** Gloria Sutton (PI) must approve this text before the site is shared beyond her.
 > v2 aligns the text with the DH2027 short paper (Conti and Sutton, "The AI Provenance Index: Art-Historical Provenance, Attribution and Citation for AI Training Datasets"). Facts added in v2 come only from that paper. Version A is now the only version and is the home page.
 > Notes for editors are in blockquotes like this one and are **not** published. Everything else is site text.
 > Anchors (section IDs) are shown as `{#id}`.
@@ -47,16 +47,34 @@ AIPI focuses on images and visual culture: art, art history, museum collections 
 
 ### Figures
 
-**Fig. 1 — LAION-5B, from source to reissue.**
-Labels: Common Crawl · CLIP filtering · LAION-5B · 5.85 billion pairs · Withdrawn · 19 Dec 2023 · Re-LAION-5B · 30 Aug 2024
-
-**Fig. 2 — ImageNet image links.**
+**Fig. 1 — ImageNet image links.**
 Labels: No longer available, 49.7% · Still available, 50.3%
 Source line: Lakic et al. 2023
 
-> Pull quote, set large, with the line below it:
+### The LAION-5B case
 
-**An expired link is a finding.**
+For art, a dossier keeps two kinds of evidence apart. A sample analysis found art-sale platforms among the sources of a 12-million-image LAION subset (Baio 2022), while artists allege in court that their works were used (Andersen v. Stability AI). Whether museum open-access collections are included is not yet documented: it is recorded as a gap and as a test against the Re-LAION-5B research release.
+
+**Fig. 2 — LAION-5B as a genealogy of typed relationships.**
+Caption line: Line style marks the kind of evidence. An exploratory model, not a verified dossier.
+Labels: Common Crawl · public archive of web pages · CLIP filtering · Art-sale platforms · in a 12-million-image subset · Artists' works · alleged in court · Museum open-access collections · not yet documented · LAION-5B · 5.85 billion image–text pairs · links and alt text, not images · Stanford Internet Observatory report · 2023 · Withdrawn · 19 Dec 2023 · Re-LAION-5B · 30 Aug 2024 · 2,236 links removed · Museum test · planned
+Legend: Documented · Contested · Not yet documented or planned
+
+Read the figure as text
+
+1. Common Crawl to LAION-5B: image–text pairs extracted and kept when their CLIP similarity passed a threshold. Documented (Schuhmann et al. 2022).
+2. Art-sale platforms to LAION-5B: found among the sources of a 12-million-image subset by a sample analysis. Documented (Baio 2022).
+3. Artists' works to LAION-5B: inclusion alleged in court. Contested (Andersen v. Stability AI).
+4. Museum open-access collections to LAION-5B: inclusion not yet documented.
+5. Stanford Internet Observatory report to the withdrawal of LAION-5B, 19 December 2023. Documented (Thiel 2023).
+6. LAION-5B to Re-LAION-5B, 30 August 2024, in two variants, with 2,236 links removed. Documented (LAION e.V. 2024).
+7. Re-LAION-5B research release to a museum test. Planned.
+
+> Guiding principle, set small and quiet after the figure:
+
+Guiding principle
+
+An expired link is a finding.
 
 Undocumented is not the same as absent.
 
@@ -150,7 +168,7 @@ Intro: Status of the work as of November 2026, from established to planned.
 | Derek Curry | Co-Investigator | Associate Professor, Art + Design |
 | Julia Flanders | Consultant | Professor of the Practice, English |
 | Albert-László Barabási | Collaborator | BarabásiLab, Network Science Institute |
-| Jacopo Mattia Conti | Lead Information Architect | — |
+| Jacopo Mattia Conti | Lead Information Architect | PhD Student, Network Science Institute (NetSI) |
 
 All at Northeastern University. Student research assistants: joining Spring 2027.
 
@@ -184,6 +202,8 @@ Note under the citation: Replace the access date with the date you consulted the
 
 Intro: Works cited on this page.
 
+- Andersen v. Stability AI Ltd. No. 3:23-cv-00201-WHO, United States District Court for the Northern District of California, filed Jan. 2023.
+- Baio, Andy. "Exploring 12 Million of the 2.3 Billion Images Used to Train Stable Diffusion's Image Generator." Waxy.org, 30 Aug. 2022, waxy.org.
 - Gebru, Timnit, et al. "Datasheets for Datasets." *Communications of the ACM*, vol. 64, no. 12, 2021, pp. 86–92, https://doi.org/10.1145/3458723.
 - Getty Research Institute. "Getty Provenance Index." J. Paul Getty Trust, www.getty.edu/research-conservation/tools-databases/provenance/. Accessed 25 Nov. 2026.
 - LAION e.V. "Releasing Re-LAION 5B: Transparent Iteration on LAION-5B with Additional Safety Fixes." LAION, 30 Aug. 2024, laion.ai/blog/relaion-5b/.
@@ -221,8 +241,28 @@ Last updated: 26 November 2026
 - Back to top
 - Column heads — Team: Name · Role · Position. Talks & events: When · What · Where.
 - Status prefix: Status:
+- Contents (side menu heading)
+- Scroll sideways to see the whole figure. (narrow screens only)
+
+## 404 page
+
+Not found
+
+This address does not exist, or no longer does. An expired link is a finding.
+
+Go to the AI Provenance Index home page
 
 ---
+
+## Changes in v3 (26 Nov. 2026)
+
+> Not published.
+
+1. Side menu (from version B) applied to the home page.
+2. New Fig. 2: LAION-5B as a genealogy of typed relationships, with a text version; new paragraph on the art evidence (Baio; Andersen v. Stability AI) and two new references, all from the paper.
+3. "An expired link is a finding" set small and quiet, as the guiding principle; the hero figure is replaced by Fig. 2.
+4. Jacopo Mattia Conti: position "PhD Student, Network Science Institute (NetSI)".
+5. Added: 404 page, iOS icon, structured data for search engines, print styles. copy.md is no longer published on the site (still in the GitHub repository).
 
 ## Changes in v2 (from the DH2027 short paper)
 

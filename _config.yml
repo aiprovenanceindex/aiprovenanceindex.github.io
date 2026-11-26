@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll) settings: files kept in the repository but not published on the site.
+exclude:
+  - copy.md
+  - CLAUDE.md
+  - archive
+  - tools
+  - reference
+  - screenshots

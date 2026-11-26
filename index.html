@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
-  AIPI — HOME (version A, "The proposal"), text v2 aligned with the DH2027 short paper.
+  AIPI — HOME (version A, "The proposal"), text v3 aligned with the DH2027 short paper.
   Faithful to the visual identity of the Information+ 2027 proposal, adapted to the screen.
+  Side menu (from version B) on wide screens; running head with the same menu on narrow screens.
 
   DESIGN SYSTEM
   Palette (from the PDF; contrast measured against --paper)
@@ -17,8 +18,8 @@
     --rule       #aba59a  thin rules (non-text)
     --rule-soft  #cfc9bc  hairlines (non-text)
     --accent     #d4421e  large display text only (3.81:1, AA large)
-    --accent-text#b8361a  small accent text, "working hypothesis" red (4.89:1)
-    --night      #17150f  header / footer ground
+    --accent-text#b8361a  small accent text, "working hypothesis" / "contested" red (4.89:1)
+    --night      #17150f  side menu / header / footer ground
     --night-text #eeeae2  text on night (15.2:1)
     --night-2    #a9a397  secondary on night (7.3:1)
     --night-acc  #e5603f  accent on night (5.3:1)
@@ -27,16 +28,17 @@
     Text     Instrument Sans 400/600/700
     Labels   IBM Plex Mono 400/700, uppercase, tracked +0.12em
     Scale (rem): 0.75 label · 0.875 small · 1.0625/1.125 body · 1.375 lead
-                 · 1.75 h3/h4 · clamp(2.5→4) h2 · clamp(3→7.5) pull · clamp(4.25→9) h1
+                 · 1.75 h3/h4 · clamp(2.5→4) h2 · clamp(4.25→9) h1
   Grid
-    12 columns, max 1320px, gutter clamp(16px, 2vw, 24px),
-    side margin clamp(16px, 4.5vw, 64px). Sections: title cols 1–4, body cols 6–12 (≥1080px).
-    Breakpoints: 640px, 760px (two-column layouts), 1080px, 1200px (sticky running head).
+    ≥1100px: side menu 16rem | content. Content: 12 columns, max 1320px,
+    gutter clamp(16px, 2vw, 24px), side margin clamp(16px, 4.5vw, 64px).
+    Sections: title cols 1–4, body cols 6–12 (≥1080px). Figures may span all 12.
+    Breakpoints: 640px, 760px, 1080px, 1100px (side menu).
   Spacing scale (px): 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72 · 112
-  Status vocabulary (from the proposal and the paper, Table 2)
+  Status vocabulary (proposal p. 8; paper Table 2)
     Established = filled · Being tested = outline · Working hypothesis = red dotted · Planned / Proposed = grey dotted
-  Evidence vocabulary (paper, Fig. 1; draft)
-    Documented = solid · Inferred = dashed · Contested = red dash-dot · Not yet documented = dotted
+  Evidence vocabulary (paper Fig. 1; draft)
+    Documented = solid · Inferred = dashed · Contested = red dashed · Not yet documented / planned = dotted
 -->
 <title>AI Provenance Index — Defining Provenance Frameworks for AI Training Data</title>
 <meta name="description" content="A humanities-led research initiative at Northeastern University that adapts art-historical provenance, attribution and citation to AI training datasets.">
@@ -54,9 +56,33 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17150f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchProject",
+  "name": "AI Provenance Index",
+  "alternateName": "AIPI",
+  "url": "https://aiprovenanceindex.github.io/",
+  "description": "A humanities-led research initiative at Northeastern University that adapts art-historical provenance, attribution and citation to AI training datasets.",
+  "email": "conti.j@northeastern.edu",
+  "parentOrganization": {"@type": "CollegeOrUniversity", "name": "Northeastern University"},
+  "funder": {"@type": "Organization", "name": "College of Arts, Media and Design (CAMD), Northeastern University"},
+  "member": [
+    {"@type": "Person", "name": "Gloria Sutton", "jobTitle": "Principal Investigator"},
+    {"@type": "Person", "name": "Sylke René Meyer", "jobTitle": "Co-PI"},
+    {"@type": "Person", "name": "Juliana Rowen Barton", "jobTitle": "Co-Investigator"},
+    {"@type": "Person", "name": "Jennifer Gradecki", "jobTitle": "Co-Investigator"},
+    {"@type": "Person", "name": "Derek Curry", "jobTitle": "Co-Investigator"},
+    {"@type": "Person", "name": "Julia Flanders", "jobTitle": "Consultant"},
+    {"@type": "Person", "name": "Albert-László Barabási", "jobTitle": "Collaborator"},
+    {"@type": "Person", "name": "Jacopo Mattia Conti", "jobTitle": "Lead Information Architect"}
+  ]
+}
+</script>
 <style>
 :root{
   --paper:#eeeae2; --paper-2:#e9e4da; --paper-3:#f6f3ed;
@@ -72,6 +98,7 @@
   --margin:clamp(16px, 4.5vw, 64px);
   --gutter:clamp(16px, 2vw, 24px);
   --max:1320px;
+  --side:16rem;
   --sec-pad:clamp(64px, 9vw, 112px);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -84,7 +111,7 @@ body{
 }
 @media (min-width:760px){body{font-size:1.125rem}}
 h1,h2,h3,h4,p,ol,ul,figure,dl,dd{margin:0}
-h1,h2,h3,h4,.subtitle,.lead,.eyebrow,.pull,.foot-statement{text-wrap:balance}
+h1,h2,h3,h4,.subtitle,.lead,.eyebrow,.foot-statement{text-wrap:balance}
 p,li,dd{text-wrap:pretty}
 .nw{white-space:nowrap}
 ol,ul{padding:0;list-style:none}
@@ -108,10 +135,34 @@ strong{font-weight:700}
 .label{font-family:var(--mono);font-size:.75rem;line-height:1.4;letter-spacing:.12em;text-transform:uppercase}
 .label-b{font-weight:700}
 
-/* ───────────── Night: running head, hero, footer ───────────── */
+/* ───────────── Night surfaces ───────────── */
 .night{background:var(--night);color:var(--night-text)}
 .night a:hover{color:var(--night-acc)}
 
+/* Layout: side menu on wide screens */
+.side{display:none}
+@media (min-width:1100px){
+  .layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
+  .side{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s7);
+    position:sticky;top:0;height:100vh;overflow:auto;padding:var(--s6) var(--s5) var(--s5);border-right:1px solid var(--night-line)}
+  .bar{display:none}
+  section[id]{scroll-margin-top:var(--s6)}
+}
+.side .brand{display:block;text-decoration:none;color:var(--night-text);line-height:1.6}
+.side .brand span{color:var(--night-2)}
+.side-h{color:var(--night-2);margin:var(--s7) 0 var(--s3)}
+.side ol li{border-top:1px solid var(--night-line)}
+.side ol li:last-child{border-bottom:1px solid var(--night-line)}
+.side ol a{display:grid;grid-template-columns:2.25rem 1fr;padding:var(--s2) 0;text-decoration:none;color:var(--night-text);position:relative}
+.side ol a .n{color:var(--night-acc)}
+.side ol a:hover{color:var(--night-acc)}
+.side ol a[aria-current="true"]{color:var(--night-acc)}
+.side ol a[aria-current="true"]::before{content:"";position:absolute;left:calc(-1 * var(--s5));top:6px;bottom:6px;width:3px;background:var(--night-acc)}
+.side-foot{color:var(--night-2);display:grid;gap:var(--s3)}
+.side-foot a{color:var(--night-text);text-decoration:none;text-transform:none;letter-spacing:.02em}
+.side-foot a:hover{color:var(--night-acc)}
+
+/* Running head with menu (narrow screens) */
 .bar{border-bottom:1px solid var(--night-line);background:var(--night);color:var(--night-text);position:relative;z-index:10}
 .bar .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s3) var(--s6);padding-block:var(--s4)}
 .brand{text-decoration:none;white-space:nowrap}
@@ -120,44 +171,17 @@ strong{font-weight:700}
 .nav a{text-decoration:none;color:var(--night-text);display:inline-block;padding-block:var(--s1)}
 .nav a .n{color:var(--night-acc);margin-right:.5em}
 .nav a:hover{color:var(--night-acc)}
-@media (min-width:1200px){
-  .bar{position:sticky;top:0}
-  .nav ul{gap:var(--s2) var(--s4)}
-  section[id]{scroll-margin-top:96px}
-}
 
-.hero{padding-block:clamp(48px,8vw,104px) clamp(56px,8vw,96px)}
-.hero .grid{row-gap:var(--s7);align-items:end}
+.hero{padding-block:clamp(48px,8vw,112px) clamp(56px,8vw,104px)}
 .eyebrow{color:var(--night-acc);font-weight:700;margin-bottom:var(--s5)}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(4.25rem,19vw,9rem);line-height:.9;letter-spacing:-.015em}
 h1 span{display:block}
 h1 em{color:var(--night-acc);font-style:italic}
 .subtitle{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.125rem);line-height:1.15;margin-top:var(--s6);max-width:26ch}
-.lede{margin-top:var(--s5);max-width:46ch;color:var(--night-2);font-size:1.0625rem}
+.lede{margin-top:var(--s5);max-width:52ch;color:var(--night-2);font-size:1.0625rem}
 .lede + .lede{margin-top:var(--s3)}
 @media (min-width:760px){.lede{font-size:1.125rem}}
-
-/* Fig. 1 — vertical genealogy, PDF node vocabulary */
-.fig1{border-top:1px solid var(--night-line);padding-top:var(--s5)}
-.fig1 ol{position:relative}
-.fig1 li{position:relative;padding:0 0 var(--s5) 36px;min-height:48px}
-.fig1 li:last-child{padding-bottom:0;min-height:0}
-.fig1 li::before{content:"";position:absolute;left:5px;top:5px;width:11px;height:11px;border:1px solid var(--night-text);border-radius:50%;background:var(--night);z-index:1}
-.fig1 li::after{content:"";position:absolute;left:10px;top:16px;bottom:-5px;border-left:1px solid var(--night-2)}
-.fig1 li:last-child::after{display:none}
-.fig1 .process::before{border-radius:0}
-.fig1 .dataset::before{background:var(--night-text);width:13px;height:13px;left:4px;top:4px}
-.fig1 .event::before{background:var(--night-acc);border-color:var(--night-acc)}
-.fig1 .event::after{border-left-style:dashed;border-left-color:var(--night-acc)}
-.fig1 .t{display:block;color:var(--night-text)}
-.fig1 .d{display:block;color:var(--night-acc)}
-.fig1 .q{display:block;color:var(--night-2)}
-.fig1 figcaption{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--night-line);color:var(--night-2)}
-@media (min-width:760px){
-  .hero-text{grid-column:1/span 7}
-  .fig1{grid-column:9/span 4;border-top:0;padding-top:0}
-  .fig1 li{padding-bottom:var(--s6);min-height:64px}
-}
+@media (min-width:1080px){.hero-text{grid-column:1/span 9}}
 
 /* ───────────── Sections ───────────── */
 .sec{padding-block:var(--sec-pad)}
@@ -186,23 +210,56 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
 .record p{font-size:1rem;line-height:1.55}
 .record p + p{margin-top:var(--s3)}
 
-/* Fig. 2 — ImageNet bar: solid = still there, dotted = gone */
-.fig2{margin-top:auto;padding-top:var(--s5)}
+/* Fig. 1 — ImageNet bar: solid = still there, dotted = gone */
+.fig-img{margin-top:auto;padding-top:var(--s5)}
 .bar2{display:flex;height:28px;gap:3px}
 .bar2 .gone{flex:0 0 49.7%;border:1px dotted var(--accent-text);background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(184,54,26,.18) 5px 6px)}
 .bar2 .kept{flex:1;background:var(--ink)}
-.fig2 .legend{display:grid;gap:var(--s1);margin-top:var(--s3)}
-.fig2 .legend li{display:flex;align-items:center;gap:var(--s2)}
-.fig2 .legend li::before{content:"";width:18px;height:10px;flex:none;background:var(--ink)}
-.fig2 .legend li:first-child{color:var(--accent-text)}
-.fig2 .legend li:first-child::before{background:transparent;border:1px dotted var(--accent-text)}
-.fig2 figcaption{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--rule-soft);color:var(--ink-2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s4)}
+.fig-img .legend{display:grid;gap:var(--s1);margin-top:var(--s3)}
+.fig-img .legend li{display:flex;align-items:center;gap:var(--s2)}
+.fig-img .legend li::before{content:"";width:18px;height:10px;flex:none;background:var(--ink)}
+.fig-img .legend li:first-child{color:var(--accent-text)}
+.fig-img .legend li:first-child::before{background:transparent;border:1px dotted var(--accent-text)}
+.fig-img figcaption{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--rule-soft);color:var(--ink-2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s4)}
 
-/* Pull quote */
-.pull{font-family:var(--serif);font-size:clamp(3rem,16vw,7.5rem);line-height:.95;letter-spacing:-.015em;padding-block:var(--s8) 0}
-.pull span{display:block}
-.pull em{color:var(--accent);font-style:italic}
-.pull-sub{margin-top:var(--s5);font-family:var(--serif);font-size:clamp(1.375rem,2.4vw,2rem);line-height:1.2;color:var(--ink-2)}
+/* Fig. 2 — LAION-5B genealogy */
+.case{margin-top:var(--s8)}
+.gen{margin-top:var(--s6);border-top:1px solid var(--ink);padding-top:var(--s5)}
+.gen-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:var(--s2)}
+.gen svg{display:block;width:100%;min-width:760px;height:auto}
+.gen svg .nm{font-family:var(--serif);font-size:20px;fill:var(--ink)}
+.gen svg .nm-s{font-family:var(--serif);font-size:17px;fill:var(--ink)}
+.gen svg .lb{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;fill:var(--ink-2)}
+.gen svg .lb-r{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;fill:var(--accent-text);font-weight:700}
+.gen svg .e{fill:none;stroke-width:1.5}
+.gen svg .doc{stroke:var(--ink)}
+.gen svg .con{stroke:var(--accent-text);stroke-dasharray:7 5}
+.gen svg .not{stroke:var(--ink-2);stroke-dasharray:1.5 4.5;stroke-linecap:round}
+.gen svg .n-open{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.gen svg .n-fill{fill:var(--ink)}
+.gen svg .n-ev{fill:var(--accent-text)}
+.gen svg .n-dot{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:1.5 3;stroke-linecap:round}
+.gen .hint{display:none;color:var(--ink-2);margin-bottom:var(--s3)}
+@media (max-width:899px){.gen .hint{display:block}}
+.gen-legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--rule-soft)}
+.gen-legend li{display:flex;align-items:center;gap:var(--s3)}
+.gen-legend li::before{content:"";width:40px;border-top:2px solid var(--ink)}
+.gen-legend li.con::before{border-top:2px dashed var(--accent-text)}
+.gen-legend li.not::before{border-top:2px dotted var(--ink-2)}
+.gen figcaption{margin-top:var(--s4);color:var(--ink-2);display:grid;gap:var(--s1)}
+.gen figcaption .fc-t{color:var(--ink)}
+.gen details{margin-top:var(--s5);border-top:1px solid var(--rule-soft);padding-top:var(--s3)}
+.gen summary{cursor:pointer;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent-text);padding-block:var(--s2)}
+.gen details ol{counter-reset:t;margin-top:var(--s3);max-width:62rem}
+.gen details li{counter-increment:t;position:relative;padding:var(--s2) 0 var(--s2) 2.5rem;border-top:1px solid var(--rule-soft);font-size:1rem}
+.gen details li::before{content:counter(t);position:absolute;left:0;top:var(--s2);font-family:var(--mono);font-size:.75rem;color:var(--accent-text);padding-top:.2em}
+
+/* Guiding principle — quiet */
+.principle{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--rule-soft)}
+.principle .label{color:var(--ink-2)}
+.principle .p1{font-family:var(--serif);font-style:italic;font-size:1.625rem;line-height:1.2;color:var(--accent-text);margin-top:var(--s2)}
+.principle .p2{color:var(--ink-2);margin-top:var(--s1)}
+@media (min-width:1080px){.principle{grid-column:6/span 7}}
 
 /* Approach: evidence vocabulary */
 .ev{border-top:1px solid var(--ink);margin-top:var(--s6)!important}
@@ -251,7 +308,7 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
 /* Where the research stands: four columns, as p. 8 of the proposal */
 .stand{display:grid;gap:var(--s6) var(--gutter);margin-top:var(--s6)!important}
 @media (min-width:640px){.stand{grid-template-columns:1fr 1fr}}
-@media (min-width:1080px){.stand{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1280px){.stand{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .stand > div::before{content:"";display:block;height:10px;margin-bottom:var(--s4);border:1px solid var(--ink)}
 .stand .s-est::before{background:var(--ink)}
 .stand .s-hyp::before{border:1px dotted var(--accent-text)}
@@ -291,7 +348,7 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
 
 /* References */
 .refs{counter-reset:r}
-.refs li{counter-increment:r;position:relative;padding:var(--s3) 0 var(--s3) 2.75rem;border-top:1px solid var(--rule-soft);font-size:.9375rem;line-height:1.5;overflow-wrap:anywhere;scroll-margin-top:72px}
+.refs li{counter-increment:r;position:relative;padding:var(--s3) 0 var(--s3) 2.75rem;border-top:1px solid var(--rule-soft);font-size:.9375rem;line-height:1.5;overflow-wrap:anywhere;scroll-margin-top:var(--s7)}
 .refs li:last-child{border-bottom:1px solid var(--rule-soft)}
 .refs li::before{content:"[" counter(r) "]";position:absolute;left:0;top:calc(var(--s3) + .2em);font-family:var(--mono);font-size:.75rem;color:var(--accent-text)}
 .refs li:target{background:var(--paper-3)}
@@ -304,371 +361,504 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
 .foot dl{display:grid;gap:var(--s4)}
 .foot dt{color:var(--night-2);margin-bottom:var(--s1)}
 .foot dd{font-size:1rem}
-.foot .todo{color:var(--night-acc)}
 .foot-run{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s3);border-top:1px solid var(--night-line);margin-top:var(--s8);padding-top:var(--s3);color:var(--night-2)}
 .foot-run a{text-decoration:none}
 @media (min-width:760px){
   .foot-statement{grid-column:1/span 7}
   .foot dl{grid-column:9/span 4}
 }
+
+/* Print: the text, without menus */
+@media print{
+  .side,.bar,.skip,.copy,.gen .hint{display:none!important}
+  .layout{display:block}
+  body{background:#fff;font-size:11pt}
+  .night{background:#fff;color:#000}
+  .night .lede,.foot dt,.foot-run{color:#333}
+  h1 em,.eyebrow{color:#000}
+  .sec{padding-block:24pt;break-inside:avoid-page}
+  .record,.cite{background:#fff}
+  .gen svg{min-width:0}
+  .gen details{display:block}
+  a[href^="http"]{text-decoration:none}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="night">
-  <div class="bar">
-    <div class="wrap">
-      <a class="brand label" href="#top">AIPI <span>/</span> AI Provenance Index</a>
-      <nav class="nav label" aria-label="Sections">
-        <ul>
-          <li><a href="#problem"><span class="n">01</span>Problem</a></li>
-          <li><a href="#approach"><span class="n">02</span>Approach</a></li>
-          <li><a href="#goals"><span class="n">03</span>Goals</a></li>
-          <li><a href="#building"><span class="n">04</span>Building</a></li>
-          <li><a href="#status"><span class="n">05</span>Status</a></li>
-          <li><a href="#team"><span class="n">06</span>Team</a></li>
-          <li><a href="#events"><span class="n">07</span>Talks &amp; events</a></li>
-          <li><a href="#cite"><span class="n">08</span>Cite</a></li>
-          <li><a href="#references"><span class="n">09</span>References</a></li>
-        </ul>
+<div class="layout">
+
+  <aside class="side night">
+    <div>
+      <a class="brand label" href="#top">AIPI <span>/</span><br>AI Provenance Index</a>
+      <nav aria-labelledby="side-h">
+        <p class="label side-h" id="side-h">Contents</p>
+        <ol class="label">
+          <li><a href="#problem"><span class="n">01</span><span>Problem</span></a></li>
+          <li><a href="#approach"><span class="n">02</span><span>Approach</span></a></li>
+          <li><a href="#goals"><span class="n">03</span><span>Goals</span></a></li>
+          <li><a href="#building"><span class="n">04</span><span>Building</span></a></li>
+          <li><a href="#status"><span class="n">05</span><span>Status</span></a></li>
+          <li><a href="#team"><span class="n">06</span><span>Team</span></a></li>
+          <li><a href="#events"><span class="n">07</span><span>Talks &amp; events</span></a></li>
+          <li><a href="#cite"><span class="n">08</span><span>Cite</span></a></li>
+          <li><a href="#references"><span class="n">09</span><span>References</span></a></li>
+        </ol>
       </nav>
     </div>
-  </div>
+    <dl class="side-foot label">
+      <div><dt>Last updated</dt><dd><time datetime="2026-11-26">26 November 2026</time></dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:conti.j@northeastern.edu">conti.j@northeastern.edu</a></dd></div>
+    </dl>
+  </aside>
 
-  <div class="hero" id="top">
-    <div class="wrap grid">
-      <div class="hero-text">
-        <p class="eyebrow label">A research initiative at Northeastern University</p>
-        <h1><span>AI</span> <span><em>Provenance</em></span> <span>Index</span></h1>
-        <p class="subtitle">Defining Provenance Frameworks for AI Training Data</p>
-        <p class="lede">The AI Provenance Index (AIPI) is a humanities-led research initiative that adapts the art-historical practices of provenance, attribution and citation to AI training datasets.</p>
-        <p class="lede">It treats each dataset as a cultural object with a history of transformations, changing versions and gaps.</p>
+  <div class="content">
+    <header class="night">
+      <div class="bar">
+        <div class="wrap">
+          <a class="brand label" href="#top">AIPI <span>/</span> AI Provenance Index</a>
+          <nav class="nav label" aria-label="Sections">
+            <ul>
+              <li><a href="#problem"><span class="n">01</span>Problem</a></li>
+              <li><a href="#approach"><span class="n">02</span>Approach</a></li>
+              <li><a href="#goals"><span class="n">03</span>Goals</a></li>
+              <li><a href="#building"><span class="n">04</span>Building</a></li>
+              <li><a href="#status"><span class="n">05</span>Status</a></li>
+              <li><a href="#team"><span class="n">06</span>Team</a></li>
+              <li><a href="#events"><span class="n">07</span>Talks &amp; events</a></li>
+              <li><a href="#cite"><span class="n">08</span>Cite</a></li>
+              <li><a href="#references"><span class="n">09</span>References</a></li>
+            </ul>
+          </nav>
+        </div>
       </div>
 
-      <figure class="fig1" aria-labelledby="fig1-cap">
-        <ol class="label">
-          <li class="source"><span class="t">Common Crawl</span></li>
-          <li class="process"><span class="t">CLIP filtering</span></li>
-          <li class="dataset"><span class="t">LAION-5B</span> <span class="q">5.85 billion pairs</span></li>
-          <li class="event"><span class="t">Withdrawn</span> <span class="d">19 Dec 2023</span></li>
-          <li class="dataset"><span class="t">Re-LAION-5B</span> <span class="d">30 Aug 2024</span></li>
-        </ol>
-        <figcaption id="fig1-cap" class="label">Fig. 1 — LAION-5B, from source to reissue.</figcaption>
-      </figure>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-
-  <section class="sec" id="problem" aria-labelledby="h-problem">
-    <div class="wrap">
-      <div class="run label" aria-hidden="true"><span class="no">§ 01</span><span>01 / 09</span></div>
-      <div class="grid sec-grid">
-        <h2 id="h-problem">The problem</h2>
-        <div class="body">
-          <p class="lead">AI image systems are trained on photographs, artworks and museum records whose histories are hard to trace.</p>
-          <p>Images are scraped, filtered and recombined, detached from the people and institutions that made and keep them. Dataset names persist while their contents change. A citation of “ImageNet” rarely says which version was used.</p>
-          <p>There is no shared standard for documenting how a dataset is assembled, transformed, versioned and reused.</p>
-          <p>AIPI focuses on images and visual culture: art, art history, museum collections and image archives. It concerns the inputs of generative image systems, not their outputs, and attributes individual images only where evidence allows.</p>
-
-          <h3 class="label">Two examples</h3>
-          <div class="records">
-            <article class="record" aria-labelledby="h-laion">
-              <h4 id="h-laion">LAION-5B</h4>
-              <p>5.85 billion image–text pairs extracted from Common Crawl, a public archive of web pages, and kept when their CLIP similarity passed a threshold (<a class="cit" href="#ref-schuhmann">Schuhmann et al. 2022</a>). CLIP is a model that matches images to text.</p>
-              <p>The dataset distributes links and alt text, not images, so what each link returns can change or vanish.</p>
-              <p>LAION withdrew it on 19 December 2023, after a Stanford Internet Observatory report (<a class="cit" href="#ref-thiel">Thiel 2023</a>), and released <span class="nw">Re-LAION-5B</span> on 30 August 2024 with 2,236 links removed. LAION estimates that about 1,228 of them were already dead (<a class="cit nw" href="#ref-laion">LAION e.V. 2024</a>).</p>
-            </article>
-            <article class="record" aria-labelledby="h-imagenet">
-              <h4 id="h-imagenet">ImageNet</h4>
-              <p>About half (49.7%) of the image links in ImageNet are no longer available (<a class="cit nw" href="#ref-lakic">Lakic et al. 2023</a>).</p>
-              <p>Its creators flagged 1,593 of its 2,832 person categories as potentially offensive and proposed removing them, under the same name (<a class="cit nw" href="#ref-yang">Yang et al. 2020</a>).</p>
-              <figure class="fig2" aria-labelledby="fig2-cap">
-                <div class="bar2" aria-hidden="true"><span class="gone"></span><span class="kept"></span></div>
-                <ul class="legend label">
-                  <li>No longer available, 49.7%</li>
-                  <li>Still available, 50.3%</li>
-                </ul>
-                <figcaption class="label"><span id="fig2-cap">Fig. 2 — ImageNet image links.</span><span>Lakic et al. 2023</span></figcaption>
-              </figure>
-            </article>
+      <div class="hero" id="top">
+        <div class="wrap grid">
+          <div class="hero-text">
+            <p class="eyebrow label">A research initiative at Northeastern University</p>
+            <h1><span>AI</span> <span><em>Provenance</em></span> <span>Index</span></h1>
+            <p class="subtitle">Defining Provenance Frameworks for AI Training Data</p>
+            <p class="lede">The AI Provenance Index (AIPI) is a humanities-led research initiative that adapts the art-historical practices of provenance, attribution and citation to AI training datasets.</p>
+            <p class="lede">It treats each dataset as a cultural object with a history of transformations, changing versions and gaps.</p>
           </div>
         </div>
       </div>
-      <p class="pull"><span>An expired link</span> <span><em>is a finding.</em></span></p>
-      <p class="pull-sub">Undocumented is not the same as absent.</p>
-    </div>
-  </section>
+    </header>
 
-  <section class="sec" id="approach" aria-labelledby="h-approach">
-    <div class="wrap">
-      <div class="run label" aria-hidden="true"><span class="no">§ 02</span><span>02 / 09</span></div>
-      <div class="grid sec-grid">
-        <h2 id="h-approach">Approach</h2>
-        <div class="body">
-          <p class="lead">AIPI asks what a catalogue raisonné entry would look like for a training dataset, and calls it a dataset dossier.</p>
-          <p>A catalogue raisonné entry gives an object a stable number, lists its owners, sales and literature, and states plainly when its whereabouts are unknown.</p>
-          <p>Unlike a datasheet, written by a dataset’s creators at release, a dossier is compiled by independent researchers over the dataset’s life. It records the dataset as a sequence of states: sources, processes, releases, withdrawals and derived subsets.</p>
-          <p>Each relationship in a dossier carries an evidence status, assigned only from cited primary sources such as dataset papers, release notes, audits and court filings.</p>
+    <main id="main">
 
-          <figure class="ev" aria-labelledby="h-ev">
-            <h3 class="label" id="h-ev">Evidence status</h3>
-            <ul>
-              <li class="doc"><p><span class="ev-l">Documented</span> <span class="ev-d">— with a cited source</span></p></li>
-              <li class="inf"><p><span class="ev-l">Inferred</span> <span class="ev-d">— from other evidence</span></p></li>
-              <li class="con"><p><span class="ev-l">Contested</span> <span class="ev-d">— for example in litigation</span></p></li>
-              <li class="not"><p><span class="ev-l">Not yet documented</span> <span class="ev-d">— a gap, recorded as a finding</span></p></li>
+      <section class="sec" id="problem" aria-labelledby="h-problem">
+        <div class="wrap">
+          <div class="run label" aria-hidden="true"><span class="no">§ 01</span><span>01 / 09</span></div>
+          <div class="grid sec-grid">
+            <h2 id="h-problem">The problem</h2>
+            <div class="body">
+              <p class="lead">AI image systems are trained on photographs, artworks and museum records whose histories are hard to trace.</p>
+              <p>Images are scraped, filtered and recombined, detached from the people and institutions that made and keep them. Dataset names persist while their contents change. A citation of “ImageNet” rarely says which version was used.</p>
+              <p>There is no shared standard for documenting how a dataset is assembled, transformed, versioned and reused.</p>
+              <p>AIPI focuses on images and visual culture: art, art history, museum collections and image archives. It concerns the inputs of generative image systems, not their outputs, and attributes individual images only where evidence allows.</p>
+
+              <h3 class="label">Two examples</h3>
+              <div class="records">
+                <article class="record" aria-labelledby="h-laion">
+                  <h4 id="h-laion">LAION-5B</h4>
+                  <p>5.85 billion image–text pairs extracted from Common Crawl, a public archive of web pages, and kept when their CLIP similarity passed a threshold (<a class="cit" href="#ref-schuhmann">Schuhmann et al. 2022</a>). CLIP is a model that matches images to text.</p>
+                  <p>The dataset distributes links and alt text, not images, so what each link returns can change or vanish.</p>
+                  <p>LAION withdrew it on 19 December 2023, after a Stanford Internet Observatory report (<a class="cit" href="#ref-thiel">Thiel 2023</a>), and released <span class="nw">Re-LAION-5B</span> on 30 August 2024 with 2,236 links removed. LAION estimates that about 1,228 of them were already dead (<a class="cit nw" href="#ref-laion">LAION e.V. 2024</a>).</p>
+                </article>
+                <article class="record" aria-labelledby="h-imagenet">
+                  <h4 id="h-imagenet">ImageNet</h4>
+                  <p>About half (49.7%) of the image links in ImageNet are no longer available (<a class="cit nw" href="#ref-lakic">Lakic et al. 2023</a>).</p>
+                  <p>Its creators flagged 1,593 of its 2,832 person categories as potentially offensive and proposed removing them, under the same name (<a class="cit nw" href="#ref-yang">Yang et al. 2020</a>).</p>
+                  <figure class="fig-img" aria-labelledby="fig1-cap">
+                    <div class="bar2" aria-hidden="true"><span class="gone"></span><span class="kept"></span></div>
+                    <ul class="legend label">
+                      <li>No longer available, 49.7%</li>
+                      <li>Still available, 50.3%</li>
+                    </ul>
+                    <figcaption class="label"><span id="fig1-cap">Fig. 1 — ImageNet image links.</span><span>Lakic et al. 2023</span></figcaption>
+                  </figure>
+                </article>
+              </div>
+
+              <div class="case">
+                <h3 class="label" id="h-case">The LAION-5B case</h3>
+                <p style="margin-top:var(--s4)">For art, a dossier keeps two kinds of evidence apart. A sample analysis found art-sale platforms among the sources of a 12-million-image LAION subset (<a class="cit nw" href="#ref-baio">Baio 2022</a>), while artists allege in court that their works were used (<a class="cit" href="#ref-andersen"><i>Andersen v. Stability AI</i></a>). Whether museum open-access collections are included is not yet documented: it is recorded as a gap and as a test against the Re-LAION-5B research release.</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="gen" aria-labelledby="fig2-cap">
+            <p class="hint label">Scroll sideways to see the whole figure.</p>
+            <div class="gen-scroll" tabindex="0" role="region" aria-label="Fig. 2, scrollable">
+              <svg viewBox="0 0 1000 480" role="img" aria-labelledby="fig2-cap fig2-desc">
+                <desc id="fig2-desc">A diagram of LAION-5B's relationships. A text version follows the figure.</desc>
+                <!-- edges -->
+                <path class="e doc" d="M256 70 H334"/>
+                <path class="e doc" d="M346 70 C 420 70, 420 250, 458 250"/>
+                <path class="e doc" d="M256 180 C 380 180, 400 250, 458 250"/>
+                <path class="e con" d="M256 290 C 380 290, 400 250, 458 250"/>
+                <path class="e not" d="M256 400 C 380 400, 440 330, 463 260"/>
+                <path class="e doc" d="M482 250 H 693"/>
+                <path class="e doc" d="M700 147 V 243"/>
+                <path class="e doc" d="M707 250 H 868"/>
+                <path class="e not" d="M880 340 C 880 395, 770 405, 707 405"/>
+                <!-- nodes -->
+                <circle class="n-open" cx="250" cy="70" r="6"/>
+                <rect class="n-open" x="334" y="64" width="12" height="12"/>
+                <circle class="n-open" cx="250" cy="180" r="6"/>
+                <circle class="n-open" cx="250" cy="290" r="6"/>
+                <circle class="n-dot" cx="250" cy="400" r="6"/>
+                <circle class="n-fill" cx="470" cy="250" r="11"/>
+                <circle class="n-open" cx="700" cy="140" r="6"/>
+                <circle class="n-ev" cx="700" cy="250" r="7"/>
+                <circle class="n-fill" cx="880" cy="250" r="11"/>
+                <circle class="n-dot" cx="700" cy="405" r="6"/>
+                <!-- labels: sources -->
+                <text class="nm-s" x="20" y="66">Common Crawl</text>
+                <text class="lb" x="20" y="86">public archive of web pages</text>
+                <text class="lb" x="340" y="50" text-anchor="middle">CLIP filtering</text>
+                <text class="nm-s" x="20" y="176">Art-sale platforms</text>
+                <text class="lb" x="20" y="196">in a 12-million-image subset</text>
+                <text class="nm-s" x="20" y="286">Artists’ works</text>
+                <text class="lb-r" x="20" y="306">alleged in court</text>
+                <text class="nm-s" x="20" y="396">Museum open-access collections</text>
+                <text class="lb" x="20" y="416">not yet documented</text>
+                <!-- labels: LAION-5B (right of the node, below the line) -->
+                <text class="nm" x="486" y="286">LAION-5B</text>
+                <text class="lb" x="486" y="306">5.85 billion image–text pairs</text>
+                <text class="lb" x="486" y="322">links and alt text, not images</text>
+                <!-- labels: events -->
+                <text class="nm-s" x="700" y="96" text-anchor="middle"><tspan x="700">Stanford Internet </tspan><tspan x="700" dy="19">Observatory report</tspan></text>
+                <text class="lb" x="714" y="144">2023</text>
+                <text class="lb-r" x="714" y="222">Withdrawn</text>
+                <text class="lb" x="714" y="238">19 Dec 2023</text>
+                <text class="nm" x="880" y="292" text-anchor="middle">Re-LAION-5B</text>
+                <text class="lb" x="880" y="312" text-anchor="middle">30 Aug 2024</text>
+                <text class="lb" x="880" y="328" text-anchor="middle">2,236 links removed</text>
+                <text class="nm-s" x="686" y="410" text-anchor="end">Museum test</text>
+                <text class="lb" x="686" y="428" text-anchor="end">planned</text>
+              </svg>
+            </div>
+            <ul class="gen-legend label">
+              <li class="doc">Documented</li>
+              <li class="con">Contested</li>
+              <li class="not">Not yet documented or planned</li>
             </ul>
-            <figcaption class="label">Draft visual vocabulary, being tested.</figcaption>
+            <figcaption class="label"><span class="fc-t" id="fig2-cap">Fig. 2 — LAION-5B as a genealogy of typed relationships.</span><span>Line style marks the kind of evidence. An exploratory model, not a verified dossier.</span></figcaption>
+            <details>
+              <summary>Read the figure as text</summary>
+              <ol>
+                <li>Common Crawl to LAION-5B: image–text pairs extracted and kept when their CLIP similarity passed a threshold. Documented (Schuhmann et al. 2022).</li>
+                <li>Art-sale platforms to LAION-5B: found among the sources of a 12-million-image subset by a sample analysis. Documented (Baio 2022).</li>
+                <li>Artists’ works to LAION-5B: inclusion alleged in court. Contested (Andersen v. Stability AI).</li>
+                <li>Museum open-access collections to LAION-5B: inclusion not yet documented.</li>
+                <li>Stanford Internet Observatory report to the withdrawal of LAION-5B, 19 December 2023. Documented (Thiel 2023).</li>
+                <li>LAION-5B to Re-LAION-5B, 30 August 2024, in two variants, with 2,236 links removed. Documented (LAION e.V. 2024).</li>
+                <li>Re-LAION-5B research release to a museum test. Planned.</li>
+              </ol>
+            </details>
           </figure>
 
-          <p>AIPI builds on the Getty Provenance Index, Linked Art, the TEI header, Datasheets for Datasets, Artsheets and the MIT Data Provenance Initiative. None yet combines change over time, graded evidence and art-historical context for image datasets.</p>
-          <p class="not-archive"><strong>AIPI is not an archive.</strong> It does not collect, host or preserve data. It is a reference system for documenting datasets and citing them.</p>
+          <div class="grid">
+            <aside class="principle" aria-label="Guiding principle">
+              <p class="label">Guiding principle</p>
+              <p class="p1">An expired link is a finding.</p>
+              <p class="p2">Undocumented is not the same as absent.</p>
+            </aside>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="sec" id="goals" aria-labelledby="h-goals">
-    <div class="wrap">
-      <div class="run label" aria-hidden="true"><span class="no">§ 03</span><span>03 / 09</span></div>
-      <div class="grid sec-grid">
-        <h2 id="h-goals">Goals</h2>
-        <div class="body">
-          <ol class="goals">
-            <li>Define the problem of AI training data for the humanities.</li>
-            <li>Establish standards for dataset provenance, citation and documentation.</li>
-            <li>Reframe how museums and cultural institutions understand AI and their collections.</li>
-            <li>Promote more diverse and accountable training data ecosystems, attentive to historically underrepresented materials and communities.</li>
-          </ol>
+      <section class="sec" id="approach" aria-labelledby="h-approach">
+        <div class="wrap">
+          <div class="run label" aria-hidden="true"><span class="no">§ 02</span><span>02 / 09</span></div>
+          <div class="grid sec-grid">
+            <h2 id="h-approach">Approach</h2>
+            <div class="body">
+              <p class="lead">AIPI asks what a catalogue raisonné entry would look like for a training dataset, and calls it a dataset dossier.</p>
+              <p>A catalogue raisonné entry gives an object a stable number, lists its owners, sales and literature, and states plainly when its whereabouts are unknown.</p>
+              <p>Unlike a datasheet, written by a dataset’s creators at release, a dossier is compiled by independent researchers over the dataset’s life. It records the dataset as a sequence of states: sources, processes, releases, withdrawals and derived subsets.</p>
+              <p>Each relationship in a dossier carries an evidence status, assigned only from cited primary sources such as dataset papers, release notes, audits and court filings.</p>
+
+              <figure class="ev" aria-labelledby="h-ev">
+                <h3 class="label" id="h-ev">Evidence status</h3>
+                <ul>
+                  <li class="doc"><p><span class="ev-l">Documented</span> <span class="ev-d">— with a cited source</span></p></li>
+                  <li class="inf"><p><span class="ev-l">Inferred</span> <span class="ev-d">— from other evidence</span></p></li>
+                  <li class="con"><p><span class="ev-l">Contested</span> <span class="ev-d">— for example in litigation</span></p></li>
+                  <li class="not"><p><span class="ev-l">Not yet documented</span> <span class="ev-d">— a gap, recorded as a finding</span></p></li>
+                </ul>
+                <figcaption class="label">Draft visual vocabulary, being tested.</figcaption>
+              </figure>
+
+              <p>AIPI builds on the Getty Provenance Index, Linked Art, the TEI header, Datasheets for Datasets, Artsheets and the MIT Data Provenance Initiative. None yet combines change over time, graded evidence and art-historical context for image datasets.</p>
+              <p class="not-archive"><strong>AIPI is not an archive.</strong> It does not collect, host or preserve data. It is a reference system for documenting datasets and citing them.</p>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="sec" id="building" aria-labelledby="h-building">
-    <div class="wrap">
-      <div class="run label" aria-hidden="true"><span class="no">§ 04</span><span>04 / 09</span></div>
-      <div class="grid sec-grid">
-        <h2 id="h-building">What we are building</h2>
-        <div class="body">
-          <p class="lead">AIPI is being built in three layers. None of them is finished.</p>
-          <ol class="layers">
-            <li class="plan">
-              <span class="num" aria-hidden="true">01</span>
-              <div>
-                <h3>Public-facing website</h3>
-                <p class="status label"><i class="mk plan" aria-hidden="true"></i>Status: <b>Planned, spring 2027</b></p>
+      <section class="sec" id="goals" aria-labelledby="h-goals">
+        <div class="wrap">
+          <div class="run label" aria-hidden="true"><span class="no">§ 03</span><span>03 / 09</span></div>
+          <div class="grid sec-grid">
+            <h2 id="h-goals">Goals</h2>
+            <div class="body">
+              <ol class="goals">
+                <li>Define the problem of AI training data for the humanities.</li>
+                <li>Establish standards for dataset provenance, citation and documentation.</li>
+                <li>Reframe how museums and cultural institutions understand AI and their collections.</li>
+                <li>Promote more diverse and accountable training data ecosystems, attentive to historically underrepresented materials and communities.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="building" aria-labelledby="h-building">
+        <div class="wrap">
+          <div class="run label" aria-hidden="true"><span class="no">§ 04</span><span>04 / 09</span></div>
+          <div class="grid sec-grid">
+            <h2 id="h-building">What we are building</h2>
+            <div class="body">
+              <p class="lead">AIPI is being built in three layers. None of them is finished.</p>
+              <ol class="layers">
+                <li class="plan">
+                  <span class="num" aria-hidden="true">01</span>
+                  <div>
+                    <h3>Public-facing website</h3>
+                    <p class="status label"><i class="mk plan" aria-hidden="true"></i>Status: <b>Planned, spring 2027</b></p>
+                  </div>
+                  <div>
+                    <p>Framing the problem.</p>
+                    <p>This page is its first, placeholder form.</p>
+                  </div>
+                </li>
+                <li class="plan">
+                  <span class="num" aria-hidden="true">02</span>
+                  <div>
+                    <h3>The AI Provenance Index Reader</h3>
+                    <p class="status label"><i class="mk plan" aria-hidden="true"></i>Status: <b>Proposed</b></p>
+                  </div>
+                  <p>An anthology and publication environment for writing on AI data provenance: commissioned essays, existing scholarship, interviews and case studies.</p>
+                </li>
+                <li class="tested">
+                  <span class="num" aria-hidden="true">03</span>
+                  <div>
+                    <h3>Dataset dossiers</h3>
+                    <p class="status label"><i class="mk" aria-hidden="true"></i>Status: <b>Being tested</b></p>
+                  </div>
+                  <div>
+                    <p>Prototype entries that document, for a single dataset:</p>
+                    <ul class="dossier-fields">
+                      <li>where it originates;</li>
+                      <li>what it incorporates;</li>
+                      <li>how it was assembled and transformed;</li>
+                      <li>how it has changed over time;</li>
+                      <li>how it circulates;</li>
+                      <li>what legal, ethical or institutional issues it raises.</li>
+                    </ul>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="status" aria-labelledby="h-status">
+        <div class="wrap">
+          <div class="run label" aria-hidden="true"><span class="no">§ 05</span><span>05 / 09</span></div>
+          <div class="grid sec-grid full">
+            <h2 id="h-status">Where the research stands</h2>
+            <div class="body">
+              <p>Status of the work as of November 2026, from established to planned.</p>
+              <div class="stand">
+                <div class="s-est">
+                  <h3><i class="mk est" aria-hidden="true"></i>Established</h3>
+                  <ul>
+                    <li>Annotated bibliography, maintained and updated</li>
+                    <li>Phase 1 study of how image datasets change, fragment and disappear (Creative Catalyst seed grant)</li>
+                    <li>Research framework and collaborative work plan</li>
+                  </ul>
+                </div>
+                <div class="s-test">
+                  <h3><i class="mk" aria-hidden="true"></i>Being tested</h3>
+                  <ul>
+                    <li>Draft dossier fields</li>
+                    <li>Visual vocabulary for evidence status</li>
+                    <li>LAION-5B genealogy drafted from primary sources; further cases under team review</li>
+                  </ul>
+                </div>
+                <div class="s-hyp">
+                  <h3><i class="mk hyp" aria-hidden="true"></i>Working hypothesis</h3>
+                  <ul>
+                    <li>A dataset is cited by its release and its dossier, not by its name alone</li>
+                    <li>Gaps and discontinuities are findings to record, not errors to fix</li>
+                  </ul>
+                </div>
+                <div class="s-plan">
+                  <h3><i class="mk plan" aria-hidden="true"></i>Planned</h3>
+                  <ul>
+                    <li>Working LAION-5B dossier (2027)</li>
+                    <li>Museum test against the Re-LAION-5B research release</li>
+                    <li>Public prototype website and Study Day, Mills College Art Museum (spring 2027)</li>
+                  </ul>
+                </div>
               </div>
-              <div>
-                <p>Framing the problem.</p>
-                <p>This page is its first, placeholder form.</p>
-              </div>
-            </li>
-            <li class="plan">
-              <span class="num" aria-hidden="true">02</span>
-              <div>
-                <h3>The AI Provenance Index Reader</h3>
-                <p class="status label"><i class="mk plan" aria-hidden="true"></i>Status: <b>Proposed</b></p>
-              </div>
-              <p>An anthology and publication environment for writing on AI data provenance: commissioned essays, existing scholarship, interviews and case studies.</p>
-            </li>
-            <li class="tested">
-              <span class="num" aria-hidden="true">03</span>
-              <div>
-                <h3>Dataset dossiers</h3>
-                <p class="status label"><i class="mk" aria-hidden="true"></i>Status: <b>Being tested</b></p>
-              </div>
-              <div>
-                <p>Prototype entries that document, for a single dataset:</p>
-                <ul class="dossier-fields">
-                  <li>where it originates;</li>
-                  <li>what it incorporates;</li>
-                  <li>how it was assembled and transformed;</li>
-                  <li>how it has changed over time;</li>
-                  <li>how it circulates;</li>
-                  <li>what legal, ethical or institutional issues it raises.</li>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="team" aria-labelledby="h-team">
+        <div class="wrap">
+          <div class="run label" aria-hidden="true"><span class="no">§ 06</span><span>06 / 09</span></div>
+          <div class="grid sec-grid">
+            <h2 id="h-team">Team</h2>
+            <div class="body">
+              <div class="rows team">
+                <div class="head label" aria-hidden="true"><span>Name</span><span>Role</span><span>Position</span></div>
+                <ul>
+                  <li class="row lead-row"><span class="name">Gloria Sutton</span><span class="role label">Principal Investigator</span><span class="pos">Associate Professor, Art + Design</span></li>
+                  <li class="row"><span class="name">Sylke René Meyer</span><span class="role label">Co-PI</span><span class="pos">Professor of Creative Practice Research</span></li>
+                  <li class="row"><span class="name">Juliana Rowen Barton</span><span class="role label">Co-Investigator</span><span class="pos">Director, Center for the Arts</span></li>
+                  <li class="row"><span class="name">Jennifer Gradecki</span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Interactive Media &amp; Game Design</span></li>
+                  <li class="row"><span class="name">Derek Curry</span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Art + Design</span></li>
+                  <li class="row"><span class="name">Julia Flanders</span><span class="role label">Consultant</span><span class="pos">Professor of the Practice, English</span></li>
+                  <li class="row"><span class="name">Albert-László Barabási</span><span class="role label">Collaborator</span><span class="pos">BarabásiLab, Network Science Institute</span></li>
+                  <li class="row"><span class="name">Jacopo Mattia Conti</span><span class="role label">Lead Information Architect</span><span class="pos">PhD Student, Network Science Institute (NetSI)</span></li>
                 </ul>
               </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="status" aria-labelledby="h-status">
-    <div class="wrap">
-      <div class="run label" aria-hidden="true"><span class="no">§ 05</span><span>05 / 09</span></div>
-      <div class="grid sec-grid full">
-        <h2 id="h-status">Where the research stands</h2>
-        <div class="body">
-          <p>Status of the work as of November 2026, from established to planned.</p>
-          <div class="stand">
-            <div class="s-est">
-              <h3><i class="mk est" aria-hidden="true"></i>Established</h3>
-              <ul>
-                <li>Annotated bibliography, maintained and updated</li>
-                <li>Phase 1 study of how image datasets change, fragment and disappear (Creative Catalyst seed grant)</li>
-                <li>Research framework and collaborative work plan</li>
-              </ul>
-            </div>
-            <div class="s-test">
-              <h3><i class="mk" aria-hidden="true"></i>Being tested</h3>
-              <ul>
-                <li>Draft dossier fields</li>
-                <li>Visual vocabulary for evidence status</li>
-                <li>LAION-5B genealogy drafted from primary sources; further cases under team review</li>
-              </ul>
-            </div>
-            <div class="s-hyp">
-              <h3><i class="mk hyp" aria-hidden="true"></i>Working hypothesis</h3>
-              <ul>
-                <li>A dataset is cited by its release and its dossier, not by its name alone</li>
-                <li>Gaps and discontinuities are findings to record, not errors to fix</li>
-              </ul>
-            </div>
-            <div class="s-plan">
-              <h3><i class="mk plan" aria-hidden="true"></i>Planned</h3>
-              <ul>
-                <li>Working LAION-5B dossier (2027)</li>
-                <li>Museum test against the Re-LAION-5B research release</li>
-                <li>Public prototype website and Study Day, Mills College Art Museum (spring 2027)</li>
-              </ul>
+              <p class="students">All at Northeastern University. Student research assistants: joining Spring 2027.</p>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="sec" id="team" aria-labelledby="h-team">
-    <div class="wrap">
-      <div class="run label" aria-hidden="true"><span class="no">§ 06</span><span>06 / 09</span></div>
-      <div class="grid sec-grid">
-        <h2 id="h-team">Team</h2>
-        <div class="body">
-          <div class="rows team">
-            <div class="head label" aria-hidden="true"><span>Name</span><span>Role</span><span>Position</span></div>
-            <ul>
-              <li class="row lead-row"><span class="name">Gloria Sutton</span><span class="role label">Principal Investigator</span><span class="pos">Associate Professor, Art + Design</span></li>
-              <li class="row"><span class="name">Sylke René Meyer</span><span class="role label">Co-PI</span><span class="pos">Professor of Creative Practice Research</span></li>
-              <li class="row"><span class="name">Juliana Rowen Barton</span><span class="role label">Co-Investigator</span><span class="pos">Director, Center for the Arts</span></li>
-              <li class="row"><span class="name">Jennifer Gradecki</span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Interactive Media &amp; Game Design</span></li>
-              <li class="row"><span class="name">Derek Curry</span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Art + Design</span></li>
-              <li class="row"><span class="name">Julia Flanders</span><span class="role label">Consultant</span><span class="pos">Professor of the Practice, English</span></li>
-              <li class="row"><span class="name">Albert-László Barabási</span><span class="role label">Collaborator</span><span class="pos">BarabásiLab, Network Science Institute</span></li>
-              <li class="row"><span class="name">Jacopo Mattia Conti</span><span class="role label">Lead Information Architect</span><span class="pos" aria-hidden="true">—</span></li>
-            </ul>
-          </div>
-          <p class="students">All at Northeastern University. Student research assistants: joining Spring 2027.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="events" aria-labelledby="h-events">
-    <div class="wrap">
-      <div class="run label" aria-hidden="true"><span class="no">§ 07</span><span>07 / 09</span></div>
-      <div class="grid sec-grid">
-        <h2 id="h-events">Talks &amp; events</h2>
-        <div class="body">
-          <div class="rows events">
-            <div class="head label" aria-hidden="true"><span>When</span><span>What</span><span>Where</span></div>
-            <ul>
-              <li class="row"><span class="when label">Fall 2026</span><span class="name">PhD Colloquium</span><span class="pos">Center for the Arts</span></li>
-              <li class="row"><span class="when label">Spring 2027</span><span class="name">Study Day</span><span class="pos">Mills College Art Museum, Oakland</span></li>
-              <li class="row"><span class="when label">2027</span><span class="name">Conference presentations</span><span class="pos forthcoming label">Forthcoming</span></li>
-            </ul>
+      <section class="sec" id="events" aria-labelledby="h-events">
+        <div class="wrap">
+          <div class="run label" aria-hidden="true"><span class="no">§ 07</span><span>07 / 09</span></div>
+          <div class="grid sec-grid">
+            <h2 id="h-events">Talks &amp; events</h2>
+            <div class="body">
+              <div class="rows events">
+                <div class="head label" aria-hidden="true"><span>When</span><span>What</span><span>Where</span></div>
+                <ul>
+                  <li class="row"><span class="when label">Fall 2026</span><span class="name">PhD Colloquium</span><span class="pos">Center for the Arts</span></li>
+                  <li class="row"><span class="when label">Spring 2027</span><span class="name">Study Day</span><span class="pos">Mills College Art Museum, Oakland</span></li>
+                  <li class="row"><span class="when label">2027</span><span class="name">Conference presentations</span><span class="pos forthcoming label">Forthcoming</span></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="sec" id="cite" aria-labelledby="h-cite">
-    <div class="wrap">
-      <div class="run label" aria-hidden="true"><span class="no">§ 08</span><span>08 / 09</span></div>
-      <div class="grid sec-grid">
-        <h2 id="h-cite">How to cite this project</h2>
-        <div class="body">
-          <p>To cite this website, please use:</p>
-          <!-- TODO: MLA 9 citation is a proposal. Author order and form to be approved by Gloria Sutton. -->
-          <div class="cite">
-            <div class="cite-head"><span class="label label-b">MLA 9</span><button class="copy" type="button" hidden>Copy citation</button></div>
-            <blockquote id="citation">Sutton, Gloria, et al. <i>AI Provenance Index</i>. Northeastern University, 2026, aiprovenanceindex.github.io. Accessed [day Mon. year].</blockquote>
-            <p class="note">Replace the access date with the date you consulted the site.</p>
+      <section class="sec" id="cite" aria-labelledby="h-cite">
+        <div class="wrap">
+          <div class="run label" aria-hidden="true"><span class="no">§ 08</span><span>08 / 09</span></div>
+          <div class="grid sec-grid">
+            <h2 id="h-cite">How to cite this project</h2>
+            <div class="body">
+              <p>To cite this website, please use:</p>
+              <!-- TODO: MLA 9 citation is a proposal. Author order and form to be approved by Gloria Sutton. -->
+              <div class="cite">
+                <div class="cite-head"><span class="label label-b">MLA 9</span><button class="copy" type="button" hidden>Copy citation</button></div>
+                <blockquote id="citation">Sutton, Gloria, et al. <i>AI Provenance Index</i>. Northeastern University, 2026, aiprovenanceindex.github.io. Accessed [day Mon. year].</blockquote>
+                <p class="note">Replace the access date with the date you consulted the site.</p>
+              </div>
+              <p class="vh" aria-live="polite" id="copy-status"></p>
+            </div>
           </div>
-          <p class="vh" aria-live="polite" id="copy-status"></p>
+        </div>
+      </section>
+
+      <section class="sec" id="references" aria-labelledby="h-references">
+        <div class="wrap">
+          <div class="run label" aria-hidden="true"><span class="no">§ 09</span><span>09 / 09</span></div>
+          <div class="grid sec-grid">
+            <h2 id="h-references">References</h2>
+            <div class="body">
+              <p>Works cited on this page.</p>
+              <ol class="refs">
+                <li id="ref-andersen"><i>Andersen v. Stability AI Ltd.</i> No. 3:23-cv-00201-WHO, United States District Court for the Northern District of California, filed Jan. 2023.</li>
+                <li id="ref-baio">Baio, Andy. “Exploring 12 Million of the 2.3 Billion Images Used to Train Stable Diffusion’s Image Generator.” Waxy.org, 30 Aug. 2022, <a href="https://waxy.org/">waxy.org</a>.</li>
+                <li id="ref-gebru">Gebru, Timnit, et al. “Datasheets for Datasets.” <i>Communications of the ACM</i>, vol. 64, no. 12, 2021, pp. 86–92, <a href="https://doi.org/10.1145/3458723">https://doi.org/10.1145/3458723</a>.</li>
+                <li id="ref-getty">Getty Research Institute. “Getty Provenance Index.” J. Paul Getty Trust, <a href="https://www.getty.edu/research-conservation/tools-databases/provenance/">www.getty.edu/research-conservation/tools-databases/provenance/</a>. Accessed 25 Nov. 2026.</li>
+                <li id="ref-laion">LAION e.V. “Releasing Re-LAION 5B: Transparent Iteration on LAION-5B with Additional Safety Fixes.” LAION, 30 Aug. 2024, <a href="https://laion.ai/blog/relaion-5b/">laion.ai/blog/relaion-5b/</a>.</li>
+                <li id="ref-lakic">Lakic, Viktor, et al. “Link-Rot in Web-Sourced Multimedia Datasets.” <i>MultiMedia Modeling: MMM 2023</i>, Springer, 2023, pp. 476–88, <a href="https://doi.org/10.1007/978-3-031-27077-2_37">https://doi.org/10.1007/978-3-031-27077-2_37</a>.</li>
+                <li id="ref-linkedart">Linked Art. <i>Linked Art</i>. Version 1.0, 19 Feb. 2025, <a href="https://linked.art/">linked.art/</a>.</li>
+                <li id="ref-longpre">Longpre, Shayne, et al. “A Large-Scale Audit of Dataset Licensing and Attribution in AI.” <i>Nature Machine Intelligence</i>, vol. 6, no. 8, 2024, pp. 975–87, <a href="https://doi.org/10.1038/s42256-024-00878-8">https://doi.org/10.1038/s42256-024-00878-8</a>.</li>
+                <li id="ref-schuhmann">Schuhmann, Christoph, et al. “LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models.” <i>Advances in Neural Information Processing Systems</i>, vol. 35, Datasets and Benchmarks Track, 2022, pp. 25278–94.</li>
+                <li id="ref-srinivasan">Srinivasan, Ramya, et al. “Artsheets for Art Datasets.” <i>Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks</i>, vol. 1, 2021.</li>
+                <li id="ref-tei">TEI Consortium, editors. <i>TEI P5: Guidelines for Electronic Text Encoding and Interchange</i>. Text Encoding Initiative Consortium, <a href="https://doi.org/10.5281/zenodo.3413524">https://doi.org/10.5281/zenodo.3413524</a>. Accessed 25 Nov. 2026.</li>
+                <li id="ref-thiel">Thiel, David. <i>Identifying and Eliminating CSAM in Generative ML Training Data and Models</i>. Stanford Internet Observatory, 2023, <a href="https://doi.org/10.25740/kh752sm9123">https://doi.org/10.25740/kh752sm9123</a>.</li>
+                <li id="ref-yang">Yang, Kaiyu, et al. “Towards Fairer Datasets: Filtering and Balancing the Distribution of the People Subtree in the ImageNet Hierarchy.” <i>Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency</i>, ACM, 2020, pp. 547–58, <a href="https://doi.org/10.1145/3351095.3375709">https://doi.org/10.1145/3351095.3375709</a>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="night foot">
+      <div class="wrap">
+        <div class="grid">
+          <p class="foot-statement">A humanities-led research initiative at Northeastern University, partially funded through a College of Arts, Media and Design (CAMD) Creative Catalyst Grant. Developed by the CAMD Center for the Arts in collaboration with BarabásiLab (Network Science Institute).</p>
+          <dl>
+            <div>
+              <dt class="label">Contact</dt>
+              <dd><a href="mailto:conti.j@northeastern.edu">conti.j@northeastern.edu</a></dd>
+            </div>
+            <div>
+              <dt class="label">Last updated</dt>
+              <!-- TODO: update the date at every publish (also in the side menu). -->
+              <dd><time datetime="2026-11-26">26 November 2026</time></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="foot-run label">
+          <span>AIPI / AI Provenance Index</span>
+          <a href="#top">Back to top ↑</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="sec" id="references" aria-labelledby="h-references">
-    <div class="wrap">
-      <div class="run label" aria-hidden="true"><span class="no">§ 09</span><span>09 / 09</span></div>
-      <div class="grid sec-grid">
-        <h2 id="h-references">References</h2>
-        <div class="body">
-          <p>Works cited on this page.</p>
-          <ol class="refs">
-            <li id="ref-gebru">Gebru, Timnit, et al. “Datasheets for Datasets.” <i>Communications of the ACM</i>, vol. 64, no. 12, 2021, pp. 86–92, <a href="https://doi.org/10.1145/3458723">https://doi.org/10.1145/3458723</a>.</li>
-            <li id="ref-getty">Getty Research Institute. “Getty Provenance Index.” J. Paul Getty Trust, <a href="https://www.getty.edu/research-conservation/tools-databases/provenance/">www.getty.edu/research-conservation/tools-databases/provenance/</a>. Accessed 25 Nov. 2026.</li>
-            <li id="ref-laion">LAION e.V. “Releasing Re-LAION 5B: Transparent Iteration on LAION-5B with Additional Safety Fixes.” LAION, 30 Aug. 2024, <a href="https://laion.ai/blog/relaion-5b/">laion.ai/blog/relaion-5b/</a>.</li>
-            <li id="ref-lakic">Lakic, Viktor, et al. “Link-Rot in Web-Sourced Multimedia Datasets.” <i>MultiMedia Modeling: MMM 2023</i>, Springer, 2023, pp. 476–88, <a href="https://doi.org/10.1007/978-3-031-27077-2_37">https://doi.org/10.1007/978-3-031-27077-2_37</a>.</li>
-            <li id="ref-linkedart">Linked Art. <i>Linked Art</i>. Version 1.0, 19 Feb. 2025, <a href="https://linked.art/">linked.art/</a>.</li>
-            <li id="ref-longpre">Longpre, Shayne, et al. “A Large-Scale Audit of Dataset Licensing and Attribution in AI.” <i>Nature Machine Intelligence</i>, vol. 6, no. 8, 2024, pp. 975–87, <a href="https://doi.org/10.1038/s42256-024-00878-8">https://doi.org/10.1038/s42256-024-00878-8</a>.</li>
-            <li id="ref-schuhmann">Schuhmann, Christoph, et al. “LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models.” <i>Advances in Neural Information Processing Systems</i>, vol. 35, Datasets and Benchmarks Track, 2022, pp. 25278–94.</li>
-            <li id="ref-srinivasan">Srinivasan, Ramya, et al. “Artsheets for Art Datasets.” <i>Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks</i>, vol. 1, 2021.</li>
-            <li id="ref-tei">TEI Consortium, editors. <i>TEI P5: Guidelines for Electronic Text Encoding and Interchange</i>. Text Encoding Initiative Consortium, <a href="https://doi.org/10.5281/zenodo.3413524">https://doi.org/10.5281/zenodo.3413524</a>. Accessed 25 Nov. 2026.</li>
-            <li id="ref-thiel">Thiel, David. <i>Identifying and Eliminating CSAM in Generative ML Training Data and Models</i>. Stanford Internet Observatory, 2023, <a href="https://doi.org/10.25740/kh752sm9123">https://doi.org/10.25740/kh752sm9123</a>.</li>
-            <li id="ref-yang">Yang, Kaiyu, et al. “Towards Fairer Datasets: Filtering and Balancing the Distribution of the People Subtree in the ImageNet Hierarchy.” <i>Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency</i>, ACM, 2020, pp. 547–58, <a href="https://doi.org/10.1145/3351095.3375709">https://doi.org/10.1145/3351095.3375709</a>.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="night foot">
-  <div class="wrap">
-    <div class="grid">
-      <p class="foot-statement">A humanities-led research initiative at Northeastern University, partially funded through a College of Arts, Media and Design (CAMD) Creative Catalyst Grant. Developed by the CAMD Center for the Arts in collaboration with BarabásiLab (Network Science Institute).</p>
-      <dl>
-        <div>
-          <dt class="label">Contact</dt>
-          <dd><a href="mailto:conti.j@northeastern.edu">conti.j@northeastern.edu</a></dd>
-        </div>
-        <div>
-          <dt class="label">Last updated</dt>
-          <!-- TODO: update the date at every publish. -->
-          <dd><time datetime="2026-11-26">26 November 2026</time></dd>
-        </div>
-      </dl>
-    </div>
-    <div class="foot-run label">
-      <span>AIPI / AI Provenance Index</span>
-      <a href="#top">Back to top ↑</a>
-    </div>
+    </footer>
   </div>
-</footer>
+</div>
 
 <script>
-/* Copy citation: progressive enhancement only. Without JS the button stays hidden. */
+/* Progressive enhancement only: without JS the page is complete. */
 (function(){
+  /* Copy citation */
   var btn=document.querySelector('.copy'), src=document.getElementById('citation'), live=document.getElementById('copy-status');
-  if(!btn||!src||!navigator.clipboard) return;
-  btn.hidden=false;
-  btn.addEventListener('click',function(){
-    navigator.clipboard.writeText(src.textContent.replace(/\s+/g,' ').trim()).then(function(){
-      btn.textContent='Copied'; live.textContent='Citation copied to clipboard.';
-      setTimeout(function(){btn.textContent='Copy citation'; live.textContent='';},2000);
+  if(btn&&src&&navigator.clipboard){
+    btn.hidden=false;
+    btn.addEventListener('click',function(){
+      navigator.clipboard.writeText(src.textContent.replace(/\s+/g,' ').trim()).then(function(){
+        btn.textContent='Copied'; live.textContent='Citation copied to clipboard.';
+        setTimeout(function(){btn.textContent='Copy citation'; live.textContent='';},2000);
+      });
     });
-  });
+  }
+  /* Side menu: mark the section being read */
+  if('IntersectionObserver' in window){
+    var links={};
+    document.querySelectorAll('.side ol a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(links).forEach(function(k){links[k].removeAttribute('aria-current');});
+          var l=links[en.target.id]; if(l) l.setAttribute('aria-current','true');
+        }
+      });
+    },{rootMargin:'-35% 0px -60% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s);});
+  }
 })();
 </script>
 </body>
