@@ -168,6 +168,9 @@ Last updated: 26 November 2026
 - Back to top
 - Column heads — Team: Name · Role · Position. Talks & events: When · What · Where.
 - Status prefix: Status:
+- Contents (table of contents)
+- Previous · Next (between sections)
+- Link to this section / Link copied (section permalinks)
 
 ---
 
