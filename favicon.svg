@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>AIPI</title>
+  <rect width="64" height="64" rx="6" fill="#17150f"/>
+  <g font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="24" text-anchor="middle">
+    <text x="32" y="29" fill="#eeeae2">AI</text>
+    <text x="32" y="54" fill="#e5603f">PI</text>
+  </g>
+  <line x1="12" y1="35.5" x2="52" y2="35.5" stroke="#a9a397" stroke-width="1.5"/>
+</svg>

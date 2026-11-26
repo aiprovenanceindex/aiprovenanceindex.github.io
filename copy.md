@@ -64,7 +64,9 @@ Source line: Lakic et al. 2023
 
 ## 3. Approach {#approach}
 
-AIPI proposes a kind of public catalogue raisonné for AI training datasets. In art history, a catalogue raisonné records every known work by an artist, together with the history of each one.
+AIPI proposes a kind of public catalogue raisonné for AI training datasets.
+
+In art history, a catalogue raisonné records every known work by an artist, together with the history of each one.
 
 AIPI adapts three art-historical methods to datasets: provenance research, archival description and museum cataloguing. It treats datasets as scholarly objects that evolve over time.
 
