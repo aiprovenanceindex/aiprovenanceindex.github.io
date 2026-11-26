@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  AIPI — VERSION C · "Evidence status"
+  The page applies AIPI's own question to itself: how well documented is each statement?
+  Every passage is set in a ledger row and carries one of five marks. The mark is shown as
+  text (always readable) and as a line style (solid, outline, dashed, dotted, none).
+  An expired link is a finding: what is missing is drawn, not hidden.
+
+  DESIGN SYSTEM
+  Palette (contrast against --paper)
+    --paper  #f2f1ec  page              --paper-2 #e6e5df  absent hatch / bars
+    --ink    #0d0d0c  text (17.2:1)     --ink-2   #55554f  secondary text (6.6:1)
+    --gone   #6e6e68  dotted "absent" lines, empty cells (4.5:1)
+    --trace  #0037e6  interaction + the reader's own trace (6.9:1)
+  Marks
+    Documented     solid 3px rule on the left        marker ■
+    In development 1.5px solid outline box           marker □
+    Proposed       1.5px dashed outline box          marker ⬚ (dashed)
+    Absent         1.5px dotted box + light hatch    marker ⋯ (dotted)
+    Framing        no box                            marker —
+  Type
+    Text + display  Schibsted Grotesk 400/500/700/800 (+ italic 400)
+    Ledger labels   Fragment Mono 400
+    Scale (rem): 0.75 label · 0.875 small · 1.0625/1.125 body · 1.375 lead
+                 · clamp(2.5→5.5) h2 · clamp(3.25→10) h1 · clamp(2.75→8) quote
+  Grid
+    Ledger row = mark column 12.5rem | text column max 46rem (≥900px).
+    <900px: mark label sits above its passage. Side margin clamp(16px, 4vw, 56px), max 1440px.
+  Spacing scale (px): 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72 · 120
+  JavaScript (optional): filter by mark, live tally, reader's access date in the citation.
+  Without JavaScript every passage, mark and figure is present; the tally is static.
+-->
+<title>AI Provenance Index — Defining Provenance Frameworks for AI Training Data</title>
+<meta name="description" content="A humanities-led research initiative at Northeastern University that treats AI training datasets as cultural and scholarly objects.">
+<!-- TODO: NOINDEX — remove this line only after Gloria Sutton approves the site. -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Provenance Index">
+<meta property="og:description" content="A humanities-led research initiative at Northeastern University that treats AI training datasets as cultural and scholarly objects.">
+<meta property="og:url" content="https://aiprovenanceindex.github.io/c/">
+<!-- TODO: og.png is created in Phase 6 (1200×630). -->
+<meta property="og:image" content="https://aiprovenanceindex.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Provenance Index — Defining Provenance Frameworks for AI Training Data">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2f1ec">
+<!-- TODO: favicon.svg is created in Phase 6. -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
+<style>
+:root{
+  --paper:#f2f1ec; --paper-2:#e6e5df; --ink:#0d0d0c; --ink-2:#55554f; --gone:#6e6e68; --trace:#0037e6;
+  --sans:"Schibsted Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono:"Fragment Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px; --s9:120px;
+  --side:clamp(16px, 4vw, 56px); --max:1440px; --gap:clamp(16px, 2.5vw, 40px);
+  --mark-col:12.5rem; --text-col:46rem;
+  --hatch:repeating-linear-gradient(135deg, transparent 0 6px, rgba(110,110,104,.16) 6px 7px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@media (min-width:760px){body{font-size:1.125rem}}
+h1,h2,h3,h4,p,ol,ul,figure,dl,dd{margin:0}
+ol,ul{padding:0;list-style:none}
+h1,h2,h3,.subtitle,.quote{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.nw{white-space:nowrap}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--trace)}
+:focus-visible{outline:2px solid var(--trace);outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.mono{font-family:var(--mono);font-size:.75rem;line-height:1.45;letter-spacing:.02em}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--side)}
+.skip{position:absolute;left:var(--side);top:-100px;z-index:100;background:var(--ink);color:var(--paper);padding:var(--s2) var(--s4)}
+.skip:focus{top:var(--s2)}
+
+/* ── Top line + nav ── */
+.top{border-bottom:1px solid var(--ink)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s6);padding-block:var(--s3)}
+.top nav ul{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5)}
+.top a{text-decoration:none}
+.top a:hover{text-decoration:underline}
+
+/* ── Marks ── */
+.mk{display:inline-block;width:12px;height:12px;flex:none;vertical-align:-1px}
+[data-s="doc"]  > .st .mk, .key [data-s="doc"] .mk{background:var(--ink)}
+[data-s="dev"]  > .st .mk, .key [data-s="dev"] .mk{border:1.5px solid var(--ink)}
+[data-s="prop"] > .st .mk, .key [data-s="prop"] .mk{border:1.5px dashed var(--ink)}
+[data-s="abs"]  > .st .mk, .key [data-s="abs"] .mk{border:1.5px dotted var(--gone);background:var(--hatch)}
+[data-s="fram"] > .st .mk, .key [data-s="fram"] .mk{height:0;border-top:1.5px solid var(--ink);margin-top:6px}
+.st{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s2);font-family:var(--mono);font-size:.75rem;line-height:1.45;color:var(--ink)}
+.st .lb{white-space:nowrap}
+.st .det{flex-basis:100%;color:var(--ink-2);padding-left:20px}
+
+/* Passage boxes by mark */
+.tx{padding:var(--s3) var(--s4);border:1.5px solid transparent;min-width:0}
+[data-s="doc"]  > .tx{border-left:3px solid var(--ink);padding-left:calc(var(--s4) - 1.5px)}
+[data-s="dev"]  > .tx{border-color:var(--ink)}
+[data-s="prop"] > .tx{border:1.5px dashed var(--ink)}
+[data-s="abs"]  > .tx{border:1.5px dotted var(--gone);background:var(--hatch)}
+[data-s="fram"] > .tx{padding-inline:0}
+
+/* Ledger rows */
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2);padding-block:var(--s3)}
+.row + .row{border-top:1px solid var(--paper-2)}
+@media (min-width:900px){
+  .row,.sh{grid-template-columns:var(--mark-col) minmax(0,var(--text-col));column-gap:var(--gap)}
+  .row{align-items:start}
+  .row > .st{padding-top:calc(var(--s3) + 4px)}
+  .row.wide{grid-template-columns:var(--mark-col) minmax(0,1fr)}
+  .ledger.wide-col .row{grid-template-columns:var(--mark-col) minmax(0,1fr)}
+}
+.row > .tx > * + *{margin-top:var(--s3)}
+
+/* Filter (JS) */
+.filter{background:var(--paper);border-bottom:1px solid var(--ink)}
+@media (min-width:900px){.filter{position:sticky;top:0;z-index:20}}
+.filter .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding-block:var(--s2)}
+.filter button{font:inherit;font-family:var(--mono);font-size:.75rem;color:var(--ink);background:transparent;border:1px solid var(--ink-2);padding:6px 10px;min-height:32px;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s2)}
+.filter button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filter button:hover{border-color:var(--trace)}
+body[data-f] main .row, body[data-f] footer .row{transition:opacity .2s}
+body[data-f="doc"]  .row[data-s]:not([data-s="doc"]),
+body[data-f="dev"]  .row[data-s]:not([data-s="dev"]),
+body[data-f="prop"] .row[data-s]:not([data-s="prop"]),
+body[data-f="abs"]  .row[data-s]:not([data-s="abs"]),
+body[data-f="fram"] .row[data-s]:not([data-s="fram"]){opacity:.25}
+@media (prefers-reduced-motion:reduce){body[data-f] main .row, body[data-f] footer .row{transition:none}}
+section[id], #key{scroll-margin-top:56px}
+
+/* ── Hero ── */
+.hero{padding-block:clamp(40px,7vw,96px) var(--s7)}
+.eyebrow{margin-bottom:var(--s5);color:var(--ink-2)}
+h1{font-weight:800;font-size:clamp(3.5rem,15.5vw,10rem);line-height:.86;letter-spacing:-.045em;max-width:9ch}
+.subtitle{font-weight:500;font-size:clamp(1.375rem,2.6vw,2.125rem);line-height:1.15;letter-spacing:-.015em;margin-top:var(--s6);max-width:24ch}
+.hero .row{margin-top:var(--s6);border-top:1px solid var(--ink);padding-top:var(--s4)}
+.hero .row .tx{font-size:1.25rem;line-height:1.45}
+
+/* Key */
+.key{border:1px solid var(--ink);padding:var(--s5);margin-top:var(--s7)}
+.key h2{font-size:1.25rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.key > p{margin-top:var(--s2);color:var(--ink-2)}
+.key ul{display:grid;gap:var(--s3);margin-top:var(--s5)}
+@media (min-width:760px){.key ul{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.key li{display:grid;grid-template-rows:auto auto;gap:var(--s2);align-content:start}
+.key .sw{height:44px;border:1.5px solid transparent;display:flex;align-items:center;padding:0 var(--s3)}
+.key [data-s="doc"] .sw{border-left:3px solid var(--ink)}
+.key [data-s="dev"] .sw{border-color:var(--ink)}
+.key [data-s="prop"] .sw{border:1.5px dashed var(--ink)}
+.key [data-s="abs"] .sw{border:1.5px dotted var(--gone);background:var(--hatch)}
+.key [data-s="fram"] .sw{padding-left:0}
+.key .sw b{font-weight:700;font-size:1rem}
+.key .def{font-size:.9375rem;color:var(--ink-2);line-height:1.4}
+.tally{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--paper-2)}
+
+/* ── Sections ── */
+.sec{padding-block:var(--s8) 0}
+.sh{display:grid;row-gap:var(--s2);border-top:2px solid var(--ink);padding-top:var(--s4);margin-bottom:var(--s5)}
+.sh .code{font-family:var(--mono);font-size:.75rem;padding-top:.6em}
+h2.big{font-weight:700;font-size:clamp(2.5rem,6vw,5.5rem);line-height:.95;letter-spacing:-.035em}
+h3.sub{font-family:var(--mono);font-weight:400;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;padding-top:var(--s5)}
+.tx h4{font-weight:700;font-size:1.375rem;letter-spacing:-.01em;line-height:1.2}
+.lead{font-size:1.375rem;line-height:1.35;letter-spacing:-.01em}
+.quote{font-weight:800;font-size:clamp(2.75rem,8vw,8rem);line-height:.92;letter-spacing:-.045em}
+.quote > span{display:block}
+.quote .x{text-decoration:underline dotted var(--gone);text-decoration-thickness:.06em;text-underline-offset:.12em}
+
+/* Fig. 1 — nodes in mark styles */
+.fig1 ol{display:grid;gap:var(--s2);counter-reset:n}
+@media (min-width:760px){.fig1 ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}}
+.fig1 li{position:relative;padding:var(--s3);border:1.5px solid transparent;font-family:var(--mono);font-size:.8125rem;line-height:1.35;min-height:72px}
+.fig1 li[data-s="doc"]{border-left:3px solid var(--ink)}
+.fig1 li[data-s="abs"]{border:1.5px dotted var(--gone);background:var(--hatch);color:var(--ink-2)}
+.fig1 li .d{display:block;color:var(--ink-2)}
+.fig1 li .m{display:block;margin-top:var(--s2);color:var(--ink-2);font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em}
+@media (min-width:760px){
+  .fig1 li + li::before{content:"";position:absolute;left:-1.5px;top:50%;width:var(--s3);border-top:1px solid var(--ink);transform:translateX(-100%)}
+  .fig1 li{margin-left:var(--s3)}
+  .fig1 li:first-child{margin-left:0}
+}
+figcaption{margin-top:var(--s3);color:var(--ink-2)}
+
+/* Fig. 2 — 1,000 cells, 497 empty */
+.fig2 svg{display:block;width:100%;height:auto;max-width:640px}
+.fig2 .lg{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s3)}
+.fig2 .lg li{display:flex;align-items:center;gap:var(--s2)}
+.fig2 .lg .c{width:12px;height:12px;background:var(--ink)}
+.fig2 .lg .c.e{background:transparent;border:1.5px dotted var(--gone)}
+
+/* Layers */
+.layer h3{font-weight:700;font-size:1.5rem;line-height:1.15;letter-spacing:-.015em}
+.layer .status{font-family:var(--mono);font-size:.75rem}
+.fields{counter-reset:f}
+.fields li{counter-increment:f;display:grid;grid-template-columns:1.75rem 1fr;padding-block:6px;border-top:1px dashed var(--ink-2)}
+.fields li::before{content:counter(f, lower-alpha);font-family:var(--mono);font-size:.75rem;color:var(--ink-2);padding-top:.25em}
+
+/* People + events */
+.cols-head{display:none;color:var(--ink-2)}
+.person{display:grid;gap:2px var(--gap)}
+.person .name{font-weight:700}
+.row > .tx.person > * + *{margin-top:0}
+.person .pos{color:var(--ink-2)}
+@media (min-width:760px){
+  .person{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);align-items:baseline}
+  .cols-head{display:grid}
+  .cols-head .person{padding-inline:var(--s4)}
+}
+@media (min-width:900px){.cols-head{grid-template-columns:var(--mark-col) minmax(0,1fr);column-gap:var(--gap)}}
+.event{grid-template-columns:minmax(0,.6fr) minmax(0,1fr) minmax(0,1.2fr)}
+
+/* Cite */
+.cit{font-size:1.125rem;overflow-wrap:anywhere}
+.cit .acc{background:var(--paper-2);outline:1.5px dotted var(--gone);outline-offset:1px}
+.cit .acc.visit{background:transparent;outline:0;color:var(--trace);font-weight:500}
+.btn{font:inherit;font-family:var(--mono);font-size:.75rem;background:var(--ink);color:var(--paper);border:0;padding:8px 12px;min-height:34px;cursor:pointer}
+.btn:hover{background:var(--trace)}
+.small{font-size:.9375rem;color:var(--ink-2)}
+
+/* Footer */
+footer{margin-top:var(--s9);padding-bottom:var(--s6)}
+footer > .wrap > .ledger{border-top:2px solid var(--ink);padding-top:var(--s4)}
+footer .row .tx{font-size:1rem}
+.foot-run{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--ink)}
+.foot-run a{text-decoration:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="top mono">
+  <div class="wrap">
+    <a href="#top">AIPI / AI Provenance Index</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#building">What we are building</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#events">Talks &amp; events</a></li>
+        <li><a href="#cite">Cite</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- Filter bar: revealed by JavaScript only. -->
+<div class="filter" id="filter" hidden>
+  <div class="wrap mono" role="group" aria-label="Show passages by mark">
+    <span>Show:</span>
+    <button type="button" data-f="" aria-pressed="true">All</button>
+    <button type="button" data-f="doc" aria-pressed="false"><i class="mk" style="background:currentColor"></i>Documented</button>
+    <button type="button" data-f="dev" aria-pressed="false"><i class="mk" style="border:1.5px solid currentColor"></i>In development</button>
+    <button type="button" data-f="prop" aria-pressed="false"><i class="mk" style="border:1.5px dashed currentColor"></i>Proposed</button>
+    <button type="button" data-f="abs" aria-pressed="false"><i class="mk" style="border:1.5px dotted currentColor"></i>Absent</button>
+    <button type="button" data-f="fram" aria-pressed="false"><i class="mk" style="height:0;border-top:1.5px solid currentColor"></i>Framing</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow mono">A research initiative at Northeastern University</p>
+    <h1>AI Provenance Index</h1>
+    <p class="subtitle">Defining Provenance Frameworks for AI Training Data</p>
+    <div class="row" data-s="fram">
+      <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Framing</span><span class="vh">:</span></p>
+      <div class="tx"><p>The AI Provenance Index (AIPI) is a humanities-led research initiative that treats AI training datasets as cultural and scholarly objects: objects that call for provenance, citation and interpretation.</p></div>
+    </div>
+
+    <section class="key" id="key" aria-labelledby="h-key">
+      <h2 id="h-key">Evidence key</h2>
+      <p>Every passage on this page carries one of five marks.</p>
+      <ul>
+        <li data-s="doc"><span class="sw"><b>Documented</b></span><span class="def">Stated with a date, a name or a source.</span></li>
+        <li data-s="dev"><span class="sw"><b>In development</b></span><span class="def">Work under way.</span></li>
+        <li data-s="prop"><span class="sw"><b>Proposed</b></span><span class="def">Planned or forthcoming; not yet done.</span></li>
+        <li data-s="abs"><span class="sw"><b>Absent</b></span><span class="def">What is missing or no longer there.</span></li>
+        <li data-s="fram"><span class="sw"><b>Framing</b></span><span class="def">AIPI's own description and argument.</span></li>
+      </ul>
+      <p class="tally mono" id="tally" aria-live="polite">This page: <span data-n="doc">13</span> documented · <span data-n="dev">2</span> in development · <span data-n="prop">10</span> proposed · <span data-n="abs">4</span> absent · <span data-n="fram">10</span> framing.</p>
+    </section>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="sec" id="problem" aria-labelledby="h-problem">
+    <div class="wrap">
+      <header class="sh"><p class="code">§ 1</p><h2 class="big" id="h-problem">The problem</h2></header>
+      <div class="ledger">
+        <div class="row" data-s="fram">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Framing</span><span class="vh">:</span></p>
+          <div class="tx"><p class="lead">AI systems are trained on very large collections of data. Where these datasets come from is often unclear.</p></div>
+        </div>
+        <div class="row" data-s="fram">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Framing</span><span class="vh">:</span></p>
+          <div class="tx"><p>Datasets also change over time. They fragment into versions and subsets, and parts of them disappear. Museum collections, archives and other cultural materials are absorbed into AI systems without consistent attribution.</p></div>
+        </div>
+        <div class="row" data-s="abs">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Absent</span><span class="vh">:</span><span class="det">A shared standard</span></p>
+          <div class="tx"><p>There is no shared standard for documenting how a dataset is assembled, transformed, versioned and reused.</p></div>
+        </div>
+        <div class="row" data-s="fram">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Framing</span><span class="vh">:</span></p>
+          <div class="tx"><p>AIPI focuses on images and visual culture: art, art history, museum collections and image archives.</p></div>
+        </div>
+
+        <h3 class="sub">Two examples</h3>
+
+        <div class="row" data-s="doc">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p>
+          <div class="tx">
+            <h4>LAION-5B</h4>
+            <p>A large dataset of images paired with text, built from Common Crawl, a public archive of web pages, and filtered with CLIP, a model that matches images to text. LAION withdrew it on 19 December 2023. <span class="nw">Re-LAION-5B</span> followed on 30 August 2024.</p>
+          </div>
+        </div>
+        <div class="row wide">
+          <p class="st mono">Fig. 1</p>
+          <figure class="tx fig1" aria-labelledby="fig1-cap">
+            <ol>
+              <li data-s="doc">Common Crawl<span class="m">Documented</span></li>
+              <li data-s="doc">CLIP filtering<span class="m">Documented</span></li>
+              <li data-s="abs">LAION-5B<span class="m">Absent</span></li>
+              <li data-s="doc">Withdrawn, <span class="d">19 Dec 2023</span><span class="m">Documented</span></li>
+              <li data-s="doc">Re-LAION-5B, <span class="d">30 Aug 2024</span><span class="m">Documented</span></li>
+            </ol>
+            <figcaption class="mono" id="fig1-cap">Fig. 1 — LAION-5B, from source to reissue.</figcaption>
+          </figure>
+        </div>
+
+        <div class="row" data-s="doc">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span><span class="det">Lakic et al. 2023</span></p>
+          <div class="tx">
+            <h4>ImageNet</h4>
+            <p>About half (49.7%) of the image URLs in ImageNet are no longer available (<span class="nw">Lakic et al. 2023</span>).</p>
+          </div>
+        </div>
+        <div class="row wide">
+          <p class="st mono">Fig. 2</p>
+          <figure class="tx fig2" aria-labelledby="fig2-cap">
+            <!-- 1,000 cells (50 × 20): the first 497 are empty (no longer available), 503 are filled. -->
+            <svg viewBox="0 0 500 200" role="img" aria-labelledby="fig2-cap fig2-lg">
+              <defs>
+                <pattern id="cell-full" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" fill="#0d0d0c"/></pattern>
+                <pattern id="cell-gone" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.75" y="1.75" width="6.5" height="6.5" fill="none" stroke="#6e6e68" stroke-width="1" stroke-dasharray="1 1.6"/></pattern>
+              </defs>
+              <rect x="0" y="0" width="500" height="90" fill="url(#cell-gone)"/>
+              <rect x="0" y="90" width="470" height="10" fill="url(#cell-gone)"/>
+              <rect x="470" y="90" width="30" height="10" fill="url(#cell-full)"/>
+              <rect x="0" y="100" width="500" height="100" fill="url(#cell-full)"/>
+            </svg>
+            <ul class="lg mono" id="fig2-lg">
+              <li><i class="c e" aria-hidden="true"></i>No longer available, 49.7%</li>
+              <li><i class="c" aria-hidden="true"></i>Still available, 50.3%</li>
+            </ul>
+            <figcaption class="mono"><span id="fig2-cap">Fig. 2 — ImageNet image URLs.</span> <span class="nw">Lakic et al. 2023</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="row wide" data-s="fram">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Framing</span><span class="vh">:</span></p>
+          <div class="tx"><p class="quote"><span>An <span class="x">expired link</span></span> <span>is a finding.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="approach" aria-labelledby="h-approach">
+    <div class="wrap">
+      <header class="sh"><p class="code">§ 2</p><h2 class="big" id="h-approach">Approach</h2></header>
+      <div class="ledger">
+        <div class="row" data-s="prop">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Proposed</span><span class="vh">:</span></p>
+          <div class="tx"><p class="lead">AIPI proposes a kind of public catalogue raisonné for AI training datasets.</p></div>
+        </div>
+        <div class="row" data-s="fram">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Framing</span><span class="vh">:</span></p>
+          <div class="tx"><p>In art history, a catalogue raisonné records every known work by an artist, together with the history of each one.</p></div>
+        </div>
+        <div class="row" data-s="fram">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Framing</span><span class="vh">:</span></p>
+          <div class="tx"><p>AIPI adapts three art-historical methods to datasets: provenance research, archival description and museum cataloguing. It treats datasets as scholarly objects that evolve over time.</p></div>
+        </div>
+        <div class="row" data-s="fram">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Framing</span><span class="vh">:</span></p>
+          <div class="tx"><p>AIPI builds on the technical and policy work of initiatives such as Data Provenance for AI (MIT) and moves it toward a humanities framework. Other points of reference are the Getty Provenance Index, Linked Art, and Datasheets for Datasets (Gebru <span class="nw">et al.</span>).</p></div>
+        </div>
+        <div class="row" data-s="abs">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Absent</span><span class="vh">:</span><span class="det">No data held</span></p>
+          <div class="tx"><p><strong>AIPI is not an archive.</strong> It does not collect, host or preserve data. It is a reference system for documenting datasets and citing them.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="goals" aria-labelledby="h-goals">
+    <div class="wrap">
+      <header class="sh"><p class="code">§ 3</p><h2 class="big" id="h-goals">Goals</h2></header>
+      <ol class="ledger">
+        <li class="row" data-s="prop"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Proposed</span><span class="vh">:</span></p><div class="tx"><p><span class="mono" aria-hidden="true">1 </span>Define the problem of AI training data for the humanities.</p></div></li>
+        <li class="row" data-s="prop"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Proposed</span><span class="vh">:</span></p><div class="tx"><p><span class="mono" aria-hidden="true">2 </span>Establish standards for dataset provenance, citation and documentation.</p></div></li>
+        <li class="row" data-s="prop"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Proposed</span><span class="vh">:</span></p><div class="tx"><p><span class="mono" aria-hidden="true">3 </span>Reframe how museums and cultural institutions understand AI and their collections.</p></div></li>
+        <li class="row" data-s="prop"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Proposed</span><span class="vh">:</span></p><div class="tx"><p><span class="mono" aria-hidden="true">4 </span>Promote more diverse and accountable training data ecosystems.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="building" aria-labelledby="h-building">
+    <div class="wrap">
+      <header class="sh"><p class="code">§ 4</p><h2 class="big" id="h-building">What we are building</h2></header>
+      <div class="ledger">
+        <div class="row" data-s="fram">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Framing</span><span class="vh">:</span></p>
+          <div class="tx"><p class="lead">AIPI is being built in three layers. None of them is finished.</p></div>
+        </div>
+        <!-- TODO: status labels to be confirmed by Gloria Sutton (see copy.md). -->
+        <ol>
+          <li class="row layer" data-s="dev">
+            <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">In development</span><span class="vh">:</span></p>
+            <div class="tx">
+              <h3><span class="mono" aria-hidden="true">1 </span>Public-facing website</h3>
+              <p class="status">Status: In development</p>
+              <p>Framing the problem.</p>
+            </div>
+          </li>
+          <li class="row layer" data-s="prop">
+            <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Proposed</span><span class="vh">:</span></p>
+            <div class="tx">
+              <h3><span class="mono" aria-hidden="true">2 </span>The AI Provenance Index Reader</h3>
+              <p class="status">Status: Proposed</p>
+              <p>An anthology and publication environment for writing on AI data provenance: commissioned essays, existing scholarship, interviews and case studies.</p>
+            </div>
+          </li>
+          <li class="row layer" data-s="dev">
+            <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">In development</span><span class="vh">:</span></p>
+            <div class="tx">
+              <h3><span class="mono" aria-hidden="true">3 </span>Dataset dossiers</h3>
+              <p class="status">Status: In development</p>
+              <p>Prototype entries that document, for a single dataset:</p>
+              <ul class="fields">
+                <li>where it originates;</li>
+                <li>what it incorporates;</li>
+                <li>how it was assembled and transformed;</li>
+                <li>how it has changed over time;</li>
+                <li>how it circulates;</li>
+                <li>what legal, ethical or institutional issues it raises.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="team" aria-labelledby="h-team">
+    <div class="wrap">
+      <header class="sh"><p class="code">§ 5</p><h2 class="big" id="h-team">Team</h2></header>
+      <div class="ledger wide-col">
+        <div class="cols-head mono" aria-hidden="true"><span></span><span class="person"><span>Name</span><span>Role</span><span>Position</span></span></div>
+        <ul>
+          <li class="row" data-s="doc"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p><p class="tx person"><span class="name">Gloria Sutton</span><span class="role">Principal Investigator</span><span class="pos">Associate Professor, Art + Design</span></p></li>
+          <li class="row" data-s="doc"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p><p class="tx person"><span class="name">Sylke René Meyer</span><span class="role">Co-PI</span><span class="pos">Professor of Creative Practice Research</span></p></li>
+          <li class="row" data-s="doc"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p><p class="tx person"><span class="name">Juliana Rowen Barton</span><span class="role">Co-Investigator</span><span class="pos">Director, Center for the Arts</span></p></li>
+          <li class="row" data-s="doc"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p><p class="tx person"><span class="name">Jennifer Gradecki</span><span class="role">Co-Investigator</span><span class="pos">Associate Professor, Interactive Media &amp; Game Design</span></p></li>
+          <li class="row" data-s="doc"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p><p class="tx person"><span class="name">Derek Curry</span><span class="role">Co-Investigator</span><span class="pos">Associate Professor, Art + Design</span></p></li>
+          <li class="row" data-s="doc"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p><p class="tx person"><span class="name">Julia Flanders</span><span class="role">Consultant</span><span class="pos">Professor of the Practice, English</span></p></li>
+          <li class="row" data-s="doc"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p><p class="tx person"><span class="name">Albert-László Barabási</span><span class="role">Collaborator</span><span class="pos">BarabásiLab, Network Science Institute</span></p></li>
+          <li class="row" data-s="doc"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p><p class="tx person"><span class="name">Jacopo Mattia Conti</span><span class="role">Lead Information Architect &amp; Web Developer</span><span class="pos" aria-hidden="true">—</span></p></li>
+          <li class="row" data-s="prop"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Proposed</span><span class="vh">:</span><span class="det">Spring 2027</span></p><p class="tx">Student research assistants: joining Spring 2027.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="events" aria-labelledby="h-events">
+    <div class="wrap">
+      <header class="sh"><p class="code">§ 6</p><h2 class="big" id="h-events">Talks &amp; events</h2></header>
+      <div class="ledger wide-col">
+        <div class="cols-head mono" aria-hidden="true"><span></span><span class="person event"><span>When</span><span>What</span><span>Where</span></span></div>
+        <ul>
+          <li class="row" data-s="doc"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p><p class="tx person event"><span class="name">Fall 2026</span><span>PhD Colloquium</span><span class="pos">Center for the Arts</span></p></li>
+          <li class="row" data-s="prop"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Proposed</span><span class="vh">:</span></p><p class="tx person event"><span class="name">Spring 2027</span><span>Study Day</span><span class="pos">Mills College Art Museum, Oakland</span></p></li>
+          <li class="row" data-s="prop"><p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Proposed</span><span class="vh">:</span></p><p class="tx person event"><span class="name">2027</span><span>Conference presentations</span><span class="pos">Forthcoming</span></p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cite" aria-labelledby="h-cite">
+    <div class="wrap">
+      <header class="sh"><p class="code">§ 7</p><h2 class="big" id="h-cite">How to cite this project</h2></header>
+      <div class="ledger">
+        <div class="row" data-s="fram">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Framing</span><span class="vh">:</span></p>
+          <div class="tx"><p>To cite this website, please use:</p></div>
+        </div>
+        <!-- TODO: MLA 9 citation is a proposal. Author order and form to be approved by Gloria Sutton. After approval, change this row's mark to Documented. -->
+        <div class="row" data-s="prop">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Proposed</span><span class="vh">:</span><span class="det">MLA 9</span></p>
+          <div class="tx">
+            <p class="cit" id="citation">Sutton, Gloria, et al. <i>AI Provenance Index</i>. Northeastern University, 2026, aiprovenanceindex.github.io. <span id="acc-wrap">Accessed <span class="acc" id="acc">[day Mon. year]</span>.</span></p>
+            <p><button class="btn" type="button" id="copy" hidden>Copy citation</button></p>
+          </div>
+        </div>
+        <div class="row" data-s="abs" id="acc-row">
+          <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb" id="acc-lb">Absent</span><span class="vh">:</span><span class="det" id="acc-det">Access date</span></p>
+          <div class="tx"><p class="small">Replace the access date with the date you consulted the site.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ledger">
+      <div class="row" data-s="doc">
+        <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p>
+        <div class="tx"><p>A humanities-led research initiative funded by a CAMD Creative Catalyst grant, Northeastern University. Developed by the CAMD Center for the Arts in collaboration with BarabásiLab (Network Science Institute).</p></div>
+      </div>
+      <div class="row" data-s="abs">
+        <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Absent</span><span class="vh">:</span></p>
+        <!-- TODO: project email, preferably not a personal address. -->
+        <div class="tx"><p>Contact: [Project email to come]</p></div>
+      </div>
+      <div class="row" data-s="doc">
+        <p class="st"><i class="mk" aria-hidden="true"></i><span class="lb">Documented</span><span class="vh">:</span></p>
+        <!-- TODO: update the date at every publish. -->
+        <div class="tx"><p>Last updated: <time datetime="2026-11-26">26 November 2026</time></p></div>
+      </div>
+    </div>
+    <div class="foot-run mono">
+      <span>AIPI / AI Provenance Index</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<p class="vh" aria-live="polite" id="live"></p>
+
+<script>
+/* All of this is optional. Without JavaScript the page is complete: every passage, mark,
+   figure and the (static) tally are in the HTML. */
+(function(){
+  var live=document.getElementById('live');
+  function say(t){live.textContent=t;setTimeout(function(){live.textContent='';},2000);}
+
+  /* 1. The reader's visit: fill in today's date (MLA 9 month abbreviations). */
+  var M=['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
+  var d=new Date(), acc=document.getElementById('acc'), row=document.getElementById('acc-row');
+  if(acc&&row){
+    acc.textContent=d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();
+    acc.classList.add('visit');
+    row.setAttribute('data-s','doc');
+    document.getElementById('acc-lb').textContent='Documented';
+    document.getElementById('acc-det').textContent='Your visit';
+  }
+
+  /* 2. Live tally, counted from the marks on the page. */
+  var n={doc:0,dev:0,prop:0,abs:0,fram:0};
+  document.querySelectorAll('.row[data-s]').forEach(function(r){var s=r.getAttribute('data-s'); if(s in n) n[s]++;});
+  document.querySelectorAll('#tally [data-n]').forEach(function(el){el.textContent=n[el.getAttribute('data-n')];});
+
+  /* 3. Filter by mark. */
+  var bar=document.getElementById('filter');
+  if(bar){
+    bar.hidden=false;
+    var btns=bar.querySelectorAll('button');
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        var f=b.getAttribute('data-f');
+        btns.forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
+        if(f){document.body.setAttribute('data-f',f);} else {document.body.removeAttribute('data-f');}
+        say(f? b.textContent.trim()+' passages highlighted' : 'All passages shown');
+      });
+    });
+  }
+
+  /* 4. Copy citation. */
+  var btn=document.getElementById('copy'), src=document.getElementById('citation');
+  if(btn&&src&&navigator.clipboard){
+    btn.hidden=false;
+    btn.addEventListener('click',function(){
+      navigator.clipboard.writeText(src.textContent.replace(/\s+/g,' ').trim()).then(function(){
+        btn.textContent='Copied'; say('Citation copied to clipboard.');
+        setTimeout(function(){btn.textContent='Copy citation';},2000);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

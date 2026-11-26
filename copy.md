@@ -174,6 +174,57 @@ Last updated: 26 November 2026
 
 ---
 
+## Version C only — evidence layer
+
+> Version C ("Evidence status") marks every passage of the text above with one of five states. The labels below are new text: an editorial layer for Gloria to approve. The site text itself is unchanged.
+
+**Key heading:** Evidence key
+
+**Key intro:** Every passage on this page carries one of five marks.
+
+- **Documented** — stated with a date, a name or a source.
+- **In development** — work under way.
+- **Proposed** — planned or forthcoming; not yet done.
+- **Absent** — what is missing or no longer there.
+- **Framing** — AIPI's own description and argument.
+
+**Tally line:** This page: [n] documented · [n] in development · [n] proposed · [n] absent · [n] framing.
+
+**Filter (JavaScript only):** Show: All · Documented · In development · Proposed · Absent · Framing
+
+**Reader's visit (JavaScript only):** the access date in the citation is filled in with the reader's own date and its mark changes from *Absent* to *Documented — Your visit*.
+
+**Assignment of marks**
+
+| Passage | Mark | Detail shown |
+|---|---|---|
+| Header sentence | Framing | |
+| Problem ¶1, ¶2, ¶4 | Framing | |
+| Problem ¶3 (no shared standard) | Absent | A shared standard |
+| LAION-5B | Documented | |
+| ImageNet | Documented | Lakic et al. 2023 |
+| "An expired link is a finding." | Framing | |
+| Approach ¶1 (catalogue raisonné) | Proposed | |
+| Approach ¶2–¶4 | Framing | |
+| "AIPI is not an archive." | Absent | No data held |
+| Goals 1–4 | Proposed | |
+| Building intro (three layers) | Framing | |
+| Website / Dossiers | In development | |
+| Reader | Proposed | |
+| Team members | Documented | |
+| Student research assistants | Proposed | Spring 2027 |
+| Fall 2026 event | Documented | |
+| Spring 2027 event, 2027 conferences | Proposed | |
+| Citation intro | Framing | |
+| Citation | Proposed | (to become Documented after approval) |
+| Access date | Absent → Documented with JS | Your visit |
+| Footer statement, Last updated | Documented | |
+| Contact | Absent | |
+
+Fig. 1 in version C marks LAION-5B itself as *Absent* after its withdrawal; the other four nodes are *Documented*.
+
+---
+
 ## Open TODOs and points for approval
 
 > Not published. Keep this list current.
