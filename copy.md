@@ -45,6 +45,17 @@ AIPI focuses on images and visual culture: art, art history, museum collections 
 
 **ImageNet.** About half (49.7%) of the image URLs in ImageNet are no longer available (Lakic et al. 2023).
 
+### Figures
+
+> Every version shows these two figures, each in its own visual language, using only these labels and the facts above.
+
+**Fig. 1 — LAION-5B, from source to reissue.**
+Labels: Common Crawl · CLIP filtering · LAION-5B · Withdrawn, 19 Dec 2023 · Re-LAION-5B, 30 Aug 2024
+
+**Fig. 2 — ImageNet image URLs.**
+Labels: No longer available, 49.7% · Still available, 50.3%
+Source line: Lakic et al. 2023
+
 > Pull quote, set large in every version:
 
 **An expired link is a finding.**
@@ -140,9 +151,23 @@ Note under the citation: Replace the access date with the date you consulted the
 
 A humanities-led research initiative funded by a CAMD Creative Catalyst grant, Northeastern University. Developed by the CAMD Center for the Arts in collaboration with BarabásiLab (Network Science Institute).
 
-Contact: [TODO: project email, preferably not a personal address]
+Contact: [Project email to come]
+
+> TODO: project email, preferably not a personal address. Until then the placeholder above is shown.
 
 Last updated: 26 November 2026
+
+---
+
+## Interface strings
+
+> Short functional labels, the same in every version.
+
+- Skip to content
+- Copy citation / Copied / Citation copied to clipboard.
+- Back to top
+- Column heads — Team: Name · Role · Position. Talks & events: When · What · Where.
+- Status prefix: Status:
 
 ---
 

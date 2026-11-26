@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  AIPI — VERSION A · "The proposal"
+  Faithful to the visual identity of the Information+ 2027 proposal, adapted to the screen.
+
+  DESIGN SYSTEM
+  Palette (from the PDF; contrast measured against --paper)
+    --paper      #eeeae2  page background
+    --paper-2    #e9e4da  secondary surface
+    --paper-3    #f6f3ed  cards / records
+    --ink        #17150f  text, strong rules (15.2:1)
+    --ink-2      #67635b  secondary text (4.98:1; PDF #6e6a62 darkened for AA)
+    --rule       #aba59a  thin rules (non-text)
+    --rule-soft  #cfc9bc  hairlines (non-text)
+    --accent     #d4421e  large display text only (3.81:1, AA large)
+    --accent-text#b8361a  small accent text (4.89:1)
+    --night      #17150f  header / footer ground
+    --night-text #eeeae2  text on night (15.2:1)
+    --night-2    #a9a397  secondary on night (7.3:1)
+    --night-acc  #e5603f  accent on night (5.3:1)
+  Type
+    Display  Instrument Serif 400 (+ italic, accent for the key word)
+    Text     Instrument Sans 400/600/700
+    Labels   IBM Plex Mono 400/700, uppercase, tracked +0.12em
+    Scale (rem): 0.75 label · 0.875 small · 1.0625/1.125 body · 1.375 lead
+                 · 1.75 h4 · clamp(2.5→4) h2 · clamp(3→7) pull · clamp(3.5→9) h1
+  Grid
+    12 columns, max 1320px, gutter clamp(16px, 2vw, 24px),
+    side margin clamp(16px, 4.5vw, 64px). Sections: title cols 1–4, body cols 5–12.
+    Breakpoints: 760px (two-column layouts), 1200px (sticky running head).
+  Spacing scale (px): 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72 · 112
+  Lines
+    1px ink = section rule / established; 1px outline = in development;
+    1px dotted = proposed / missing (the PDF's evidence-status vocabulary).
+-->
+<title>AI Provenance Index — Defining Provenance Frameworks for AI Training Data</title>
+<meta name="description" content="A humanities-led research initiative at Northeastern University that treats AI training datasets as cultural and scholarly objects.">
+<!-- TODO: NOINDEX — remove this line only after Gloria Sutton approves the site. -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Provenance Index">
+<meta property="og:description" content="A humanities-led research initiative at Northeastern University that treats AI training datasets as cultural and scholarly objects.">
+<meta property="og:url" content="https://aiprovenanceindex.github.io/a/">
+<!-- TODO: og.png is created in Phase 6 (1200×630). -->
+<meta property="og:image" content="https://aiprovenanceindex.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Provenance Index — Defining Provenance Frameworks for AI Training Data">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17150f">
+<!-- TODO: favicon.svg is created in Phase 6. -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{
+  --paper:#eeeae2; --paper-2:#e9e4da; --paper-3:#f6f3ed;
+  --ink:#17150f; --ink-2:#67635b; --rule:#aba59a; --rule-soft:#cfc9bc;
+  --accent:#d4421e; --accent-text:#b8361a;
+  --night:#17150f; --night-line:#34302a; --night-text:#eeeae2; --night-2:#a9a397; --night-acc:#e5603f;
+
+  --serif:"Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans:"Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px; --s9:112px;
+  --margin:clamp(16px, 4.5vw, 64px);
+  --gutter:clamp(16px, 2vw, 24px);
+  --max:1320px;
+  --sec-pad:clamp(64px, 9vw, 112px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:1.0625rem;line-height:1.55;
+  font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
+}
+@media (min-width:760px){body{font-size:1.125rem}}
+h1,h2,h3,h4,p,ol,ul,figure,dl,dd{margin:0}
+h1,h2,h3,h4,.subtitle,.lead,.eyebrow,.pull,.foot-statement{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.nw{white-space:nowrap}
+ol,ul{padding:0;list-style:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:0.18em}
+a:hover{color:var(--accent-text)}
+strong{font-weight:700}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:1px}
+.night :focus-visible{outline-color:var(--night-acc)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+.skip{position:absolute;left:var(--margin);top:-100px;z-index:100;background:var(--paper);color:var(--ink);
+  font:700 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:var(--s3) var(--s4)}
+.skip:focus{top:var(--s3)}
+
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--margin)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.grid>*{grid-column:1/-1}
+
+.label{font-family:var(--mono);font-size:.75rem;line-height:1.4;letter-spacing:.12em;text-transform:uppercase}
+.label-b{font-weight:700}
+
+/* ───────────── Night: running head, hero, footer ───────────── */
+.night{background:var(--night);color:var(--night-text)}
+.night a:hover{color:var(--night-acc)}
+
+.bar{border-bottom:1px solid var(--night-line);background:var(--night);color:var(--night-text);position:relative;z-index:10}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s3) var(--s6);padding-block:var(--s4)}
+.brand{text-decoration:none;white-space:nowrap}
+.brand span{color:var(--night-2)}
+.nav ul{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
+.nav a{text-decoration:none;color:var(--night-text);display:inline-block;padding-block:var(--s1)}
+.nav a .n{color:var(--night-acc);margin-right:.5em}
+.nav a:hover{color:var(--night-acc)}
+@media (min-width:1200px){
+  .bar{position:sticky;top:0}
+  section[id]{scroll-margin-top:64px}
+}
+
+.hero{padding-block:clamp(48px,8vw,104px) clamp(56px,8vw,96px)}
+.hero .grid{row-gap:var(--s7);align-items:end}
+.eyebrow{color:var(--night-acc);font-weight:700;margin-bottom:var(--s5)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(4.25rem,19vw,9rem);line-height:.9;letter-spacing:-.015em}
+h1 span{display:block}
+h1 em{color:var(--night-acc);font-style:italic}
+.subtitle{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.125rem);line-height:1.15;margin-top:var(--s6);max-width:26ch}
+.lede{margin-top:var(--s5);max-width:44ch;color:var(--night-2);font-size:1.0625rem}
+@media (min-width:760px){.lede{font-size:1.125rem}}
+
+/* Fig. 1 — vertical genealogy, PDF node vocabulary */
+.fig1{border-top:1px solid var(--night-line);padding-top:var(--s5)}
+.fig1 ol{position:relative}
+.fig1 li{position:relative;padding:0 0 var(--s5) 36px;min-height:48px}
+.fig1 li:last-child{padding-bottom:0;min-height:0}
+.fig1 li::before{content:"";position:absolute;left:5px;top:5px;width:11px;height:11px;border:1px solid var(--night-text);border-radius:50%;background:var(--night);z-index:1}
+.fig1 li::after{content:"";position:absolute;left:10px;top:16px;bottom:-5px;border-left:1px solid var(--night-2)}
+.fig1 li:last-child::after{display:none}
+.fig1 .process::before{border-radius:0}
+.fig1 .dataset::before{background:var(--night-text);width:13px;height:13px;left:4px;top:4px}
+.fig1 .event::before{background:var(--night-acc);border-color:var(--night-acc)}
+.fig1 .event::after{border-left-style:dashed;border-left-color:var(--night-acc)}
+.fig1 .t{display:block;color:var(--night-text)}
+.fig1 .d{display:block;color:var(--night-acc)}
+.fig1 figcaption{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--night-line);color:var(--night-2)}
+@media (min-width:760px){
+  .hero-text{grid-column:1/span 7}
+  .fig1{grid-column:9/span 4;border-top:0;padding-top:0}
+  .fig1 li{padding-bottom:var(--s6);min-height:64px}
+}
+
+/* ───────────── Sections ───────────── */
+.sec{padding-block:var(--sec-pad)}
+.sec + .sec{padding-top:0}
+.run{display:flex;justify-content:space-between;gap:var(--s4);border-top:1px solid var(--ink);padding-top:var(--s3);margin-bottom:var(--s7);color:var(--ink-2)}
+.run .no{color:var(--accent-text);font-weight:700}
+.sec-grid{row-gap:var(--s6)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,5vw,4rem);line-height:1;letter-spacing:-.01em;max-width:12ch}
+.body > * + *{margin-top:var(--s5)}
+.body p{max-width:62ch}
+.lead{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;max-width:30ch!important}
+@media (min-width:760px){
+  .sec-grid h2{grid-column:1/span 4}
+  .sec-grid .body{grid-column:5/span 8}
+}
+@media (min-width:1080px){.sec-grid .body{grid-column:6/span 7}}
+
+h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
+
+/* Records (examples) */
+.records{display:grid;gap:var(--gutter);margin-top:var(--s4)!important}
+@media (min-width:900px){.records{grid-template-columns:1fr 1fr}}
+.record{background:var(--paper-3);border:1px solid var(--ink);padding:var(--s5);display:flex;flex-direction:column}
+.record h4{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.1;padding-bottom:var(--s3);border-bottom:1px solid var(--ink);margin-bottom:var(--s4)}
+.record p{font-size:1rem;line-height:1.55}
+
+/* Fig. 2 — ImageNet bar: solid = still there, dotted = gone */
+.fig2{margin-top:auto;padding-top:var(--s5)}
+.bar2{display:flex;height:28px;gap:3px}
+.bar2 .gone{flex:0 0 49.7%;border:1px dotted var(--accent-text);background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(184,54,26,.18) 5px 6px)}
+.bar2 .kept{flex:1;background:var(--ink)}
+.fig2 .legend{display:grid;gap:var(--s1);margin-top:var(--s3)}
+.fig2 .legend li{display:flex;align-items:center;gap:var(--s2)}
+.fig2 .legend li::before{content:"";width:18px;height:10px;flex:none;background:var(--ink)}
+.fig2 .legend li:first-child{color:var(--accent-text)}
+.fig2 .legend li:first-child::before{background:transparent;border:1px dotted var(--accent-text)}
+.fig2 figcaption{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--rule-soft);color:var(--ink-2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s4)}
+
+/* Pull quote */
+.pull{font-family:var(--serif);font-size:clamp(3rem,16vw,7.5rem);line-height:.95;letter-spacing:-.015em;padding-block:var(--s8) 0}
+.pull span{display:block}
+.pull em{color:var(--accent);font-style:italic}
+
+/* Approach */
+.not-archive{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding-block:var(--s4);margin-top:var(--s6)!important}
+
+/* Goals */
+.goals{display:grid;gap:var(--s6) var(--gutter);counter-reset:g}
+@media (min-width:760px){.goals{grid-template-columns:1fr 1fr}}
+.goals li{border-top:1px solid var(--ink);padding-top:var(--s4);counter-increment:g}
+.goals li::before{content:"0" counter(g);display:block;font-family:var(--serif);font-size:3rem;line-height:1;color:var(--accent);margin-bottom:var(--s4)}
+.goals li{font-size:1.0625rem;max-width:34ch}
+
+/* Layers */
+.layers > li{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3) var(--gutter);padding-block:var(--s5) var(--s6);border-top:1px solid var(--ink)}
+.layers > li.proposed{border-top:1px dotted var(--accent-text)}
+.layers .num{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--accent)}
+.layers h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.1}
+.status{display:flex;align-items:center;white-space:nowrap;gap:var(--s2);margin-top:var(--s3);color:var(--ink-2)}
+.status b{color:var(--ink);font-weight:700}
+.status::before{content:"";width:11px;height:11px;border-radius:50%;border:1px solid var(--ink);flex:none}
+.proposed .status b{color:var(--accent-text)}
+.proposed .status::before{border:1px dotted var(--accent-text)}
+.layers p{font-size:1rem;max-width:52ch}
+.dossier-fields{margin-top:var(--s3)}
+.dossier-fields li{border-top:1px solid var(--rule-soft);padding-block:var(--s2);font-size:1rem}
+.dossier-fields li:last-child{border-bottom:1px solid var(--rule-soft)}
+@media (min-width:760px){
+  .layers > li{grid-template-columns:3.5rem minmax(0,5fr) minmax(0,6fr)}
+}
+
+/* Team + events: ruled rows */
+.rows .head{color:var(--ink-2);padding-bottom:var(--s2);display:none}
+.rows .row{border-top:1px solid var(--rule);padding-block:var(--s3);display:grid;gap:var(--s1) var(--gutter)}
+.rows .row:last-child{border-bottom:1px solid var(--rule)}
+.rows .name{font-family:var(--serif);font-size:1.5rem;line-height:1.15}
+.rows .role{color:var(--accent-text);font-weight:700}
+.rows .pos{color:var(--ink-2);font-size:1rem}
+.rows .row.lead-row{border-top:1px solid var(--ink)}
+@media (min-width:760px){
+  .rows .head{display:grid;gap:var(--gutter)}
+  .team .head,.team .row{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.15fr);align-items:baseline}
+  .events .head,.events .row{grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1.2fr);align-items:baseline}
+}
+.team .when,.events .when{font-weight:700}
+.events .forthcoming{color:var(--accent-text)}
+.students{color:var(--ink-2);font-style:italic}
+
+/* Cite */
+.cite{border:1px solid var(--ink);background:var(--paper-3);margin-top:var(--s6)!important}
+.cite .cite-head{background:var(--ink);color:var(--night-text);padding:var(--s3) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4)}
+.cite blockquote{margin:0;padding:var(--s5);font-size:1.125rem;line-height:1.5;overflow-wrap:anywhere}
+.cite .note{padding:0 var(--s5) var(--s5);color:var(--ink-2);font-size:.9375rem}
+.copy{font:700 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:transparent;color:var(--night-text);
+  border:1px solid var(--night-2);padding:var(--s2) var(--s3);cursor:pointer;min-height:32px}
+.copy:hover{border-color:var(--night-acc);color:var(--night-acc)}
+.copy:focus-visible{outline-color:var(--night-acc)}
+
+/* Footer */
+.foot{padding-block:var(--s8) var(--s6)}
+.foot .grid{row-gap:var(--s6)}
+.foot-statement{font-family:var(--serif);font-size:clamp(1.375rem,2.2vw,1.75rem);line-height:1.25;max-width:36ch}
+.foot dl{display:grid;gap:var(--s4)}
+.foot dt{color:var(--night-2);margin-bottom:var(--s1)}
+.foot dd{font-size:1rem}
+.foot .todo{color:var(--night-acc)}
+.foot-run{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s3);border-top:1px solid var(--night-line);margin-top:var(--s8);padding-top:var(--s3);color:var(--night-2)}
+.foot-run a{text-decoration:none}
+@media (min-width:760px){
+  .foot-statement{grid-column:1/span 7}
+  .foot dl{grid-column:9/span 4}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="night">
+  <div class="bar">
+    <div class="wrap">
+      <a class="brand label" href="#top">AIPI <span>/</span> AI Provenance Index</a>
+      <nav class="nav label" aria-label="Sections">
+        <ul>
+          <li><a href="#problem"><span class="n">01</span>Problem</a></li>
+          <li><a href="#approach"><span class="n">02</span>Approach</a></li>
+          <li><a href="#goals"><span class="n">03</span>Goals</a></li>
+          <li><a href="#building"><span class="n">04</span>What we are building</a></li>
+          <li><a href="#team"><span class="n">05</span>Team</a></li>
+          <li><a href="#events"><span class="n">06</span>Talks &amp; events</a></li>
+          <li><a href="#cite"><span class="n">07</span>Cite</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="hero" id="top">
+    <div class="wrap grid">
+      <div class="hero-text">
+        <p class="eyebrow label">A research initiative at Northeastern University</p>
+        <h1><span>AI</span> <span><em>Provenance</em></span> <span>Index</span></h1>
+        <p class="subtitle">Defining Provenance Frameworks for AI Training Data</p>
+        <p class="lede">The AI Provenance Index (AIPI) is a humanities-led research initiative that treats AI training datasets as cultural and scholarly objects: objects that call for provenance, citation and interpretation.</p>
+      </div>
+
+      <figure class="fig1" aria-labelledby="fig1-cap">
+        <ol class="label">
+          <li class="source"><span class="t">Common Crawl</span></li>
+          <li class="process"><span class="t">CLIP filtering</span></li>
+          <li class="dataset"><span class="t">LAION-5B</span></li>
+          <li class="event"><span class="t">Withdrawn,</span> <span class="d">19 Dec 2023</span></li>
+          <li class="dataset"><span class="t">Re-LAION-5B,</span> <span class="d">30 Aug 2024</span></li>
+        </ol>
+        <figcaption id="fig1-cap" class="label">Fig. 1 — LAION-5B, from source to reissue.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="sec" id="problem" aria-labelledby="h-problem">
+    <div class="wrap">
+      <div class="run label" aria-hidden="true"><span class="no">§ 01</span><span>01 / 07</span></div>
+      <div class="grid sec-grid">
+        <h2 id="h-problem">The problem</h2>
+        <div class="body">
+          <p class="lead">AI systems are trained on very large collections of data. Where these datasets come from is often unclear.</p>
+          <p>Datasets also change over time. They fragment into versions and subsets, and parts of them disappear. Museum collections, archives and other cultural materials are absorbed into AI systems without consistent attribution.</p>
+          <p>There is no shared standard for documenting how a dataset is assembled, transformed, versioned and reused.</p>
+          <p>AIPI focuses on images and visual culture: art, art history, museum collections and image archives.</p>
+
+          <h3 class="label">Two examples</h3>
+          <div class="records">
+            <article class="record" aria-labelledby="h-laion">
+              <h4 id="h-laion">LAION-5B</h4>
+              <p>A large dataset of images paired with text, built from Common Crawl, a public archive of web pages, and filtered with CLIP, a model that matches images to text. LAION withdrew it on 19 December 2023. <span class="nw">Re-LAION-5B</span> followed on 30 August 2024.</p>
+            </article>
+            <article class="record" aria-labelledby="h-imagenet">
+              <h4 id="h-imagenet">ImageNet</h4>
+              <p>About half (49.7%) of the image URLs in ImageNet are no longer available (<span class="nw">Lakic et al. 2023</span>).</p>
+              <figure class="fig2" aria-labelledby="fig2-cap">
+                <div class="bar2" aria-hidden="true"><span class="gone"></span><span class="kept"></span></div>
+                <ul class="legend label">
+                  <li>No longer available, 49.7%</li>
+                  <li>Still available, 50.3%</li>
+                </ul>
+                <figcaption class="label"><span id="fig2-cap">Fig. 2 — ImageNet image URLs.</span><span>Lakic et al. 2023</span></figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </div>
+      <p class="pull"><span>An expired link</span> <span><em>is a finding.</em></span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="approach" aria-labelledby="h-approach">
+    <div class="wrap">
+      <div class="run label" aria-hidden="true"><span class="no">§ 02</span><span>02 / 07</span></div>
+      <div class="grid sec-grid">
+        <h2 id="h-approach">Approach</h2>
+        <div class="body">
+          <p class="lead">AIPI proposes a kind of public catalogue raisonné for AI training datasets.</p>
+          <p>In art history, a catalogue raisonné records every known work by an artist, together with the history of each one.</p>
+          <p>AIPI adapts three art-historical methods to datasets: provenance research, archival description and museum cataloguing. It treats datasets as scholarly objects that evolve over time.</p>
+          <p>AIPI builds on the technical and policy work of initiatives such as Data Provenance for AI (MIT) and moves it toward a humanities framework. Other points of reference are the Getty Provenance Index, Linked Art, and Datasheets for Datasets (Gebru <span class="nw">et al.</span>).</p>
+          <p class="not-archive"><strong>AIPI is not an archive.</strong> It does not collect, host or preserve data. It is a reference system for documenting datasets and citing them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="goals" aria-labelledby="h-goals">
+    <div class="wrap">
+      <div class="run label" aria-hidden="true"><span class="no">§ 03</span><span>03 / 07</span></div>
+      <div class="grid sec-grid">
+        <h2 id="h-goals">Goals</h2>
+        <div class="body">
+          <ol class="goals">
+            <li>Define the problem of AI training data for the humanities.</li>
+            <li>Establish standards for dataset provenance, citation and documentation.</li>
+            <li>Reframe how museums and cultural institutions understand AI and their collections.</li>
+            <li>Promote more diverse and accountable training data ecosystems.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="building" aria-labelledby="h-building">
+    <div class="wrap">
+      <div class="run label" aria-hidden="true"><span class="no">§ 04</span><span>04 / 07</span></div>
+      <div class="grid sec-grid">
+        <h2 id="h-building">What we are building</h2>
+        <div class="body">
+          <p class="lead">AIPI is being built in three layers. None of them is finished.</p>
+          <!-- TODO: status labels to be confirmed by Gloria Sutton (see copy.md). -->
+          <ol class="layers">
+            <li class="dev">
+              <span class="num" aria-hidden="true">01</span>
+              <div>
+                <h3>Public-facing website</h3>
+                <p class="status label">Status: <b>In development</b></p>
+              </div>
+              <p>Framing the problem.</p>
+            </li>
+            <li class="proposed">
+              <span class="num" aria-hidden="true">02</span>
+              <div>
+                <h3>The AI Provenance Index Reader</h3>
+                <p class="status label">Status: <b>Proposed</b></p>
+              </div>
+              <p>An anthology and publication environment for writing on AI data provenance: commissioned essays, existing scholarship, interviews and case studies.</p>
+            </li>
+            <li class="dev">
+              <span class="num" aria-hidden="true">03</span>
+              <div>
+                <h3>Dataset dossiers</h3>
+                <p class="status label">Status: <b>In development</b></p>
+              </div>
+              <div>
+                <p>Prototype entries that document, for a single dataset:</p>
+                <ul class="dossier-fields">
+                  <li>where it originates;</li>
+                  <li>what it incorporates;</li>
+                  <li>how it was assembled and transformed;</li>
+                  <li>how it has changed over time;</li>
+                  <li>how it circulates;</li>
+                  <li>what legal, ethical or institutional issues it raises.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="team" aria-labelledby="h-team">
+    <div class="wrap">
+      <div class="run label" aria-hidden="true"><span class="no">§ 05</span><span>05 / 07</span></div>
+      <div class="grid sec-grid">
+        <h2 id="h-team">Team</h2>
+        <div class="body">
+          <div class="rows team">
+            <div class="head label" aria-hidden="true"><span>Name</span><span>Role</span><span>Position</span></div>
+            <ul>
+              <li class="row lead-row"><span class="name">Gloria Sutton</span><span class="role label">Principal Investigator</span><span class="pos">Associate Professor, Art + Design</span></li>
+              <li class="row"><span class="name">Sylke René Meyer</span><span class="role label">Co-PI</span><span class="pos">Professor of Creative Practice Research</span></li>
+              <li class="row"><span class="name">Juliana Rowen Barton</span><span class="role label">Co-Investigator</span><span class="pos">Director, Center for the Arts</span></li>
+              <li class="row"><span class="name">Jennifer Gradecki</span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Interactive Media &amp; Game Design</span></li>
+              <li class="row"><span class="name">Derek Curry</span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Art + Design</span></li>
+              <li class="row"><span class="name">Julia Flanders</span><span class="role label">Consultant</span><span class="pos">Professor of the Practice, English</span></li>
+              <li class="row"><span class="name">Albert-László Barabási</span><span class="role label">Collaborator</span><span class="pos">BarabásiLab, Network Science Institute</span></li>
+              <li class="row"><span class="name">Jacopo Mattia Conti</span><span class="role label">Lead Information Architect &amp; Web Developer</span><span class="pos" aria-hidden="true">—</span></li>
+            </ul>
+          </div>
+          <p class="students">Student research assistants: joining Spring 2027.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="events" aria-labelledby="h-events">
+    <div class="wrap">
+      <div class="run label" aria-hidden="true"><span class="no">§ 06</span><span>06 / 07</span></div>
+      <div class="grid sec-grid">
+        <h2 id="h-events">Talks &amp; events</h2>
+        <div class="body">
+          <div class="rows events">
+            <div class="head label" aria-hidden="true"><span>When</span><span>What</span><span>Where</span></div>
+            <ul>
+              <li class="row"><span class="when label">Fall 2026</span><span class="name">PhD Colloquium</span><span class="pos">Center for the Arts</span></li>
+              <li class="row"><span class="when label">Spring 2027</span><span class="name">Study Day</span><span class="pos">Mills College Art Museum, Oakland</span></li>
+              <li class="row"><span class="when label">2027</span><span class="name">Conference presentations</span><span class="pos forthcoming label">Forthcoming</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cite" aria-labelledby="h-cite">
+    <div class="wrap">
+      <div class="run label" aria-hidden="true"><span class="no">§ 07</span><span>07 / 07</span></div>
+      <div class="grid sec-grid">
+        <h2 id="h-cite">How to cite this project</h2>
+        <div class="body">
+          <p>To cite this website, please use:</p>
+          <!-- TODO: MLA 9 citation is a proposal. Author order and form to be approved by Gloria Sutton. -->
+          <div class="cite">
+            <div class="cite-head"><span class="label label-b">MLA 9</span><button class="copy" type="button" hidden>Copy citation</button></div>
+            <blockquote id="citation">Sutton, Gloria, et al. <i>AI Provenance Index</i>. Northeastern University, 2026, aiprovenanceindex.github.io. Accessed [day Mon. year].</blockquote>
+            <p class="note">Replace the access date with the date you consulted the site.</p>
+          </div>
+          <p class="vh" aria-live="polite" id="copy-status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="night foot">
+  <div class="wrap">
+    <div class="grid">
+      <p class="foot-statement">A humanities-led research initiative funded by a CAMD Creative Catalyst grant, Northeastern University. Developed by the CAMD Center for the Arts in collaboration with BarabásiLab (Network Science Institute).</p>
+      <dl>
+        <div>
+          <dt class="label">Contact</dt>
+          <!-- TODO: project email, preferably not a personal address. -->
+          <dd class="todo">[Project email to come]</dd>
+        </div>
+        <div>
+          <dt class="label">Last updated</dt>
+          <!-- TODO: update the date at every publish. -->
+          <dd><time datetime="2026-11-26">26 November 2026</time></dd>
+        </div>
+      </dl>
+    </div>
+    <div class="foot-run label">
+      <span>AIPI / AI Provenance Index</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Copy citation: progressive enhancement only. Without JS the button stays hidden. */
+(function(){
+  var btn=document.querySelector('.copy'), src=document.getElementById('citation'), live=document.getElementById('copy-status');
+  if(!btn||!src||!navigator.clipboard) return;
+  btn.hidden=false;
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(src.textContent.replace(/\s+/g,' ').trim()).then(function(){
+      btn.textContent='Copied'; live.textContent='Citation copied to clipboard.';
+      setTimeout(function(){btn.textContent='Copy citation'; live.textContent='';},2000);
+    });
+  });
+})();
+</script>
+</body>
+</html>
