@@ -85,8 +85,6 @@ AIPI builds on the Getty Provenance Index, Linked Art, the TEI header, Datasheet
 
 **AIPI is not an archive.** It does not collect, host or preserve data. It is a reference system for documenting datasets and citing them.
 
-> "AIPI is not an archive" comes from the Information+ proposal, not from the DH2027 paper. Keep only if Gloria confirms.
-
 ---
 
 ## 4. Goals {#goals}
@@ -117,7 +115,7 @@ Intro: AIPI is being built in three layers. None of them is finished.
    - how it circulates;
    - what legal, ethical or institutional issues it raises.
 
-> Statuses now follow the paper (Table 2): website = Planned, spring 2027; dossier fields = Being tested. The Reader is not in the paper: "Proposed" is kept from the original brief.
+> Statuses follow the paper (Table 2): website = Planned, spring 2027; dossier fields = Being tested. Reader = "Proposed" (confirmed, 26 Nov. 2026).
 
 ---
 
@@ -152,11 +150,9 @@ Intro: Status of the work as of November 2026, from established to planned.
 | Derek Curry | Co-Investigator | Associate Professor, Art + Design |
 | Julia Flanders | Consultant | Professor of the Practice, English |
 | Albert-László Barabási | Collaborator | BarabásiLab, Network Science Institute |
-| Jacopo Mattia Conti | Lead Information Architect & Web Developer | — |
+| Jacopo Mattia Conti | Lead Information Architect | — |
 
 All at Northeastern University. Student research assistants: joining Spring 2027.
-
-> The paper lists Jacopo Mattia Conti as "Lead information architect" (no "& Web Developer"). The brief's form is kept: confirm.
 
 ---
 
@@ -208,9 +204,9 @@ Intro: Works cited on this page.
 
 A humanities-led research initiative at Northeastern University, partially funded through a College of Arts, Media and Design (CAMD) Creative Catalyst Grant. Developed by the CAMD Center for the Arts in collaboration with BarabásiLab (Network Science Institute).
 
-Contact: [Project email to come]
+Contact: conti.j@northeastern.edu
 
-> TODO: project email, preferably not a personal address. Until then the placeholder above is shown.
+> Contact address confirmed by Jacopo Mattia Conti, 26 Nov. 2026. Replace with a project address if one is created.
 
 Last updated: 26 November 2026
 
@@ -246,13 +242,11 @@ Last updated: 26 November 2026
 
 > Not published. Keep this list current.
 
-1. **Contact email** — no project address yet.
+Confirmed by Jacopo Mattia Conti on 26 Nov. 2026: Reader status "Proposed"; role "Lead Information Architect"; "AIPI is not an archive" kept; subtitle kept; contact conti.j@northeastern.edu.
+
+Still for Gloria Sutton to review:
+1. **Text v2** as a whole, including the glosses for non-specialist readers ("Common Crawl, a public archive of web pages"; "CLIP is a model that matches images to text").
 2. **Citation** — author order and form (MLA 9 proposal above).
-3. **Reader status** — "Proposed" is not in the paper's vocabulary; confirm.
-4. **Conti's role** — paper: "Lead information architect"; site: "Lead Information Architect & Web Developer".
-5. **"AIPI is not an archive"** — from the proposal, not the paper; confirm.
-6. **Subtitle** — "Defining Provenance Frameworks for AI Training Data" (brief) vs the paper's title "Art-Historical Provenance, Attribution and Citation for AI Training Datasets".
-7. **Glosses** for non-specialist readers: "Common Crawl, a public archive of web pages"; "CLIP is a model that matches images to text".
-8. **Positions** of team members are from the brief; the paper gives roles only. Sylke René Meyer's full title in the proposal PDF adds "Theatre and Art + Design".
-9. **Last updated** — set to the date of each publish.
-10. **noindex** — remove only after approval.
+3. **Positions** of team members (from the brief; the paper gives roles only). Sylke René Meyer's full title in the proposal PDF adds "Theatre and Art + Design".
+4. **noindex** — remove only after approval.
+5. **Last updated** — set to the date of each publish.
