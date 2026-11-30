@@ -423,12 +423,18 @@ body.card-open{overflow:hidden}
 .foot-statement a{color:var(--night-text);text-decoration-color:var(--night-line)}
 .foot-statement a:hover{color:var(--night-acc)}
 .foot-logos{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5) var(--s7);margin-top:var(--s5)}
-.foot-logos img{height:32px;width:auto;display:block}
+.foot-logos{gap:var(--s4) var(--s7)}
+.foot-logos a{display:block;opacity:.88;transition:opacity .2s}
+.foot-logos a:hover,.foot-logos a:focus-visible{opacity:1}
+.foot-logos img{display:block;width:auto}
+.foot-logos .lg-nu{height:44px}
+.foot-logos .lg-camd,.foot-logos .lg-bl{height:20px}
+@media (prefers-reduced-motion:reduce){.foot-logos a{transition:none}}
 .foot-run .upd{color:var(--night-2)}
 
 /* Print: the text, without menus */
 @media print{
-  .side,.bar,.skip,.copy,.gen .hint,.card{display:none!important}
+  .side,.bar,.skip,.copy,.gen .hint,.card,.foot-logos{display:none!important}
   .layout{display:block}
   body{background:#fff;font-size:11pt}
   .night{background:#fff;color:#000}
@@ -871,7 +877,12 @@ body.card-open{overflow:hidden}
     <footer class="night foot">
       <div class="wrap">
         <p class="foot-statement">A humanities-led research initiative at <a href="https://www.northeastern.edu/">Northeastern University</a>, partially funded through a <a href="https://camd.northeastern.edu/">College of Arts, Media and Design (CAMD)</a> Creative Catalyst Grant. Developed by the CAMD Center for the Arts in collaboration with <a href="https://www.barabasilab.com/">BarabásiLab</a> (<a href="https://www.networkscienceinstitute.org/">Network Science Institute</a>).</p>
-        <!-- TODO: logos (Northeastern University, CAMD, BarabásiLab) go here as <img> in .foot-logos once the official files are provided. -->
+        <!-- Official logos from northeastern.edu, camd.northeastern.edu and barabasilab.com (Nov. 2026); CAMD and BarabásiLab reversed to white for the dark footer. -->
+        <div class="foot-logos">
+          <a href="https://www.northeastern.edu/"><img class="lg-nu" src="logos/northeastern.svg" alt="Northeastern University" width="119" height="44"></a>
+          <a href="https://camd.northeastern.edu/"><img class="lg-camd" src="logos/camd.png" alt="College of Arts, Media and Design (CAMD), Northeastern University" width="159" height="22"></a>
+          <a href="https://www.barabasilab.com/"><img class="lg-bl" src="logos/barabasilab.svg" alt="BarabásiLab" width="158" height="22"></a>
+        </div>
         <div class="foot-run label">
           <span><a href="#p-conti">Contact ↗</a></span>
           <!-- TODO: update the date at every publish. -->

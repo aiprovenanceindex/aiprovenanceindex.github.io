@@ -284,7 +284,7 @@ Contact
 
 > "Contact" opens Jacopo Mattia Conti's profile card (bio, email, role); in the side menu it reads "Contact Jacopo Mattia Conti".
 
-> Footer set small. Links: Northeastern University, CAMD, BarabásiLab, Network Science Institute. Logos (Northeastern, CAMD, BarabásiLab) to add when the official files are provided.
+> Footer set small. Links: Northeastern University, CAMD, BarabásiLab, Network Science Institute. Logos: Northeastern University, CAMD and BarabásiLab, official files taken from northeastern.edu, camd.northeastern.edu and barabasilab.com on 30 Nov. 2026 (logos/); CAMD and BarabásiLab reversed to white for the dark footer.
 > "Last updated" is shown only as a small line at the bottom of the footer.
 
 Last updated: 30 Nov. 2026
