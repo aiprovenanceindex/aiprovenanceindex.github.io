@@ -1,6 +1,6 @@
 # AIPI — Site copy (single source)
 
-> **Status: DRAFT v4, 30 November 2026. Not approved.** Gloria Sutton (PI) must approve this text before the site is shared beyond her.
+> **Status: DRAFT v5, 30 November 2026. Not approved.** Gloria Sutton (PI) must approve this text before the site is shared beyond her.
 > v2 aligns the text with the DH2027 short paper (Conti and Sutton, "The AI Provenance Index: Art-Historical Provenance, Attribution and Citation for AI Training Datasets"). Facts added in v2 come only from that paper. Version A is now the only version and is the home page.
 > Notes for editors are in blockquotes like this one and are **not** published. Everything else is site text.
 > Anchors (section IDs) are shown as `{#id}`.
@@ -35,27 +35,23 @@ AI image systems are trained on photographs, artworks and museum records whose h
 
 Images are scraped, filtered and recombined, detached from the people and institutions that made and keep them. Dataset names persist while their contents change. A citation of "ImageNet" rarely says which version was used.
 
-There is no shared standard for documenting how a dataset is assembled, transformed, versioned and reused.
+No shared practice yet records how an image dataset is assembled, transformed, versioned and reused, with evidence a reader can check and cite.
 
 AIPI focuses on images and visual culture: art, art history, museum collections and image archives. It concerns the inputs of generative image systems, not their outputs, and attributes individual images only where evidence allows.
 
 ### Two examples
 
-**LAION-5B.** 5.85 billion image–text pairs extracted from Common Crawl, a public archive of web pages, and kept when their CLIP similarity passed a threshold (Schuhmann et al. 2022). CLIP is a model that matches images to text. The dataset distributes links and alt text, not images, so what each link returns can change or vanish. LAION withdrew it on 19 December 2023, after a Stanford Internet Observatory report (Thiel 2023), and released Re-LAION-5B on 30 August 2024 with 2,236 links removed. LAION estimates that about 1,228 of them were already dead (LAION e.V. 2024).
+**LAION-5B.** 5.85 billion image–text pairs extracted from Common Crawl, a public archive of web pages, and kept when their CLIP similarity passed a threshold (Schuhmann et al. 2022). CLIP is a model that matches images to text. The dataset distributes links and alt text, not images, so what each link returns can change or vanish. LAION withdrew it on 19 December 2023, after a Stanford Internet Observatory report (Thiel 2023), and released Re-LAION-5B on 30 August 2024 with 2,236 links removed. LAION estimates that about 1,228 of them were already dead (LAION e.V. 2024). The release announcement does not say which links were removed; the dossier records the release as documented and the withheld list as a gap.
 
-**ImageNet.** About half (49.7%) of the image links in ImageNet are no longer available (Lakic et al. 2023). Its creators flagged 1,593 of its 2,832 person categories as potentially offensive and proposed removing them, under the same name (Yang et al. 2020).
-
-### Figures
-
-**Fig. 1 — ImageNet image links.**
-Labels: No longer available, 49.7% · Still available, 50.3%
-Source line: Lakic et al. 2023
+**ImageNet.** Its creators flagged 1,593 of its 2,832 person categories as potentially offensive and proposed removing them, under the same name (Yang et al. 2020).
 
 ### The LAION-5B case
 
-For art, a dossier keeps two kinds of evidence apart. A sample analysis found art-sale platforms among the sources of a 12-million-image LAION subset (Baio 2022), while artists allege in court that their works were used (Andersen v. Stability AI). Whether museum open-access collections are included is not yet documented: it is recorded as a gap and as a test against the Re-LAION-5B research release.
+For art, a dossier keeps two kinds of evidence apart. A sample analysis found art-sale platforms among the sources of a 12-million-image LAION subset (Baio 2022), while artists allege in court that their works were used (Andersen v. Stability AI). Whether museum open-access collections are included is not yet documented: it is recorded as a gap. A planned museum test will search the Re-LAION-5B research release for the web domains of open-access collections; no match would be recorded as a dated, scoped null result, not as proof of absence.
 
-**Fig. 2 — LAION-5B as a genealogy of typed relationships.**
+### Figures
+
+**Fig. 1 — LAION-5B as a genealogy of typed relationships.**
 Caption line: Line style marks the kind of evidence. An exploratory model, not a verified dossier.
 Labels: Common Crawl · public archive of web pages · CLIP filtering · Art-sale platforms · in a 12-million-image subset · Artists' works · alleged in court · Museum open-access collections · not yet documented · LAION-5B · 5.85 billion image–text pairs · links and alt text, not images · Stanford Internet Observatory report · 2023 · Withdrawn · 19 Dec 2023 · Re-LAION-5B · 30 Aug 2024 · 2,236 links removed · Museum test · planned
 Legend: Documented · Contested · Not yet documented or planned
@@ -78,7 +74,7 @@ AIPI asks what a catalogue raisonné entry would look like for a training datase
 
 A catalogue raisonné entry gives an object a stable number, lists its owners, sales and literature, and states plainly when its whereabouts are unknown.
 
-Unlike a datasheet, written by a dataset's creators at release, a dossier is compiled by independent researchers over the dataset's life. It records the dataset as a sequence of states: sources, processes, releases, withdrawals and derived subsets.
+Datasheets already ask about maintenance; a dossier adds a record that independent researchers build across releases, with checkable evidence for each claim. It records the dataset as a sequence of states: sources, processes, releases, withdrawals and derived subsets.
 
 Each relationship in a dossier carries an evidence status, assigned only from cited primary sources such as dataset papers, release notes, audits and court filings.
 
@@ -137,7 +133,7 @@ Intro: Status of the work as of November 2026, from established to planned.
 
 | Status | Item |
 |---|---|
-| Established | Annotated bibliography, maintained and updated |
+| Established | Annotated bibliography (maintained and updated) |
 | Established | Phase 1 study of how image datasets change, fragment and disappear (Creative Catalyst seed grant) |
 | Established | Research framework and collaborative work plan |
 | Being tested | Draft dossier fields |
@@ -147,7 +143,7 @@ Intro: Status of the work as of November 2026, from established to planned.
 | Working hypothesis | Gaps and discontinuities are findings to record, not errors to fix |
 | Planned | Working LAION-5B dossier (2027) |
 | Planned | Museum test against the Re-LAION-5B research release |
-| Planned | Public prototype website and Study Day, Mills College Art Museum (spring 2027) |
+| Planned | Public prototype website (aiprovenanceindex.github.io) and Study Day, Mills College Art Museum (spring 2027) |
 
 ---
 
@@ -160,9 +156,9 @@ Intro: Status of the work as of November 2026, from established to planned.
 | Juliana Rowen Barton | Co-Investigator | Director, Center for the Arts |
 | Jennifer Gradecki | Co-Investigator | Associate Professor, Interactive Media & Game Design |
 | Derek Curry | Co-Investigator | Associate Professor, Art + Design |
-| Julia Flanders | Consultant | Professor of the Practice, English |
+| Julia Flanders | Metadata Schema Co-Lead | Professor of the Practice, English; Director, Digital Scholarship Group |
 | Albert-László Barabási | Collaborator | BarabásiLab, Network Science Institute |
-| Jacopo Mattia Conti | Lead Information Architect | PhD Student, Network Science Institute (NetSI) |
+| Jacopo Mattia Conti | Project Lead, Research and Design | PhD Student, Network Science Institute (NetSI) |
 | Mathilda Wilson | Research Assistant | Research and Information Design, from February 2027 |
 | William Coleman | Undergraduate Research Assistant | Dataset Genealogies and Citation Networks, Spring 2027 |
 | Ziana Merchant | Undergraduate Research Assistant | Dataset Research and Documentation, Spring 2027 |
@@ -198,7 +194,7 @@ Bio: Associate Professor, Art + Design. His practice-based research combines art
 Role in AIPI: Co-leads the case studies and the metadata schema. Advises on the differences between language and vision models, dataset construction and model behaviour.
 Profile: camd.northeastern.edu/people/derek-curry/
 
-**Julia Flanders** — Consultant
+**Julia Flanders** — Metadata Schema Co-Lead
 Bio: Professor of the Practice in English and Director of the Digital Scholarship Group. She directs the Women Writers Project and is Editor-in-Chief of Digital Humanities Quarterly. A former chair of the TEI Consortium and former President of the Association for Computers and the Humanities, she co-edited The Shape of Data in Digital Humanities (Routledge, 2019).
 Role in AIPI: Leads the development of the metadata schema and protocols. Advises on archival description, metadata standards, interoperability (CIDOC-CRM, Linked Art, PROV) and long-term stewardship.
 Profile: cssh.northeastern.edu/faculty/julia-flanders/
@@ -208,7 +204,7 @@ Bio: Robert Gray Dodge Professor of Network Science and Distinguished University
 Role in AIPI: Provides BarabásiLab training datasets and their documentation for the case studies, and advises on network modelling and relational data.
 Profile: barabasilab.com
 
-**Jacopo Mattia Conti** — Lead Information Architect
+**Jacopo Mattia Conti** — Project Lead, Research and Design
 Bio: Information designer and researcher at BarabásiLab, working where complex systems, the humanities and urban science meet, and a PhD student in Network Science at the Network Science Institute (NetSI). MFA in Information Design and Data Visualization (Northeastern, CAMD); studied philosophy and art history at the University of Lausanne. Former Information Design Specialist at MIT Senseable City Lab.
 Role in AIPI: Leads the design of the platform as a scholarly reference infrastructure: prototyping, interface design and technical architecture. Implements the metadata schema and the dataset visualizations, and coordinates the student research team.
 Email: conti.j@northeastern.edu
@@ -236,7 +232,7 @@ Role in AIPI: Dataset Research and Documentation. Finds and verifies the sources
 | Fall 2026 | PhD Colloquium | Center for the Arts | |
 | Spring 2027 | Study Day | Mills College Art Museum, Oakland | Planned |
 | 2027 | Talk: Visualizing the Genealogies of AI Training Datasets | Information+ 2027, Milan | Submitted |
-| 2027 | Short paper: The AI Provenance Index: Art-Historical Provenance, Attribution and Citation for AI Training Datasets | DH2027, Galway | Submitted |
+| 2027 | Short paper: The AI Provenance Index: Art-Historical Provenance for AI Training Datasets. Jacopo Mattia Conti, Gloria Sutton, Julia Flanders | DH2027, Galway | Submitted |
 
 > Information+ and DH2027 are submitted, not accepted. Change to "Accepted" only on notification.
 
@@ -258,17 +254,16 @@ Note under the citation: Replace the access date with the date you consulted the
 
 Intro: Works cited on this page.
 
-- Andersen v. Stability AI Ltd. No. 3:23-cv-00201-WHO, United States District Court for the Northern District of California, filed Jan. 2023.
-- Baio, Andy. "Exploring 12 Million of the 2.3 Billion Images Used to Train Stable Diffusion's Image Generator." Waxy.org, 30 Aug. 2022, waxy.org.
+- Andersen v. Stability AI Ltd. No. 3:23-cv-00201-WHO, United States District Court for the Northern District of California, filed 13 Jan. 2023.
+- Baio, Andy. "Exploring 12 Million of the 2.3 Billion Images Used to Train Stable Diffusion's Image Generator." Waxy.org, 30 Aug. 2022, waxy.org/2022/08/exploring-12-million-of-the-images-used-to-train-stable-diffusions-image-generator/.
 - Gebru, Timnit, et al. "Datasheets for Datasets." *Communications of the ACM*, vol. 64, no. 12, 2021, pp. 86–92, https://doi.org/10.1145/3458723.
 - Getty Research Institute. "Getty Provenance Index." J. Paul Getty Trust, www.getty.edu/research-conservation/tools-databases/provenance/. Accessed 25 Nov. 2026.
 - LAION e.V. "Releasing Re-LAION 5B: Transparent Iteration on LAION-5B with Additional Safety Fixes." LAION, 30 Aug. 2024, laion.ai/blog/relaion-5b/.
-- Lakic, Viktor, et al. "Link-Rot in Web-Sourced Multimedia Datasets." *MultiMedia Modeling: MMM 2023*, Springer, 2023, pp. 476–88, https://doi.org/10.1007/978-3-031-27077-2_37.
 - Linked Art. *Linked Art*. Version 1.0, 19 Feb. 2025, linked.art/.
 - Longpre, Shayne, et al. "A Large-Scale Audit of Dataset Licensing and Attribution in AI." *Nature Machine Intelligence*, vol. 6, no. 8, 2024, pp. 975–87, https://doi.org/10.1038/s42256-024-00878-8.
 - Schuhmann, Christoph, et al. "LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models." *Advances in Neural Information Processing Systems*, vol. 35, Datasets and Benchmarks Track, 2022, pp. 25278–94.
 - Srinivasan, Ramya, et al. "Artsheets for Art Datasets." *Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks*, vol. 1, 2021.
-- TEI Consortium, editors. *TEI P5: Guidelines for Electronic Text Encoding and Interchange*. Text Encoding Initiative Consortium, https://doi.org/10.5281/zenodo.3413524. Accessed 25 Nov. 2026.
+- TEI Consortium, editors. *TEI P5: Guidelines for Electronic Text Encoding and Interchange*. Version 4.11.0, Text Encoding Initiative Consortium, 18 Feb. 2026, https://doi.org/10.5281/zenodo.3413524.
 - Thiel, David. *Identifying and Eliminating CSAM in Generative ML Training Data and Models*. Stanford Internet Observatory, 2023, https://doi.org/10.25740/kh752sm9123.
 - Yang, Kaiyu, et al. "Towards Fairer Datasets: Filtering and Balancing the Distribution of the People Subtree in the ImageNet Hierarchy." *Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency*, ACM, 2020, pp. 547–58, https://doi.org/10.1145/3351095.3375709.
 
@@ -315,6 +310,17 @@ This address does not exist, or no longer does. An expired link is a finding.
 Go to the AI Provenance Index home page
 
 ---
+
+## Changes in v5 (30 Nov. 2026, final DH2027 short paper)
+
+> Not published.
+
+1. Team: Jacopo Mattia Conti, "Project Lead, Research and Design"; Julia Flanders, "Metadata Schema Co-Lead", "Professor of the Practice, English; Director, Digital Scholarship Group".
+2. Talks & events: DH2027 short paper retitled "The AI Provenance Index: Art-Historical Provenance for AI Training Datasets", with authors Jacopo Mattia Conti, Gloria Sutton, Julia Flanders.
+3. Problem: new sentence on the missing shared practice; ImageNet link-decay figure (49.7%) and Fig. 1 removed, because they cannot be verified from the open record; the LAION-5B figure is now Fig. 1; new sentence on the links withheld from the Re-LAION-5B announcement; museum test described as a search for collection web domains, with a null result recorded as dated and scoped.
+4. Approach: the datasheet sentence now follows the final paper.
+5. Where the research stands: bibliography and website lines as in the final paper's Table 2.
+6. References: Andersen (filing date), Baio (full URL) and TEI (version 4.11.0) updated; Lakic et al. 2023 removed, no longer cited.
 
 ## Changes in v4 (30 Nov. 2026)
 

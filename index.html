@@ -77,9 +77,9 @@
     {"@type": "Person", "name": "Juliana Rowen Barton", "jobTitle": "Co-Investigator"},
     {"@type": "Person", "name": "Jennifer Gradecki", "jobTitle": "Co-Investigator"},
     {"@type": "Person", "name": "Derek Curry", "jobTitle": "Co-Investigator"},
-    {"@type": "Person", "name": "Julia Flanders", "jobTitle": "Consultant"},
+    {"@type": "Person", "name": "Julia Flanders", "jobTitle": "Metadata Schema Co-Lead"},
     {"@type": "Person", "name": "Albert-László Barabási", "jobTitle": "Collaborator"},
-    {"@type": "Person", "name": "Jacopo Mattia Conti", "jobTitle": "Lead Information Architect", "email": "conti.j@northeastern.edu"},
+    {"@type": "Person", "name": "Jacopo Mattia Conti", "jobTitle": "Project Lead, Research and Design", "email": "conti.j@northeastern.edu"},
     {"@type": "Person", "name": "Mathilda Wilson", "jobTitle": "Research Assistant"},
     {"@type": "Person", "name": "William Coleman", "jobTitle": "Undergraduate Research Assistant"},
     {"@type": "Person", "name": "Ziana Merchant", "jobTitle": "Undergraduate Research Assistant"}
@@ -213,19 +213,8 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
 .record p{font-size:1rem;line-height:1.55}
 .record p + p{margin-top:var(--s3)}
 
-/* Fig. 1 — ImageNet bar: solid = still there, dotted = gone */
-.fig-img{margin-top:auto;padding-top:var(--s5)}
-.bar2{display:flex;height:28px;gap:3px}
-.bar2 .gone{flex:0 0 49.7%;border:1px dotted var(--accent-text);background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(184,54,26,.18) 5px 6px)}
-.bar2 .kept{flex:1;background:var(--ink)}
-.fig-img .legend{display:grid;gap:var(--s1);margin-top:var(--s3)}
-.fig-img .legend li{display:flex;align-items:center;gap:var(--s2)}
-.fig-img .legend li::before{content:"";width:18px;height:10px;flex:none;background:var(--ink)}
-.fig-img .legend li:first-child{color:var(--accent-text)}
-.fig-img .legend li:first-child::before{background:transparent;border:1px dotted var(--accent-text)}
-.fig-img figcaption{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--rule-soft);color:var(--ink-2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s4)}
 
-/* Fig. 2 — LAION-5B genealogy */
+/* Fig. 1 — LAION-5B genealogy */
 .case{margin-top:var(--s8)}
 .gen{margin-top:var(--s6);border-top:1px solid var(--ink);padding-top:var(--s5)}
 .gen-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:var(--s2)}
@@ -399,7 +388,7 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
 .card dd{font-size:1rem;line-height:1.55;overflow-wrap:anywhere}
 body.card-open{overflow:hidden}
 
-/* Fig. 2 key */
+/* Fig. 1 key */
 .gen svg .num circle{fill:var(--paper);stroke:var(--accent-text);stroke-width:1}
 .gen svg .num text{font-family:var(--mono);font-size:10px;fill:var(--accent-text);text-anchor:middle;dominant-baseline:central;font-weight:700}
 .gen-key{margin-top:var(--s5);border-top:1px solid var(--rule-soft);padding-top:var(--s3)}
@@ -518,7 +507,7 @@ body.card-open{overflow:hidden}
             <div class="body">
               <p class="lead">AI image systems are trained on photographs, artworks and museum records whose histories are hard to trace.</p>
               <p>Images are scraped, filtered and recombined, detached from the people and institutions that made and keep them. Dataset names persist while their contents change. A citation of “ImageNet” rarely says which version was used.</p>
-              <p>There is no shared standard for documenting how a dataset is assembled, transformed, versioned and reused.</p>
+              <p>No shared practice yet records how an image dataset is assembled, transformed, versioned and reused, with evidence a reader can check and cite.</p>
               <p>AIPI focuses on images and visual culture: art, art history, museum collections and image archives. It concerns the inputs of generative image systems, not their outputs, and attributes individual images only where evidence allows.</p>
 
               <h3 class="label">Two examples</h3>
@@ -527,33 +516,24 @@ body.card-open{overflow:hidden}
                   <h4 id="h-laion">LAION-5B</h4>
                   <p>5.85 billion image–text pairs extracted from Common Crawl, a public archive of web pages, and kept when their CLIP similarity passed a threshold (<a class="cit" href="#ref-schuhmann">Schuhmann et al. 2022</a>). CLIP is a model that matches images to text.</p>
                   <p>The dataset distributes links and alt text, not images, so what each link returns can change or vanish.</p>
-                  <p>LAION withdrew it on 19 December 2023, after a Stanford Internet Observatory report (<a class="cit" href="#ref-thiel">Thiel 2023</a>), and released <span class="nw">Re-LAION-5B</span> on 30 August 2024 with 2,236 links removed. LAION estimates that about 1,228 of them were already dead (<a class="cit nw" href="#ref-laion">LAION e.V. 2024</a>).</p>
+                  <p>LAION withdrew it on 19 December 2023, after a Stanford Internet Observatory report (<a class="cit" href="#ref-thiel">Thiel 2023</a>), and released <span class="nw">Re-LAION-5B</span> on 30 August 2024 with 2,236 links removed. LAION estimates that about 1,228 of them were already dead (<a class="cit nw" href="#ref-laion">LAION e.V. 2024</a>). The release announcement does not say which links were removed; the dossier records the release as documented and the withheld list as a gap.</p>
                 </article>
                 <article class="record" aria-labelledby="h-imagenet">
                   <h4 id="h-imagenet">ImageNet</h4>
-                  <p>About half (49.7%) of the image links in ImageNet are no longer available (<a class="cit nw" href="#ref-lakic">Lakic et al. 2023</a>).</p>
                   <p>Its creators flagged 1,593 of its 2,832 person categories as potentially offensive and proposed removing them, under the same name (<a class="cit nw" href="#ref-yang">Yang et al. 2020</a>).</p>
-                  <figure class="fig-img" aria-labelledby="fig1-cap">
-                    <div class="bar2" aria-hidden="true"><span class="gone"></span><span class="kept"></span></div>
-                    <ul class="legend label">
-                      <li>No longer available, 49.7%</li>
-                      <li>Still available, 50.3%</li>
-                    </ul>
-                    <figcaption class="label"><span id="fig1-cap">Fig. 1 — ImageNet image links.</span><span>Lakic et al. 2023</span></figcaption>
-                  </figure>
                 </article>
               </div>
 
               <div class="case">
                 <h3 class="label" id="h-case">The LAION-5B case</h3>
-                <p style="margin-top:var(--s4)">For art, a dossier keeps two kinds of evidence apart. A sample analysis found art-sale platforms among the sources of a 12-million-image LAION subset (<a class="cit nw" href="#ref-baio">Baio 2022</a>), while artists allege in court that their works were used (<a class="cit" href="#ref-andersen"><i>Andersen v. Stability AI</i></a>). Whether museum open-access collections are included is not yet documented: it is recorded as a gap and as a test against the Re-LAION-5B research release.</p>
+                <p style="margin-top:var(--s4)">For art, a dossier keeps two kinds of evidence apart. A sample analysis found art-sale platforms among the sources of a 12-million-image LAION subset (<a class="cit nw" href="#ref-baio">Baio 2022</a>), while artists allege in court that their works were used (<a class="cit" href="#ref-andersen"><i>Andersen v. Stability AI</i></a>). Whether museum open-access collections are included is not yet documented: it is recorded as a gap. A planned museum test will search the Re-LAION-5B research release for the web domains of open-access collections; no match would be recorded as a dated, scoped null result, not as proof of absence.</p>
               </div>
             </div>
           </div>
 
           <figure class="gen" aria-labelledby="fig2-cap">
             <p class="hint label">Scroll sideways to see the whole figure.</p>
-            <div class="gen-scroll" tabindex="0" role="region" aria-label="Fig. 2, scrollable">
+            <div class="gen-scroll" tabindex="0" role="region" aria-label="Fig. 1, scrollable">
               <svg viewBox="0 0 1000 480" role="img" aria-labelledby="fig2-cap fig2-desc">
                 <desc id="fig2-desc">A diagram of LAION-5B's relationships. The numbered key below the figure describes each relationship in words.</desc>
                 <!-- edges -->
@@ -616,7 +596,7 @@ body.card-open{overflow:hidden}
               <li class="con">Contested</li>
               <li class="not">Not yet documented or planned</li>
             </ul>
-            <figcaption class="label"><span class="fc-t" id="fig2-cap">Fig. 2 — LAION-5B as a genealogy of typed relationships.</span><span>Line style marks the kind of evidence. An exploratory model, not a verified dossier.</span></figcaption>
+            <figcaption class="label"><span class="fc-t" id="fig2-cap">Fig. 1 — LAION-5B as a genealogy of typed relationships.</span><span>Line style marks the kind of evidence. An exploratory model, not a verified dossier.</span></figcaption>
             <div class="gen-key">
               <p class="label">Key</p>
               <ol>
@@ -643,7 +623,7 @@ body.card-open{overflow:hidden}
             <div class="body">
               <p class="lead">AIPI asks what a catalogue raisonné entry would look like for a training dataset, and calls it a dataset dossier.</p>
               <p>A catalogue raisonné entry gives an object a stable number, lists its owners, sales and literature, and states plainly when its whereabouts are unknown.</p>
-              <p>Unlike a datasheet, written by a dataset’s creators at release, a dossier is compiled by independent researchers over the dataset’s life. It records the dataset as a sequence of states: sources, processes, releases, withdrawals and derived subsets.</p>
+              <p>Datasheets already ask about maintenance; a dossier adds a record that independent researchers build across releases, with checkable evidence for each claim. It records the dataset as a sequence of states: sources, processes, releases, withdrawals and derived subsets.</p>
               <p>Each relationship in a dossier carries an evidence status, assigned only from cited primary sources such as dataset papers, release notes, audits and court filings.</p>
               <p>The guiding principle is that <em class="key-phrase">an expired link is a finding</em>. A dead URL or an undocumented version enters the record, as a gap in custody enters a catalogue raisonné, instead of being filled with a plausible guess. Undocumented is not the same as absent.</p>
 
@@ -744,7 +724,7 @@ body.card-open{overflow:hidden}
                 <div class="s-est">
                   <h3><i class="mk est" aria-hidden="true"></i>Established</h3>
                   <ul>
-                    <li>Annotated bibliography, maintained and updated</li>
+                    <li>Annotated bibliography (maintained and updated)</li>
                     <li>Phase 1 study of how image datasets change, fragment and disappear (Creative Catalyst seed grant)</li>
                     <li>Research framework and collaborative work plan</li>
                   </ul>
@@ -769,7 +749,7 @@ body.card-open{overflow:hidden}
                   <ul>
                     <li>Working LAION-5B dossier (2027)</li>
                     <li>Museum test against the Re-LAION-5B research release</li>
-                    <li>Public prototype website and Study Day, Mills College Art Museum (spring 2027)</li>
+                    <li>Public prototype website (aiprovenanceindex.github.io) and Study Day, Mills College Art Museum (spring 2027)</li>
                   </ul>
                 </div>
               </div>
@@ -792,9 +772,9 @@ body.card-open{overflow:hidden}
                   <li class="row"><span class="name"><a href="#p-barton">Juliana Rowen Barton</a></span><span class="role label">Co-Investigator</span><span class="pos">Director, Center for the Arts</span></li>
                   <li class="row"><span class="name"><a href="#p-gradecki">Jennifer Gradecki</a></span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Interactive Media &amp; Game Design</span></li>
                   <li class="row"><span class="name"><a href="#p-curry">Derek Curry</a></span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Art + Design</span></li>
-                  <li class="row"><span class="name"><a href="#p-flanders">Julia Flanders</a></span><span class="role label">Consultant</span><span class="pos">Professor of the Practice, English</span></li>
+                  <li class="row"><span class="name"><a href="#p-flanders">Julia Flanders</a></span><span class="role label">Metadata Schema Co-Lead</span><span class="pos">Professor of the Practice, English; Director, Digital Scholarship Group</span></li>
                   <li class="row"><span class="name"><a href="#p-barabasi">Albert-László Barabási</a></span><span class="role label">Collaborator</span><span class="pos">BarabásiLab, Network Science Institute</span></li>
-                  <li class="row"><span class="name"><a href="#p-conti">Jacopo Mattia Conti</a></span><span class="role label">Lead Information Architect</span><span class="pos">PhD Student, Network Science Institute (NetSI)</span></li>
+                  <li class="row"><span class="name"><a href="#p-conti">Jacopo Mattia Conti</a></span><span class="role label">Project Lead, Research and Design</span><span class="pos">PhD Student, Network Science Institute (NetSI)</span></li>
                   <li class="row incoming"><span class="name"><a href="#p-wilson">Mathilda Wilson</a></span><span class="role label">Research Assistant</span><span class="pos">Research and Information Design, from February 2027</span></li>
                   <li class="row incoming"><span class="name"><a href="#p-coleman">William Coleman</a></span><span class="role label">Undergraduate Research Assistant</span><span class="pos">Dataset Genealogies and Citation Networks, Spring 2027</span></li>
                   <li class="row incoming"><span class="name"><a href="#p-merchant">Ziana Merchant</a></span><span class="role label">Undergraduate Research Assistant</span><span class="pos">Dataset Research and Documentation, Spring 2027</span></li>
@@ -818,7 +798,7 @@ body.card-open{overflow:hidden}
                   <li class="row"><span class="when label">Fall 2026</span><span class="name">PhD Colloquium</span><span class="pos">Center for the Arts</span><span class="st label"></span></li>
                   <li class="row"><span class="when label">Spring 2027</span><span class="name">Study Day</span><span class="pos">Mills College Art Museum, Oakland</span><span class="st label">Planned</span></li>
                   <li class="row"><span class="when label">2027</span><span class="name">Talk<span class="vh">: </span><span class="ev-title">Visualizing the Genealogies of AI Training Datasets</span></span><span class="pos">Information+ 2027, Milan</span><span class="st sub label">Submitted</span></li>
-                  <li class="row"><span class="when label">2027</span><span class="name">Short paper<span class="vh">: </span><span class="ev-title">The AI Provenance Index: Art-Historical Provenance, Attribution and Citation for AI Training Datasets</span></span><span class="pos">DH2027, Galway</span><span class="st sub label">Submitted</span></li>
+                  <li class="row"><span class="when label">2027</span><span class="name">Short paper<span class="vh">: </span><span class="ev-title">The AI Provenance Index: Art-Historical Provenance for AI Training Datasets</span><span class="vh">. </span><span class="ev-title">Jacopo Mattia Conti, Gloria Sutton, Julia Flanders</span></span><span class="pos">DH2027, Galway</span><span class="st sub label">Submitted</span></li>
                 </ul>
               </div>
             </div>
@@ -853,17 +833,16 @@ body.card-open{overflow:hidden}
             <div class="body">
               <p>Works cited on this page.</p>
               <ol class="refs">
-                <li id="ref-andersen"><i>Andersen v. Stability AI Ltd.</i> No. 3:23-cv-00201-WHO, United States District Court for the Northern District of California, filed Jan. 2023.</li>
-                <li id="ref-baio">Baio, Andy. “Exploring 12 Million of the 2.3 Billion Images Used to Train Stable Diffusion’s Image Generator.” Waxy.org, 30 Aug. 2022, <a href="https://waxy.org/">waxy.org</a>.</li>
+                <li id="ref-andersen"><i>Andersen v. Stability AI Ltd.</i> No. 3:23-cv-00201-WHO, United States District Court for the Northern District of California, filed 13 Jan. 2023.</li>
+                <li id="ref-baio">Baio, Andy. “Exploring 12 Million of the 2.3 Billion Images Used to Train Stable Diffusion’s Image Generator.” Waxy.org, 30 Aug. 2022, <a href="https://waxy.org/2022/08/exploring-12-million-of-the-images-used-to-train-stable-diffusions-image-generator/">waxy.org/2022/08/exploring-12-million-of-the-images-used-to-train-stable-diffusions-image-generator/</a>.</li>
                 <li id="ref-gebru">Gebru, Timnit, et al. “Datasheets for Datasets.” <i>Communications of the ACM</i>, vol. 64, no. 12, 2021, pp. 86–92, <a href="https://doi.org/10.1145/3458723">https://doi.org/10.1145/3458723</a>.</li>
                 <li id="ref-getty">Getty Research Institute. “Getty Provenance Index.” J. Paul Getty Trust, <a href="https://www.getty.edu/research-conservation/tools-databases/provenance/">www.getty.edu/research-conservation/tools-databases/provenance/</a>. Accessed 25 Nov. 2026.</li>
                 <li id="ref-laion">LAION e.V. “Releasing Re-LAION 5B: Transparent Iteration on LAION-5B with Additional Safety Fixes.” LAION, 30 Aug. 2024, <a href="https://laion.ai/blog/relaion-5b/">laion.ai/blog/relaion-5b/</a>.</li>
-                <li id="ref-lakic">Lakic, Viktor, et al. “Link-Rot in Web-Sourced Multimedia Datasets.” <i>MultiMedia Modeling: MMM 2023</i>, Springer, 2023, pp. 476–88, <a href="https://doi.org/10.1007/978-3-031-27077-2_37">https://doi.org/10.1007/978-3-031-27077-2_37</a>.</li>
                 <li id="ref-linkedart">Linked Art. <i>Linked Art</i>. Version 1.0, 19 Feb. 2025, <a href="https://linked.art/">linked.art/</a>.</li>
                 <li id="ref-longpre">Longpre, Shayne, et al. “A Large-Scale Audit of Dataset Licensing and Attribution in AI.” <i>Nature Machine Intelligence</i>, vol. 6, no. 8, 2024, pp. 975–87, <a href="https://doi.org/10.1038/s42256-024-00878-8">https://doi.org/10.1038/s42256-024-00878-8</a>.</li>
                 <li id="ref-schuhmann">Schuhmann, Christoph, et al. “LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models.” <i>Advances in Neural Information Processing Systems</i>, vol. 35, Datasets and Benchmarks Track, 2022, pp. 25278–94.</li>
                 <li id="ref-srinivasan">Srinivasan, Ramya, et al. “Artsheets for Art Datasets.” <i>Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks</i>, vol. 1, 2021.</li>
-                <li id="ref-tei">TEI Consortium, editors. <i>TEI P5: Guidelines for Electronic Text Encoding and Interchange</i>. Text Encoding Initiative Consortium, <a href="https://doi.org/10.5281/zenodo.3413524">https://doi.org/10.5281/zenodo.3413524</a>. Accessed 25 Nov. 2026.</li>
+                <li id="ref-tei">TEI Consortium, editors. <i>TEI P5: Guidelines for Electronic Text Encoding and Interchange</i>. Version 4.11.0, Text Encoding Initiative Consortium, 18 Feb. 2026, <a href="https://doi.org/10.5281/zenodo.3413524">https://doi.org/10.5281/zenodo.3413524</a>.</li>
                 <li id="ref-thiel">Thiel, David. <i>Identifying and Eliminating CSAM in Generative ML Training Data and Models</i>. Stanford Internet Observatory, 2023, <a href="https://doi.org/10.25740/kh752sm9123">https://doi.org/10.25740/kh752sm9123</a>.</li>
                 <li id="ref-yang">Yang, Kaiyu, et al. “Towards Fairer Datasets: Filtering and Balancing the Distribution of the People Subtree in the ImageNet Hierarchy.” <i>Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency</i>, ACM, 2020, pp. 547–58, <a href="https://doi.org/10.1145/3351095.3375709">https://doi.org/10.1145/3351095.3375709</a>.</li>
               </ol>
@@ -963,9 +942,9 @@ body.card-open{overflow:hidden}
 <div class="card" id="p-flanders" role="dialog" aria-modal="true" aria-labelledby="p-flanders-h">
   <div class="card-panel" tabindex="-1">
     <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
-    <p class="c-role label">Consultant</p>
+    <p class="c-role label">Metadata Schema Co-Lead</p>
     <h2 id="p-flanders-h">Julia Flanders</h2>
-    <p class="c-pos">Professor of the Practice, English</p>
+    <p class="c-pos">Professor of the Practice, English; Director, Digital Scholarship Group</p>
     <dl>
         <div><dt class="label">Bio</dt><dd>Professor of the Practice in English and Director of the Digital Scholarship Group. She directs the Women Writers Project and is Editor-in-Chief of <i>Digital Humanities Quarterly</i>. A former chair of the TEI Consortium and former President of the Association for Computers and the Humanities, she co-edited <i>The Shape of Data in Digital Humanities</i> (Routledge, 2019).</dd></div>
         <div><dt class="label">Role in AIPI</dt><dd>Leads the development of the metadata schema and protocols. Advises on archival description, metadata standards, interoperability (CIDOC-CRM, Linked Art, PROV) and long-term stewardship.</dd></div>
@@ -989,7 +968,7 @@ body.card-open{overflow:hidden}
 <div class="card" id="p-conti" role="dialog" aria-modal="true" aria-labelledby="p-conti-h">
   <div class="card-panel" tabindex="-1">
     <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
-    <p class="c-role label">Lead Information Architect</p>
+    <p class="c-role label">Project Lead, Research and Design</p>
     <h2 id="p-conti-h">Jacopo Mattia Conti</h2>
     <p class="c-pos">PhD Student, Network Science Institute (NetSI)</p>
     <dl>
