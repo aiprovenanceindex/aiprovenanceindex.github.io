@@ -79,7 +79,10 @@
     {"@type": "Person", "name": "Derek Curry", "jobTitle": "Co-Investigator"},
     {"@type": "Person", "name": "Julia Flanders", "jobTitle": "Consultant"},
     {"@type": "Person", "name": "Albert-László Barabási", "jobTitle": "Collaborator"},
-    {"@type": "Person", "name": "Jacopo Mattia Conti", "jobTitle": "Lead Information Architect"}
+    {"@type": "Person", "name": "Jacopo Mattia Conti", "jobTitle": "Lead Information Architect", "email": "conti.j@northeastern.edu"},
+    {"@type": "Person", "name": "Mathilda Wilson", "jobTitle": "Research Assistant"},
+    {"@type": "Person", "name": "William Coleman", "jobTitle": "Undergraduate Research Assistant"},
+    {"@type": "Person", "name": "Ziana Merchant", "jobTitle": "Undergraduate Research Assistant"}
   ]
 }
 </script>
@@ -158,7 +161,7 @@ strong{font-weight:700}
 .side ol a:hover{color:var(--night-acc)}
 .side ol a[aria-current="true"]{color:var(--night-acc)}
 .side ol a[aria-current="true"]::before{content:"";position:absolute;left:calc(-1 * var(--s5));top:6px;bottom:6px;width:3px;background:var(--night-acc)}
-.side-foot{color:var(--night-2);display:grid;gap:var(--s3)}
+.side-foot{color:var(--night-2);display:grid;gap:var(--s1)}
 .side-foot a{color:var(--night-text);text-decoration:none;text-transform:none;letter-spacing:.02em}
 .side-foot a:hover{color:var(--night-acc)}
 
@@ -255,6 +258,7 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
 .gen details li::before{content:counter(t);position:absolute;left:0;top:var(--s2);font-family:var(--mono);font-size:.75rem;color:var(--accent-text);padding-top:.2em}
 
 /* Guiding principle — quiet */
+.key-phrase{font-family:var(--serif);font-size:1.2em;color:var(--accent-text);font-style:italic;line-height:1}
 .principle{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--rule-soft)}
 .principle .label{color:var(--ink-2)}
 .principle .p1{font-family:var(--serif);font-style:italic;font-size:1.625rem;line-height:1.2;color:var(--accent-text);margin-top:var(--s2)}
@@ -368,9 +372,63 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
   .foot dl{grid-column:9/span 4}
 }
 
+/* Team names open profile cards */
+.rows .name a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .2s}
+.rows .name a:hover,.rows .name a:focus-visible{background-size:100% 1px;color:var(--accent-text)}
+.rows .name a::after{content:" ↗";font-family:var(--mono);font-size:.75rem;color:var(--ink-2);vertical-align:.35em}
+@media (prefers-reduced-motion:reduce){.rows .name a{transition:none}}
+.rows .row.incoming .name{color:var(--ink)}
+.rows .row.incoming{border-top-style:dotted}
+
+/* Profile cards (open with #p-…; work without JavaScript) */
+.card{display:none;position:fixed;inset:0;z-index:100;background:rgba(23,21,15,.62);padding:var(--s4);align-items:center;justify-content:center}
+.card:target,.card.is-open{display:flex}
+.js .card:target{display:none}
+.js .card.is-open{display:flex}
+.card-panel{position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--ink);width:min(40rem,100%);max-height:calc(100vh - 2 * var(--s4));overflow:auto;padding:var(--s6) var(--s6) var(--s5);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+@media (max-width:639px){.card-panel{padding:var(--s5) var(--s4)}}
+.card-close{position:absolute;top:var(--s3);right:var(--s3);font:700 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:var(--s2) var(--s3);border:1px solid var(--rule)}
+.card-close:hover{border-color:var(--accent-text);color:var(--accent-text)}
+.card .c-role{color:var(--accent-text);font-weight:700}
+.card h2{font-size:clamp(2rem,4vw,2.75rem);max-width:none;margin-top:var(--s2);padding-right:5rem}
+.card .c-pos{color:var(--ink-2);margin-top:var(--s2)}
+.card dl{margin-top:var(--s5);border-top:1px solid var(--ink)}
+.card dl > div{display:grid;gap:var(--s1);padding-block:var(--s3);border-bottom:1px solid var(--rule-soft)}
+@media (min-width:640px){.card dl > div{grid-template-columns:8.5rem minmax(0,1fr);gap:var(--gutter)}}
+.card dt{color:var(--ink-2);padding-top:.25em}
+.card dd{font-size:1rem;line-height:1.55;overflow-wrap:anywhere}
+body.card-open{overflow:hidden}
+
+/* Fig. 2 key */
+.gen svg .num circle{fill:var(--paper);stroke:var(--accent-text);stroke-width:1}
+.gen svg .num text{font-family:var(--mono);font-size:10px;fill:var(--accent-text);text-anchor:middle;dominant-baseline:central;font-weight:700}
+.gen-key{margin-top:var(--s5);border-top:1px solid var(--rule-soft);padding-top:var(--s3)}
+.gen-key .label{color:var(--ink-2)}
+.gen-key ol{counter-reset:t;margin-top:var(--s2);columns:1}
+@media (min-width:1080px){.gen-key ol{columns:2;column-gap:var(--s7)}}
+.gen-key li{counter-increment:t;break-inside:avoid;position:relative;padding:var(--s2) 0 var(--s2) 2.25rem;border-top:1px solid var(--rule-soft);font-size:.9375rem;line-height:1.45}
+.gen-key li::before{content:counter(t);position:absolute;left:0;top:var(--s2);width:1.25rem;height:1.25rem;border:1px solid var(--accent-text);border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.6875rem;font-weight:700;color:var(--accent-text);margin-top:.1em}
+
+/* Events: four columns */
+@media (min-width:760px){
+  .events .head,.events .row{grid-template-columns:minmax(0,.55fr) minmax(0,1.5fr) minmax(0,.95fr) minmax(0,.55fr)}
+}
+.events .ev-title{display:block;font-family:var(--sans);font-size:.9375rem;line-height:1.4;color:var(--ink-2);margin-top:var(--s1)}
+.events .st{color:var(--ink-2)}
+.events .st.sub{color:var(--accent-text)}
+
+/* Footer, quieter */
+.foot{padding-block:var(--s7) var(--s5)}
+.foot-statement{font-family:var(--sans)!important;font-size:.9375rem!important;line-height:1.55!important;color:var(--night-2);max-width:62ch!important}
+.foot-statement a{color:var(--night-text);text-decoration-color:var(--night-line)}
+.foot-statement a:hover{color:var(--night-acc)}
+.foot-logos{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5) var(--s7);margin-top:var(--s5)}
+.foot-logos img{height:32px;width:auto;display:block}
+.foot-run .upd{color:var(--night-2)}
+
 /* Print: the text, without menus */
 @media print{
-  .side,.bar,.skip,.copy,.gen .hint{display:none!important}
+  .side,.bar,.skip,.copy,.gen .hint,.card{display:none!important}
   .layout{display:block}
   body{background:#fff;font-size:11pt}
   .night{background:#fff;color:#000}
@@ -407,10 +465,7 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
         </ol>
       </nav>
     </div>
-    <dl class="side-foot label">
-      <div><dt>Last updated</dt><dd><time datetime="2026-11-26">26 November 2026</time></dd></div>
-      <div><dt>Contact</dt><dd><a href="mailto:conti.j@northeastern.edu">conti.j@northeastern.edu</a></dd></div>
-    </dl>
+    <p class="side-foot label"><span>Contact</span> <a href="#p-conti">Jacopo Mattia Conti</a></p>
   </aside>
 
   <div class="content">
@@ -494,7 +549,7 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
             <p class="hint label">Scroll sideways to see the whole figure.</p>
             <div class="gen-scroll" tabindex="0" role="region" aria-label="Fig. 2, scrollable">
               <svg viewBox="0 0 1000 480" role="img" aria-labelledby="fig2-cap fig2-desc">
-                <desc id="fig2-desc">A diagram of LAION-5B's relationships. A text version follows the figure.</desc>
+                <desc id="fig2-desc">A diagram of LAION-5B's relationships. The numbered key below the figure describes each relationship in words.</desc>
                 <!-- edges -->
                 <path class="e doc" d="M256 70 H334"/>
                 <path class="e doc" d="M346 70 C 420 70, 420 250, 458 250"/>
@@ -540,6 +595,14 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
                 <text class="lb" x="880" y="328" text-anchor="middle">2,236 links removed</text>
                 <text class="nm-s" x="686" y="410" text-anchor="end">Museum test</text>
                 <text class="lb" x="686" y="428" text-anchor="end">planned</text>
+                <!-- key numbers -->
+                <g class="num" aria-hidden="true"><circle cx="300" cy="90" r="8"/><text x="300" y="90">1</text></g>
+                <g class="num" aria-hidden="true"><circle cx="300" cy="166" r="8"/><text x="300" y="166">2</text></g>
+                <g class="num" aria-hidden="true"><circle cx="300" cy="276" r="8"/><text x="300" y="276">3</text></g>
+                <g class="num" aria-hidden="true"><circle cx="300" cy="386" r="8"/><text x="300" y="386">4</text></g>
+                <g class="num" aria-hidden="true"><circle cx="684" cy="192" r="8"/><text x="684" y="192">5</text></g>
+                <g class="num" aria-hidden="true"><circle cx="800" cy="268" r="8"/><text x="800" y="268">6</text></g>
+                <g class="num" aria-hidden="true"><circle cx="800" cy="384" r="8"/><text x="800" y="384">7</text></g>
               </svg>
             </div>
             <ul class="gen-legend label">
@@ -548,8 +611,8 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
               <li class="not">Not yet documented or planned</li>
             </ul>
             <figcaption class="label"><span class="fc-t" id="fig2-cap">Fig. 2 — LAION-5B as a genealogy of typed relationships.</span><span>Line style marks the kind of evidence. An exploratory model, not a verified dossier.</span></figcaption>
-            <details>
-              <summary>Read the figure as text</summary>
+            <div class="gen-key">
+              <p class="label">Key</p>
               <ol>
                 <li>Common Crawl to LAION-5B: image–text pairs extracted and kept when their CLIP similarity passed a threshold. Documented (Schuhmann et al. 2022).</li>
                 <li>Art-sale platforms to LAION-5B: found among the sources of a 12-million-image subset by a sample analysis. Documented (Baio 2022).</li>
@@ -559,16 +622,10 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
                 <li>LAION-5B to Re-LAION-5B, 30 August 2024, in two variants, with 2,236 links removed. Documented (LAION e.V. 2024).</li>
                 <li>Re-LAION-5B research release to a museum test. Planned.</li>
               </ol>
-            </details>
+            </div>
           </figure>
 
-          <div class="grid">
-            <aside class="principle" aria-label="Guiding principle">
-              <p class="label">Guiding principle</p>
-              <p class="p1">An expired link is a finding.</p>
-              <p class="p2">Undocumented is not the same as absent.</p>
-            </aside>
-          </div>
+
         </div>
       </section>
 
@@ -582,6 +639,7 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
               <p>A catalogue raisonné entry gives an object a stable number, lists its owners, sales and literature, and states plainly when its whereabouts are unknown.</p>
               <p>Unlike a datasheet, written by a dataset’s creators at release, a dossier is compiled by independent researchers over the dataset’s life. It records the dataset as a sequence of states: sources, processes, releases, withdrawals and derived subsets.</p>
               <p>Each relationship in a dossier carries an evidence status, assigned only from cited primary sources such as dataset papers, release notes, audits and court filings.</p>
+              <p>The guiding principle is that <em class="key-phrase">an expired link is a finding</em>. A dead URL or an undocumented version enters the record, as a gap in custody enters a catalogue raisonné, instead of being filled with a plausible guess. Undocumented is not the same as absent.</p>
 
               <figure class="ev" aria-labelledby="h-ev">
                 <h3 class="label" id="h-ev">Evidence status</h3>
@@ -723,17 +781,20 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
               <div class="rows team">
                 <div class="head label" aria-hidden="true"><span>Name</span><span>Role</span><span>Position</span></div>
                 <ul>
-                  <li class="row lead-row"><span class="name">Gloria Sutton</span><span class="role label">Principal Investigator</span><span class="pos">Associate Professor, Art + Design</span></li>
-                  <li class="row"><span class="name">Sylke René Meyer</span><span class="role label">Co-PI</span><span class="pos">Professor of Creative Practice Research</span></li>
-                  <li class="row"><span class="name">Juliana Rowen Barton</span><span class="role label">Co-Investigator</span><span class="pos">Director, Center for the Arts</span></li>
-                  <li class="row"><span class="name">Jennifer Gradecki</span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Interactive Media &amp; Game Design</span></li>
-                  <li class="row"><span class="name">Derek Curry</span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Art + Design</span></li>
-                  <li class="row"><span class="name">Julia Flanders</span><span class="role label">Consultant</span><span class="pos">Professor of the Practice, English</span></li>
-                  <li class="row"><span class="name">Albert-László Barabási</span><span class="role label">Collaborator</span><span class="pos">BarabásiLab, Network Science Institute</span></li>
-                  <li class="row"><span class="name">Jacopo Mattia Conti</span><span class="role label">Lead Information Architect</span><span class="pos">PhD Student, Network Science Institute (NetSI)</span></li>
+                  <li class="row lead-row"><span class="name"><a href="#p-sutton">Gloria Sutton</a></span><span class="role label">Principal Investigator</span><span class="pos">Associate Professor, Art + Design</span></li>
+                  <li class="row"><span class="name"><a href="#p-meyer">Sylke René Meyer</a></span><span class="role label">Co-PI</span><span class="pos">Professor of Creative Practice Research</span></li>
+                  <li class="row"><span class="name"><a href="#p-barton">Juliana Rowen Barton</a></span><span class="role label">Co-Investigator</span><span class="pos">Director, Center for the Arts</span></li>
+                  <li class="row"><span class="name"><a href="#p-gradecki">Jennifer Gradecki</a></span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Interactive Media &amp; Game Design</span></li>
+                  <li class="row"><span class="name"><a href="#p-curry">Derek Curry</a></span><span class="role label">Co-Investigator</span><span class="pos">Associate Professor, Art + Design</span></li>
+                  <li class="row"><span class="name"><a href="#p-flanders">Julia Flanders</a></span><span class="role label">Consultant</span><span class="pos">Professor of the Practice, English</span></li>
+                  <li class="row"><span class="name"><a href="#p-barabasi">Albert-László Barabási</a></span><span class="role label">Collaborator</span><span class="pos">BarabásiLab, Network Science Institute</span></li>
+                  <li class="row"><span class="name"><a href="#p-conti">Jacopo Mattia Conti</a></span><span class="role label">Lead Information Architect</span><span class="pos">PhD Student, Network Science Institute (NetSI)</span></li>
+                  <li class="row incoming"><span class="name"><a href="#p-wilson">Mathilda Wilson</a></span><span class="role label">Research Assistant</span><span class="pos">Research and Information Design, from February 2027</span></li>
+                  <li class="row incoming"><span class="name"><a href="#p-coleman">William Coleman</a></span><span class="role label">Undergraduate Research Assistant</span><span class="pos">Dataset Genealogies and Citation Networks, Spring 2027</span></li>
+                  <li class="row incoming"><span class="name"><a href="#p-merchant">Ziana Merchant</a></span><span class="role label">Undergraduate Research Assistant</span><span class="pos">Dataset Research and Documentation, Spring 2027</span></li>
                 </ul>
               </div>
-              <p class="students">All at Northeastern University. Student research assistants: joining Spring 2027.</p>
+              <p class="students">All at Northeastern University. Select a name to read the profile.</p>
             </div>
           </div>
         </div>
@@ -746,11 +807,12 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
             <h2 id="h-events">Talks &amp; events</h2>
             <div class="body">
               <div class="rows events">
-                <div class="head label" aria-hidden="true"><span>When</span><span>What</span><span>Where</span></div>
+                <div class="head label" aria-hidden="true"><span>When</span><span>What</span><span>Where</span><span>Status</span></div>
                 <ul>
-                  <li class="row"><span class="when label">Fall 2026</span><span class="name">PhD Colloquium</span><span class="pos">Center for the Arts</span></li>
-                  <li class="row"><span class="when label">Spring 2027</span><span class="name">Study Day</span><span class="pos">Mills College Art Museum, Oakland</span></li>
-                  <li class="row"><span class="when label">2027</span><span class="name">Conference presentations</span><span class="pos forthcoming label">Forthcoming</span></li>
+                  <li class="row"><span class="when label">Fall 2026</span><span class="name">PhD Colloquium</span><span class="pos">Center for the Arts</span><span class="st label"></span></li>
+                  <li class="row"><span class="when label">Spring 2027</span><span class="name">Study Day</span><span class="pos">Mills College Art Museum, Oakland</span><span class="st label">Planned</span></li>
+                  <li class="row"><span class="when label">2027</span><span class="name">Talk<span class="vh">: </span><span class="ev-title">Visualizing the Genealogies of AI Training Datasets</span></span><span class="pos">Information+ 2027, Milan</span><span class="st sub label">Submitted</span></li>
+                  <li class="row"><span class="when label">2027</span><span class="name">Short paper<span class="vh">: </span><span class="ev-title">The AI Provenance Index: Art-Historical Provenance, Attribution and Citation for AI Training Datasets</span></span><span class="pos">DH2027, Galway</span><span class="st sub label">Submitted</span></li>
                 </ul>
               </div>
             </div>
@@ -808,26 +870,160 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
 
     <footer class="night foot">
       <div class="wrap">
-        <div class="grid">
-          <p class="foot-statement">A humanities-led research initiative at Northeastern University, partially funded through a College of Arts, Media and Design (CAMD) Creative Catalyst Grant. Developed by the CAMD Center for the Arts in collaboration with BarabásiLab (Network Science Institute).</p>
-          <dl>
-            <div>
-              <dt class="label">Contact</dt>
-              <dd><a href="mailto:conti.j@northeastern.edu">conti.j@northeastern.edu</a></dd>
-            </div>
-            <div>
-              <dt class="label">Last updated</dt>
-              <!-- TODO: update the date at every publish (also in the side menu). -->
-              <dd><time datetime="2026-11-26">26 November 2026</time></dd>
-            </div>
-          </dl>
-        </div>
+        <p class="foot-statement">A humanities-led research initiative at <a href="https://www.northeastern.edu/">Northeastern University</a>, partially funded through a <a href="https://camd.northeastern.edu/">College of Arts, Media and Design (CAMD)</a> Creative Catalyst Grant. Developed by the CAMD Center for the Arts in collaboration with <a href="https://www.barabasilab.com/">BarabásiLab</a> (<a href="https://www.networkscienceinstitute.org/">Network Science Institute</a>).</p>
+        <!-- TODO: logos (Northeastern University, CAMD, BarabásiLab) go here as <img> in .foot-logos once the official files are provided. -->
         <div class="foot-run label">
-          <span>AIPI / AI Provenance Index</span>
+          <span><a href="#p-conti">Contact ↗</a></span>
+          <!-- TODO: update the date at every publish. -->
+          <span class="upd">Last updated <time datetime="2026-11-30">30 Nov. 2026</time></span>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>
     </footer>
+  </div>
+</div>
+
+<!-- Profile cards: open from the Team list and from Contact (#p-…). They work without JavaScript. -->
+<div class="card" id="p-sutton" role="dialog" aria-modal="true" aria-labelledby="p-sutton-h">
+  <div class="card-panel" tabindex="-1">
+    <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
+    <p class="c-role label">Principal Investigator</p>
+    <h2 id="p-sutton-h">Gloria Sutton</h2>
+    <p class="c-pos">Associate Professor, Art + Design</p>
+    <dl>
+        <div><dt class="label">Bio</dt><dd>Associate Professor of Contemporary Art History in Art + Design (CAMD), with a joint appointment in Women’s, Gender, and Sexuality Studies. She studies how art, technology and feminism shape contemporary visual culture. She was a founding board member of Rhizome, the inaugural editor of CAA’s <i>Art Journal Open</i>, and a Getty Research Institute Residential Scholar (2024–25). She is the author of <i>The Experience Machine: Stan VanDerBeek’s Movie-Drome and Expanded Cinema</i> (MIT Press, 2015). <i>Pattern Recognition: Contemporary Art in the Age of Artificial Intelligence</i> is forthcoming.</dd></div>
+        <div><dt class="label">Role in AIPI</dt><dd>Leads the project’s framework, its methodology for AI data provenance and its scholarly direction, with final editorial approval. Primary liaison across CAMD, external partners and computational collaborators.</dd></div>
+        <div><dt class="label">Profile</dt><dd><a href="https://camd.northeastern.edu/people/gloria-sutton/">camd.northeastern.edu/people/gloria-sutton/</a></dd></div>
+    </dl>
+  </div>
+</div>
+<div class="card" id="p-meyer" role="dialog" aria-modal="true" aria-labelledby="p-meyer-h">
+  <div class="card-panel" tabindex="-1">
+    <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
+    <p class="c-role label">Co-PI</p>
+    <h2 id="p-meyer-h">Sylke René Meyer</h2>
+    <p class="c-pos">Professor of Creative Practice Research</p>
+    <dl>
+        <div><dt class="label">Bio</dt><dd>Professor of Creative Practice Research, Theatre and Art + Design. A writer, director, media artist and educator working across public art, media art, performance and film. She founded the Institute for Interactive Arts, Research, and Technology at Cal State LA, edited <i>Interactive Storytelling</i> (Routledge, 2021) and wrote <i>Soviet Narratology and Spatial Story Design</i> (Routledge, 2025).</dd></div>
+        <div><dt class="label">Role in AIPI</dt><dd>Co-leads project development, bringing expertise in media, interactivity, computation and research through creative practice. Supports teaching integration and contributes to the metadata schema and to alignment with responsible-AI practice.</dd></div>
+        <div><dt class="label">Profile</dt><dd><a href="https://camd.northeastern.edu/people/sylke-rene-meyer/">camd.northeastern.edu/people/sylke-rene-meyer/</a></dd></div>
+    </dl>
+  </div>
+</div>
+<div class="card" id="p-barton" role="dialog" aria-modal="true" aria-labelledby="p-barton-h">
+  <div class="card-panel" tabindex="-1">
+    <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
+    <p class="c-role label">Co-Investigator</p>
+    <h2 id="p-barton-h">Juliana Rowen Barton</h2>
+    <p class="c-pos">Director, Center for the Arts</p>
+    <dl>
+        <div><dt class="label">Bio</dt><dd>Director of the Center for the Arts and Curator of Gallery 360. A historian and curator working at the intersection of race, gender and design, with prior exhibition work at the Philadelphia Museum of Art, MoMA and the Barnes Foundation. She co-authored <i>Designing Motherhood</i> (MIT Press, 2021).</dd></div>
+        <div><dt class="label">Role in AIPI</dt><dd>Curatorial leadership. Connects AIPI to exhibitions and public programs, leads the Fall 2026 PhD colloquium and the bridge to the Spring 2027 study day at Mills College Art Museum, and provides scholarly and ethical review of the platform.</dd></div>
+        <div><dt class="label">Profile</dt><dd><a href="https://camd.northeastern.edu/people/juliana-barton/">camd.northeastern.edu/people/juliana-barton/</a></dd></div>
+    </dl>
+  </div>
+</div>
+<div class="card" id="p-gradecki" role="dialog" aria-modal="true" aria-labelledby="p-gradecki-h">
+  <div class="card-panel" tabindex="-1">
+    <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
+    <p class="c-role label">Co-Investigator</p>
+    <h2 id="p-gradecki-h">Jennifer Gradecki</h2>
+    <p class="c-pos">Associate Professor, Interactive Media &amp; Game Design</p>
+    <dl>
+        <div><dt class="label">Bio</dt><dd>Associate Professor, Art + Design. An artist-theorist who investigates secretive and specialized socio-technical systems: dataveillance, intelligence analysis, financial instruments, AI and social-media misinformation. She has published in <i>Big Data &amp; Society</i> and <i>Visual Resources</i>.</dd></div>
+        <div><dt class="label">Role in AIPI</dt><dd>Leads provenance research and dataset genealogy, and co-leads the case studies and the metadata schema. Advises on training-data practices and responsible-AI frameworks.</dd></div>
+        <div><dt class="label">Profile</dt><dd><a href="https://camd.northeastern.edu/people/jennifer-gradecki">camd.northeastern.edu/people/jennifer-gradecki</a></dd></div>
+    </dl>
+  </div>
+</div>
+<div class="card" id="p-curry" role="dialog" aria-modal="true" aria-labelledby="p-curry-h">
+  <div class="card-panel" tabindex="-1">
+    <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
+    <p class="c-role label">Co-Investigator</p>
+    <h2 id="p-curry-h">Derek Curry</h2>
+    <p class="c-pos">Associate Professor, Art + Design</p>
+    <dl>
+        <div><dt class="label">Bio</dt><dd>Associate Professor, Art + Design. His practice-based research combines art making with humanities methods, science and technology studies, natural language processing and machine learning, often investigating opaque systems such as algorithmic trading. He has exhibited at Ars Electronica and Science Gallery Dublin.</dd></div>
+        <div><dt class="label">Role in AIPI</dt><dd>Co-leads the case studies and the metadata schema. Advises on the differences between language and vision models, dataset construction and model behaviour.</dd></div>
+        <div><dt class="label">Profile</dt><dd><a href="https://camd.northeastern.edu/people/derek-curry/">camd.northeastern.edu/people/derek-curry/</a></dd></div>
+    </dl>
+  </div>
+</div>
+<div class="card" id="p-flanders" role="dialog" aria-modal="true" aria-labelledby="p-flanders-h">
+  <div class="card-panel" tabindex="-1">
+    <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
+    <p class="c-role label">Consultant</p>
+    <h2 id="p-flanders-h">Julia Flanders</h2>
+    <p class="c-pos">Professor of the Practice, English</p>
+    <dl>
+        <div><dt class="label">Bio</dt><dd>Professor of the Practice in English and Director of the Digital Scholarship Group. She directs the Women Writers Project and is Editor-in-Chief of <i>Digital Humanities Quarterly</i>. A former chair of the TEI Consortium and former President of the Association for Computers and the Humanities, she co-edited <i>The Shape of Data in Digital Humanities</i> (Routledge, 2019).</dd></div>
+        <div><dt class="label">Role in AIPI</dt><dd>Leads the development of the metadata schema and protocols. Advises on archival description, metadata standards, interoperability (CIDOC-CRM, Linked Art, PROV) and long-term stewardship.</dd></div>
+        <div><dt class="label">Profile</dt><dd><a href="https://cssh.northeastern.edu/faculty/julia-flanders/">cssh.northeastern.edu/faculty/julia-flanders/</a></dd></div>
+    </dl>
+  </div>
+</div>
+<div class="card" id="p-barabasi" role="dialog" aria-modal="true" aria-labelledby="p-barabasi-h">
+  <div class="card-panel" tabindex="-1">
+    <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
+    <p class="c-role label">Collaborator</p>
+    <h2 id="p-barabasi-h">Albert-László Barabási</h2>
+    <p class="c-pos">BarabásiLab, Network Science Institute</p>
+    <dl>
+        <div><dt class="label">Bio</dt><dd>Robert Gray Dodge Professor of Network Science and Distinguished University Professor at Northeastern, and director of the Center for Complex Network Research (BarabásiLab). Known for scale-free networks and the Barabási–Albert model. His lab’s work on art includes “Quantifying reputation and success in art” (<i>Science</i>, 2018).</dd></div>
+        <div><dt class="label">Role in AIPI</dt><dd>Provides BarabásiLab training datasets and their documentation for the case studies, and advises on network modelling and relational data.</dd></div>
+        <div><dt class="label">Profile</dt><dd><a href="https://barabasilab.com">barabasilab.com</a></dd></div>
+    </dl>
+  </div>
+</div>
+<div class="card" id="p-conti" role="dialog" aria-modal="true" aria-labelledby="p-conti-h">
+  <div class="card-panel" tabindex="-1">
+    <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
+    <p class="c-role label">Lead Information Architect</p>
+    <h2 id="p-conti-h">Jacopo Mattia Conti</h2>
+    <p class="c-pos">PhD Student, Network Science Institute (NetSI)</p>
+    <dl>
+        <div><dt class="label">Bio</dt><dd>Information designer and researcher at BarabásiLab, working where complex systems, the humanities and urban science meet, and a PhD student in Network Science at the Network Science Institute (NetSI). MFA in Information Design and Data Visualization (Northeastern, CAMD); studied philosophy and art history at the University of Lausanne. Former Information Design Specialist at MIT Senseable City Lab.</dd></div>
+        <div><dt class="label">Role in AIPI</dt><dd>Leads the design of the platform as a scholarly reference infrastructure: prototyping, interface design and technical architecture. Implements the metadata schema and the dataset visualizations, and coordinates the student research team.</dd></div>
+        <div><dt class="label">Email</dt><dd><a href="mailto:conti.j@northeastern.edu">conti.j@northeastern.edu</a></dd></div>
+        <div><dt class="label">Profile</dt><dd><a href="https://networkscienceinstitute.org/people/jacopo-mattia-conti">networkscienceinstitute.org/people/jacopo-mattia-conti</a></dd></div>
+    </dl>
+  </div>
+</div>
+<div class="card" id="p-wilson" role="dialog" aria-modal="true" aria-labelledby="p-wilson-h">
+  <div class="card-panel" tabindex="-1">
+    <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
+    <p class="c-role label">Research Assistant</p>
+    <h2 id="p-wilson-h">Mathilda Wilson</h2>
+    <p class="c-pos">Research and Information Design, from February 2027</p>
+    <dl>
+        <div><dt class="label">Bio</dt><dd>Background in public history, journalism and information design.</dd></div>
+        <div><dt class="label">Role in AIPI</dt><dd>Research and Information Design. Defines, with the team, how dossiers document sources and represent gaps, uncertainty and contested claims; traces the institutional histories behind a dataset’s sources; designs, with Jacopo Mattia Conti, how evidence and versions are presented; contributes to the AIPI Reader and to the website’s public texts.</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="card" id="p-coleman" role="dialog" aria-modal="true" aria-labelledby="p-coleman-h">
+  <div class="card-panel" tabindex="-1">
+    <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
+    <p class="c-role label">Undergraduate Research Assistant</p>
+    <h2 id="p-coleman-h">William Coleman</h2>
+    <p class="c-pos">Dataset Genealogies and Citation Networks, Spring 2027</p>
+    <dl>
+        <div><dt class="label">Bio</dt><dd>Physics and Philosophy student and Research Assistant at the Network Science Institute, with a strong interest in complex networks.</dd></div>
+        <div><dt class="label">Role in AIPI</dt><dd>Dataset Genealogies and Citation Networks. Models how a dataset relates to its sources, versions and derived datasets as a derivation network, with every link cited and marked; structures the project’s annotated bibliography as a network of citations; contributes to questions of method, such as what makes a dataset original or derived.</dd></div>
+        <div><dt class="label">Profile</dt><dd><a href="https://networkscienceinstitute.org/people/william-coleman">networkscienceinstitute.org/people/william-coleman</a></dd></div>
+    </dl>
+  </div>
+</div>
+<div class="card" id="p-merchant" role="dialog" aria-modal="true" aria-labelledby="p-merchant-h">
+  <div class="card-panel" tabindex="-1">
+    <a class="card-close" href="#team">Close<span class="vh"> profile</span></a>
+    <p class="c-role label">Undergraduate Research Assistant</p>
+    <h2 id="p-merchant-h">Ziana Merchant</h2>
+    <p class="c-pos">Dataset Research and Documentation, Spring 2027</p>
+    <dl>
+        <div><dt class="label">Bio</dt><dd>Background in computer science and AI. Already active on the project, she raised two of its research questions: at what point provenance becomes unrecoverable, and how far it reaches into synthetic data.</dd></div>
+        <div><dt class="label">Role in AIPI</dt><dd>Dataset Research and Documentation. Finds and verifies the sources of the pilot dossiers, documents where context and attribution are lost along the pipeline, and researches how provenance carries through synthetic and derived datasets.</dd></div>
+    </dl>
   </div>
 </div>
 
@@ -845,6 +1041,38 @@ h3.label{color:var(--accent-text);font-weight:700;padding-top:var(--s7)}
       });
     });
   }
+  /* Profile cards: with JS they open as a dialog (class), focus moves in, Escape/outside click closes, focus returns. */
+  document.documentElement.classList.add('js');
+  var opener=null, current=null;
+  function openCard(id){
+    var c=document.getElementById(id); if(!c) return;
+    if(current) current.classList.remove('is-open');
+    current=c; c.classList.add('is-open'); document.body.classList.add('card-open');
+    c.querySelector('.card-panel').focus();
+  }
+  function closeCard(){
+    if(!current) return;
+    current.classList.remove('is-open'); current=null; document.body.classList.remove('card-open');
+    if(location.hash.indexOf('#p-')===0) history.replaceState(null,'',location.pathname+location.search);
+    if(opener){ opener.focus(); opener=null; }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#p-"]');
+    if(a){ e.preventDefault(); opener=a; history.replaceState(null,'',a.getAttribute('href')); openCard(a.getAttribute('href').slice(1)); return; }
+    if(e.target.closest('.card-close')){ e.preventDefault(); closeCard(); return; }
+    if(e.target.classList&&e.target.classList.contains('card')){ closeCard(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(!current) return;
+    if(e.key==='Escape'){ closeCard(); return; }
+    if(e.key==='Tab'){ /* keep focus inside the card */
+      var f=current.querySelectorAll('a[href],button'), first=f[0], last=f[f.length-1];
+      if(e.shiftKey&&(document.activeElement===first||document.activeElement===current.querySelector('.card-panel'))){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+  });
+  if(location.hash.indexOf('#p-')===0) openCard(location.hash.slice(1));
+
   /* Side menu: mark the section being read */
   if('IntersectionObserver' in window){
     var links={};

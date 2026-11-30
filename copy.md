@@ -1,6 +1,6 @@
 # AIPI — Site copy (single source)
 
-> **Status: DRAFT v3, 26 November 2026. Not approved.** Gloria Sutton (PI) must approve this text before the site is shared beyond her.
+> **Status: DRAFT v4, 30 November 2026. Not approved.** Gloria Sutton (PI) must approve this text before the site is shared beyond her.
 > v2 aligns the text with the DH2027 short paper (Conti and Sutton, "The AI Provenance Index: Art-Historical Provenance, Attribution and Citation for AI Training Datasets"). Facts added in v2 come only from that paper. Version A is now the only version and is the home page.
 > Notes for editors are in blockquotes like this one and are **not** published. Everything else is site text.
 > Anchors (section IDs) are shown as `{#id}`.
@@ -60,7 +60,7 @@ Caption line: Line style marks the kind of evidence. An exploratory model, not a
 Labels: Common Crawl · public archive of web pages · CLIP filtering · Art-sale platforms · in a 12-million-image subset · Artists' works · alleged in court · Museum open-access collections · not yet documented · LAION-5B · 5.85 billion image–text pairs · links and alt text, not images · Stanford Internet Observatory report · 2023 · Withdrawn · 19 Dec 2023 · Re-LAION-5B · 30 Aug 2024 · 2,236 links removed · Museum test · planned
 Legend: Documented · Contested · Not yet documented or planned
 
-Read the figure as text
+Key
 
 1. Common Crawl to LAION-5B: image–text pairs extracted and kept when their CLIP similarity passed a threshold. Documented (Schuhmann et al. 2022).
 2. Art-sale platforms to LAION-5B: found among the sources of a 12-million-image subset by a sample analysis. Documented (Baio 2022).
@@ -69,14 +69,6 @@ Read the figure as text
 5. Stanford Internet Observatory report to the withdrawal of LAION-5B, 19 December 2023. Documented (Thiel 2023).
 6. LAION-5B to Re-LAION-5B, 30 August 2024, in two variants, with 2,236 links removed. Documented (LAION e.V. 2024).
 7. Re-LAION-5B research release to a museum test. Planned.
-
-> Guiding principle, set small and quiet after the figure:
-
-Guiding principle
-
-An expired link is a finding.
-
-Undocumented is not the same as absent.
 
 ---
 
@@ -89,6 +81,8 @@ A catalogue raisonné entry gives an object a stable number, lists its owners, s
 Unlike a datasheet, written by a dataset's creators at release, a dossier is compiled by independent researchers over the dataset's life. It records the dataset as a sequence of states: sources, processes, releases, withdrawals and derived subsets.
 
 Each relationship in a dossier carries an evidence status, assigned only from cited primary sources such as dataset papers, release notes, audits and court filings.
+
+The guiding principle is that *an expired link is a finding*. A dead URL or an undocumented version enters the record, as a gap in custody enters a catalogue raisonné, instead of being filled with a plausible guess. Undocumented is not the same as absent.
 
 ### Evidence status
 
@@ -169,20 +163,82 @@ Intro: Status of the work as of November 2026, from established to planned.
 | Julia Flanders | Consultant | Professor of the Practice, English |
 | Albert-László Barabási | Collaborator | BarabásiLab, Network Science Institute |
 | Jacopo Mattia Conti | Lead Information Architect | PhD Student, Network Science Institute (NetSI) |
+| Mathilda Wilson | Research Assistant | Research and Information Design, from February 2027 |
+| William Coleman | Undergraduate Research Assistant | Dataset Genealogies and Citation Networks, Spring 2027 |
+| Ziana Merchant | Undergraduate Research Assistant | Dataset Research and Documentation, Spring 2027 |
 
-All at Northeastern University. Student research assistants: joining Spring 2027.
+All at Northeastern University. Select a name to read the profile.
+
+> Each name opens a profile card (bio, role in AIPI, profile link). Sources: the team page in Notion ("Team & Responsibilities", official profile pages checked 28 Oct. 2026) and the letters of intent of 24 Nov. 2026. Pay, hours, budget and eligibility notes are not published.
+
+### Team profiles
+
+**Gloria Sutton** — Principal Investigator
+Bio: Associate Professor of Contemporary Art History in Art + Design (CAMD), with a joint appointment in Women's, Gender, and Sexuality Studies. She studies how art, technology and feminism shape contemporary visual culture. She was a founding board member of Rhizome, the inaugural editor of CAA's Art Journal Open, and a Getty Research Institute Residential Scholar (2024–25). She is the author of The Experience Machine: Stan VanDerBeek's Movie-Drome and Expanded Cinema (MIT Press, 2015). Pattern Recognition: Contemporary Art in the Age of Artificial Intelligence is forthcoming.
+Role in AIPI: Leads the project's framework, its methodology for AI data provenance and its scholarly direction, with final editorial approval. Primary liaison across CAMD, external partners and computational collaborators.
+Profile: camd.northeastern.edu/people/gloria-sutton/
+
+**Sylke René Meyer** — Co-PI
+Bio: Professor of Creative Practice Research, Theatre and Art + Design. A writer, director, media artist and educator working across public art, media art, performance and film. She founded the Institute for Interactive Arts, Research, and Technology at Cal State LA, edited Interactive Storytelling (Routledge, 2021) and wrote Soviet Narratology and Spatial Story Design (Routledge, 2025).
+Role in AIPI: Co-leads project development, bringing expertise in media, interactivity, computation and research through creative practice. Supports teaching integration and contributes to the metadata schema and to alignment with responsible-AI practice.
+Profile: camd.northeastern.edu/people/sylke-rene-meyer/
+
+**Juliana Rowen Barton** — Co-Investigator
+Bio: Director of the Center for the Arts and Curator of Gallery 360. A historian and curator working at the intersection of race, gender and design, with prior exhibition work at the Philadelphia Museum of Art, MoMA and the Barnes Foundation. She co-authored Designing Motherhood (MIT Press, 2021).
+Role in AIPI: Curatorial leadership. Connects AIPI to exhibitions and public programs, leads the Fall 2026 PhD colloquium and the bridge to the Spring 2027 study day at Mills College Art Museum, and provides scholarly and ethical review of the platform.
+Profile: camd.northeastern.edu/people/juliana-barton/
+
+**Jennifer Gradecki** — Co-Investigator
+Bio: Associate Professor, Art + Design. An artist-theorist who investigates secretive and specialized socio-technical systems: dataveillance, intelligence analysis, financial instruments, AI and social-media misinformation. She has published in Big Data & Society and Visual Resources.
+Role in AIPI: Leads provenance research and dataset genealogy, and co-leads the case studies and the metadata schema. Advises on training-data practices and responsible-AI frameworks.
+Profile: camd.northeastern.edu/people/jennifer-gradecki
+
+**Derek Curry** — Co-Investigator
+Bio: Associate Professor, Art + Design. His practice-based research combines art making with humanities methods, science and technology studies, natural language processing and machine learning, often investigating opaque systems such as algorithmic trading. He has exhibited at Ars Electronica and Science Gallery Dublin.
+Role in AIPI: Co-leads the case studies and the metadata schema. Advises on the differences between language and vision models, dataset construction and model behaviour.
+Profile: camd.northeastern.edu/people/derek-curry/
+
+**Julia Flanders** — Consultant
+Bio: Professor of the Practice in English and Director of the Digital Scholarship Group. She directs the Women Writers Project and is Editor-in-Chief of Digital Humanities Quarterly. A former chair of the TEI Consortium and former President of the Association for Computers and the Humanities, she co-edited The Shape of Data in Digital Humanities (Routledge, 2019).
+Role in AIPI: Leads the development of the metadata schema and protocols. Advises on archival description, metadata standards, interoperability (CIDOC-CRM, Linked Art, PROV) and long-term stewardship.
+Profile: cssh.northeastern.edu/faculty/julia-flanders/
+
+**Albert-László Barabási** — Collaborator
+Bio: Robert Gray Dodge Professor of Network Science and Distinguished University Professor at Northeastern, and director of the Center for Complex Network Research (BarabásiLab). Known for scale-free networks and the Barabási–Albert model. His lab's work on art includes "Quantifying reputation and success in art" (Science, 2018).
+Role in AIPI: Provides BarabásiLab training datasets and their documentation for the case studies, and advises on network modelling and relational data.
+Profile: barabasilab.com
+
+**Jacopo Mattia Conti** — Lead Information Architect
+Bio: Information designer and researcher at BarabásiLab, working where complex systems, the humanities and urban science meet, and a PhD student in Network Science at the Network Science Institute (NetSI). MFA in Information Design and Data Visualization (Northeastern, CAMD); studied philosophy and art history at the University of Lausanne. Former Information Design Specialist at MIT Senseable City Lab.
+Role in AIPI: Leads the design of the platform as a scholarly reference infrastructure: prototyping, interface design and technical architecture. Implements the metadata schema and the dataset visualizations, and coordinates the student research team.
+Email: conti.j@northeastern.edu
+Profile: networkscienceinstitute.org/people/jacopo-mattia-conti
+
+**Mathilda Wilson** — Research Assistant
+Bio: Background in public history, journalism and information design.
+Role in AIPI: Research and Information Design. Defines, with the team, how dossiers document sources and represent gaps, uncertainty and contested claims; traces the institutional histories behind a dataset's sources; designs, with Jacopo Mattia Conti, how evidence and versions are presented; contributes to the AIPI Reader and to the website's public texts.
+
+**William Coleman** — Undergraduate Research Assistant
+Bio: Physics and Philosophy student and Research Assistant at the Network Science Institute, with a strong interest in complex networks.
+Role in AIPI: Dataset Genealogies and Citation Networks. Models how a dataset relates to its sources, versions and derived datasets as a derivation network, with every link cited and marked; structures the project's annotated bibliography as a network of citations; contributes to questions of method, such as what makes a dataset original or derived.
+Profile: networkscienceinstitute.org/people/william-coleman
+
+**Ziana Merchant** — Undergraduate Research Assistant
+Bio: Background in computer science and AI. Already active on the project, she raised two of its research questions: at what point provenance becomes unrecoverable, and how far it reaches into synthetic data.
+Role in AIPI: Dataset Research and Documentation. Finds and verifies the sources of the pilot dossiers, documents where context and attribution are lost along the pipeline, and researches how provenance carries through synthetic and derived datasets.
 
 ---
 
 ## 8. Talks & events {#events}
 
-| When | What | Where |
-|---|---|---|
-| Fall 2026 | PhD Colloquium | Center for the Arts |
-| Spring 2027 | Study Day | Mills College Art Museum, Oakland |
-| 2027 | Conference presentations | Forthcoming |
+| When | What | Where | Status |
+|---|---|---|---|
+| Fall 2026 | PhD Colloquium | Center for the Arts | |
+| Spring 2027 | Study Day | Mills College Art Museum, Oakland | Planned |
+| 2027 | Talk: Visualizing the Genealogies of AI Training Datasets | Information+ 2027, Milan | Submitted |
+| 2027 | Short paper: The AI Provenance Index: Art-Historical Provenance, Attribution and Citation for AI Training Datasets | DH2027, Galway | Submitted |
 
-> The DH2027 short paper is a submission, not an accepted paper: do not list it until it is accepted.
+> Information+ and DH2027 are submitted, not accepted. Change to "Accepted" only on notification.
 
 ---
 
@@ -224,11 +280,14 @@ Intro: Works cited on this page.
 
 A humanities-led research initiative at Northeastern University, partially funded through a College of Arts, Media and Design (CAMD) Creative Catalyst Grant. Developed by the CAMD Center for the Arts in collaboration with BarabásiLab (Network Science Institute).
 
-Contact: conti.j@northeastern.edu
+Contact
 
-> Contact address confirmed by Jacopo Mattia Conti, 26 Nov. 2026. Replace with a project address if one is created.
+> "Contact" opens Jacopo Mattia Conti's profile card (bio, email, role); in the side menu it reads "Contact Jacopo Mattia Conti".
 
-Last updated: 26 November 2026
+> Footer set small. Links: Northeastern University, CAMD, BarabásiLab, Network Science Institute. Logos (Northeastern, CAMD, BarabásiLab) to add when the official files are provided.
+> "Last updated" is shown only as a small line at the bottom of the footer.
+
+Last updated: 30 Nov. 2026
 
 ---
 
@@ -242,6 +301,9 @@ Last updated: 26 November 2026
 - Column heads — Team: Name · Role · Position. Talks & events: When · What · Where.
 - Status prefix: Status:
 - Contents (side menu heading)
+- Key (figure key)
+- Contact · Profile · Close · Email
+- Bio · Role in AIPI
 - Scroll sideways to see the whole figure. (narrow screens only)
 
 ## 404 page
@@ -253,6 +315,18 @@ This address does not exist, or no longer does. An expired link is a finding.
 Go to the AI Provenance Index home page
 
 ---
+
+## Changes in v4 (30 Nov. 2026)
+
+> Not published.
+
+1. "Last updated" smaller, only at the bottom of the footer; removed from the side menu.
+2. "Contact" opens Jacopo Mattia Conti's profile card (bio, email, role).
+3. Footer statement smaller, with links; logo slots ready for official files.
+4. Team: three incoming research assistants (from the letters of intent); every member has a profile card.
+5. Fig. 2: numbered key always visible, replacing "Read the figure as text".
+6. "An expired link is a finding" integrated into the Approach text, as in the paper.
+7. Talks & events: Information+ 2027 (Milan) talk and DH2027 (Galway) short paper, both submitted.
 
 ## Changes in v3 (26 Nov. 2026)
 
